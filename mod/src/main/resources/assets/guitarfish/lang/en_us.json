@@ -34,5 +34,11 @@
   "entity.guitarfish.siphonophore": "Siphonophore",
   "item.guitarfish.siphonophore_spawn_egg": "Siphonophore Spawn Egg",
   "entity.guitarfish.giant_siphonophore": "Giant Siphonophore",
-  "item.guitarfish.giant_siphonophore_spawn_egg": "Giant Siphonophore Spawn Egg"
+  "item.guitarfish.giant_siphonophore_spawn_egg": "Giant Siphonophore Spawn Egg",
+  "entity.guitarfish.tarpon": "Tarpon",
+  "item.guitarfish.tarpon_spawn_egg": "Tarpon Spawn Egg",
+  "entity.guitarfish.amberjack": "Amberjack",
+  "item.guitarfish.amberjack_spawn_egg": "Amberjack Spawn Egg",
+  "entity.guitarfish.cobia": "Cobia",
+  "item.guitarfish.cobia_spawn_egg": "Cobia Spawn Egg"
 }

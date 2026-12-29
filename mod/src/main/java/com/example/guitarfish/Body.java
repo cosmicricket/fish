@@ -31,6 +31,9 @@ class Body {
             case "wels_catfish" -> new float[] { 1.52F, 2.59F, 0.37F };
             case "siphonophore" -> new float[] { 0.30F, 0.30F, 0.30F };
             case "giant_siphonophore" -> new float[] { 0.55F, 0.55F, 0.55F };
+            case "tarpon" -> new float[] { 1.11F, 1.87F, 0.15F };
+            case "amberjack" -> new float[] { 1.41F, 1.57F, 0.20F };
+            case "cobia" -> new float[] { 1.34F, 1.65F, 0.18F };
             default -> new float[] { 0.3F, 0.3F, 0.2F };
         };
     }

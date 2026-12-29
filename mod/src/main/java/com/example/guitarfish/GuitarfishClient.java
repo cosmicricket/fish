@@ -38,6 +38,10 @@ public class GuitarfishClient {
     static final ModelLayerLocation SIPHONOPHORE = layer("siphonophore");
     static final ModelLayerLocation GIANT_SIPHONOPHORE = layer("giant_siphonophore");
 
+    static final ModelLayerLocation TARPON = layer("tarpon");
+    static final ModelLayerLocation AMBERJACK = layer("amberjack");
+    static final ModelLayerLocation COBIA = layer("cobia");
+
     private static ModelLayerLocation layer(String name) {
         return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(GuitarfishMod.ID, name), "main");
     }
@@ -51,6 +55,9 @@ public class GuitarfishClient {
         e.registerLayerDefinition(GOLIATH_GROUPER, GoliathGrouperModel::createLayer);
         e.registerLayerDefinition(BAT_RAY, BatRayModel::createLayer);
         e.registerLayerDefinition(ARCHERFISH, ArcherfishModel::createLayer);
+        e.registerLayerDefinition(TARPON, TarponModel::createLayer);
+        e.registerLayerDefinition(AMBERJACK, AmberjackModel::createLayer);
+        e.registerLayerDefinition(COBIA, CobiaModel::createLayer);
         e.registerLayerDefinition(WELS_CATFISH, WelsCatfishModel::createLayer);
         e.registerLayerDefinition(SIPHONOPHORE, SiphonophoreModel::createLayer);
         e.registerLayerDefinition(GIANT_SIPHONOPHORE, GiantSiphonophoreModel::createLayer);
@@ -79,6 +86,12 @@ public class GuitarfishClient {
             c -> new FishRenderer<>(c, new BatRayModel(c.bakeLayer(BAT_RAY)), 0.3F, "bat_ray"));
         e.registerEntityRenderer(GuitarfishMod.ARCHERFISH.get(),
             c -> new FishRenderer<>(c, new ArcherfishModel(c.bakeLayer(ARCHERFISH)), 0.16F, "archerfish"));
+        e.registerEntityRenderer(GuitarfishMod.TARPON.get(),
+            c -> new FishRenderer<>(c, new TarponModel(c.bakeLayer(TARPON)), 0.6F, "tarpon"));
+        e.registerEntityRenderer(GuitarfishMod.AMBERJACK.get(),
+            c -> new FishRenderer<>(c, new AmberjackModel(c.bakeLayer(AMBERJACK)), 0.6F, "amberjack"));
+        e.registerEntityRenderer(GuitarfishMod.COBIA.get(),
+            c -> new FishRenderer<>(c, new CobiaModel(c.bakeLayer(COBIA)), 0.6F, "cobia"));
         e.registerEntityRenderer(GuitarfishMod.WELS_CATFISH.get(),
             c -> new FishRenderer<>(c, new WelsCatfishModel(c.bakeLayer(WELS_CATFISH)), 0.9F, "wels_catfish"));
         e.registerEntityRenderer(GuitarfishMod.SIPHONOPHORE.get(),
@@ -126,6 +139,9 @@ public class GuitarfishClient {
         protected void scale(T e, PoseStack pose, float partial) {
             if (e instanceof BatRay) pose.scale(0.6F, 0.6F, 0.6F);
             if (e instanceof Archerfish) pose.scale(0.44F, 0.44F, 0.44F);
+            if (e instanceof Tarpon) pose.scale(0.65F, 0.65F, 0.65F);
+            if (e instanceof Amberjack) pose.scale(0.84F, 0.84F, 0.84F);
+            if (e instanceof Cobia) pose.scale(0.74F, 0.74F, 0.74F);
             if (e instanceof WelsCatfish) pose.scale(0.8F, 0.8F, 0.8F);
             if (e instanceof Siphonophore) pose.scale(0.6F, 0.6F, 0.6F);
             if (e instanceof GiantSiphonophore) pose.scale(1.1F, 1.1F, 1.1F);

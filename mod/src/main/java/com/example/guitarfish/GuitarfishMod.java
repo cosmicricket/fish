@@ -112,6 +112,21 @@ public class GuitarfishMod {
     static final DeferredItem<DeferredSpawnEggItem> GIANT_SIPHONOPHORE_EGG = ITEMS.register("giant_siphonophore_spawn_egg",
         () -> new DeferredSpawnEggItem(GIANT_SIPHONOPHORE, 0x4E6496, 0xFFDC5A, new Item.Properties()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<Tarpon>> TARPON = ENTITIES.register("tarpon",
+        () -> EntityType.Builder.of(Tarpon::new, MobCategory.WATER_AMBIENT).sized(1.0F, 0.6F).build("tarpon"));
+    static final DeferredItem<DeferredSpawnEggItem> TARPON_EGG = ITEMS.register("tarpon_spawn_egg",
+        () -> new DeferredSpawnEggItem(TARPON, 0xB4BCB8, 0x3A3E3A, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Amberjack>> AMBERJACK = ENTITIES.register("amberjack",
+        () -> EntityType.Builder.of(Amberjack::new, MobCategory.WATER_AMBIENT).sized(1.0F, 0.6F).build("amberjack"));
+    static final DeferredItem<DeferredSpawnEggItem> AMBERJACK_EGG = ITEMS.register("amberjack_spawn_egg",
+        () -> new DeferredSpawnEggItem(AMBERJACK, 0x6A7040, 0xD8D6C4, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Cobia>> COBIA = ENTITIES.register("cobia",
+        () -> EntityType.Builder.of(Cobia::new, MobCategory.WATER_AMBIENT).sized(1.0F, 0.55F).build("cobia"));
+    static final DeferredItem<DeferredSpawnEggItem> COBIA_EGG = ITEMS.register("cobia_spawn_egg",
+        () -> new DeferredSpawnEggItem(COBIA, 0x3A2C30, 0xD6D0CA, new Item.Properties()));
+
     public GuitarfishMod(IEventBus bus) {
         ENTITIES.register(bus);
         ITEMS.register(bus);
@@ -187,6 +202,18 @@ public class GuitarfishMod {
         bus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(GIANT_SIPHONOPHORE.get(), SpawnPlacementTypes.IN_WATER,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
             RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(TARPON.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(TARPON.get(), SpawnPlacementTypes.IN_WATER,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
+            RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(AMBERJACK.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(AMBERJACK.get(), SpawnPlacementTypes.IN_WATER,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
+            RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(COBIA.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(COBIA.get(), SpawnPlacementTypes.IN_WATER,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
+            RegisterSpawnPlacementsEvent.Operation.REPLACE));
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
                 e.accept(GUITARFISH_EGG.get());
@@ -196,6 +223,9 @@ public class GuitarfishMod {
                 e.accept(GOLIATH_GROUPER_EGG.get());
                 e.accept(BAT_RAY_EGG.get());
                 e.accept(ARCHERFISH_EGG.get());
+                e.accept(TARPON_EGG.get());
+                e.accept(AMBERJACK_EGG.get());
+                e.accept(COBIA_EGG.get());
                 e.accept(WELS_CATFISH_EGG.get());
                 e.accept(SIPHONOPHORE_EGG.get());
                 e.accept(GIANT_SIPHONOPHORE_EGG.get());
