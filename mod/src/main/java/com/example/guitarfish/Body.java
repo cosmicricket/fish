@@ -22,12 +22,12 @@ class Body {
             case "bat_ray" -> new float[] { 0.38F, 1.05F, 0.36F };
             case "nurse_shark" -> new float[] { 1.36F, 2.09F, 0.30F };
             case "port_jackson_shark" -> new float[] { 0.78F, 1.27F, 0.21F };
-            case "lumpsucker" -> new float[] { 0.24F, 0.40F, 0.13F };
+            case "lumpsucker" -> new float[] { 0.21F, 0.34F, 0.11F };
             case "trumpetfish" -> new float[] { 0.88F, 1.12F, 0.05F };
             case "pipefish" -> new float[] { 0.45F, 0.55F, 0.03F };
             case "cownose_ray" -> new float[] { 0.38F, 1.05F, 0.36F };
-            case "electric_eel" -> new float[] { 1.13F, 1.92F, 0.17F };
-            case "paddlefish" -> new float[] { 1.84F, 1.77F, 0.22F };
+            case "electric_eel" -> new float[] { 0.85F, 2.17F, 0.12F };
+            case "paddlefish" -> new float[] { 1.71F, 1.75F, 0.18F };
             case "wels_catfish" -> new float[] { 1.52F, 2.59F, 0.37F };
             case "siphonophore" -> new float[] { 0.30F, 0.30F, 0.30F };
             case "giant_siphonophore" -> new float[] { 0.55F, 0.55F, 0.55F };
@@ -36,6 +36,18 @@ class Body {
             case "cobia" -> new float[] { 1.34F, 1.65F, 0.18F };
             case "sturgeon" -> new float[] { 1.21F, 1.81F, 0.20F };
             case "whalefish" -> new float[] { 0.43F, 0.65F, 0.09F };
+            case "bichir" -> new float[] { 0.45F, 0.59F, 0.08F };
+            case "chiton" -> new float[] { 0.28F, 0.28F, 0.10F };
+            case "blue_glaucus" -> new float[] { 0.19F, 0.23F, 0.10F };
+            case "sand_dollar" -> new float[] { 0.20F, 0.20F, 0.13F };
+            case "bleached_sand_dollar" -> new float[] { 0.20F, 0.20F, 0.13F };
+            case "red_frogfish" -> new float[] { 0.37F, 0.49F, 0.19F };
+            case "yellow_frogfish" -> new float[] { 0.37F, 0.49F, 0.19F };
+            case "white_frogfish" -> new float[] { 0.37F, 0.49F, 0.19F };
+            case "wobbegong" -> new float[] { 1.56F, 1.66F, 0.38F };
+            case "zebra_shark" -> new float[] { 1.63F, 1.96F, 0.25F };
+            case "conger_eel" -> new float[] { 2.35F, 2.99F, 0.14F };
+            case "porcupinefish" -> new float[] { 0.34F, 0.67F, 0.19F };
             default -> new float[] { 0.3F, 0.3F, 0.2F };
         };
     }

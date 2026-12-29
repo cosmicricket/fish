@@ -183,6 +183,32 @@ public class Guitarfish extends AbstractFish {
         }
     }
 
+    // Uses the whole tank, and dips down to the floor about half the time
+    static class MixedSwimGoal extends FloorSwimGoal {
+        MixedSwimGoal(Guitarfish fish) { super(fish, 0.85D, 20); }
+
+        @Override
+        protected Vec3 getPosition() {
+            if (mob.getRandom().nextInt(100) < 45) return super.getPosition();
+            return net.minecraft.world.entity.ai.behavior.BehaviorUtils.getRandomSwimmablePos(mob, 10, 7);
+        }
+    }
+
+    // Half the time on the floor, the other half somewhere in the lower third of the water
+    static class LowSwimGoal extends FloorSwimGoal {
+        LowSwimGoal(Guitarfish fish) { super(fish, 0.85D, 20); }
+
+        @Override
+        protected Vec3 getPosition() {
+            Vec3 floor = super.getPosition();
+            if (floor == null || mob.getRandom().nextBoolean()) return floor;
+            BlockPos pos = BlockPos.containing(floor);
+            int depth = 0;
+            while (depth < 48 && mob.level().getFluidState(pos.above(depth + 1)).is(FluidTags.WATER)) depth++;
+            return floor.add(0.0D, mob.getRandom().nextDouble() * depth / 3.0D, 0.0D);
+        }
+    }
+
     // Picks swim targets just above the floor
     static class FloorSwimGoal extends RandomSwimmingGoal {
         FloorSwimGoal(Guitarfish fish) { this(fish, 0.85D, 20); }

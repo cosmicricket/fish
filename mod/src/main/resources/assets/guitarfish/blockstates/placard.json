@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "guitarfish:block/placard"
+    },
+    "facing=east": {
+      "model": "guitarfish:block/placard",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "guitarfish:block/placard",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "guitarfish:block/placard",
+      "y": 270
+    }
+  }
+}

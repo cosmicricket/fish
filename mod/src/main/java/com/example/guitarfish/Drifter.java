@@ -1,10 +1,13 @@
 package com.example.guitarfish;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
-// A colony that just hangs in the water and drifts, turning very slowly
+// A colony that wanders slowly around the tank, rising and sinking as it goes
 public abstract class Drifter extends Guitarfish {
     protected Drifter(EntityType<? extends Drifter> type, Level level) { super(type, level); }
 
@@ -17,14 +20,24 @@ public abstract class Drifter extends Guitarfish {
     @Override
     protected boolean staysOnBottom() { return false; }
 
+    private boolean water(double x, double y, double z) {
+        return level().getFluidState(BlockPos.containing(x, y, z)).is(FluidTags.WATER);
+    }
+
     @Override
     public void aiStep() {
         resting = true;
         super.aiStep();
         if (level().isClientSide || !isInWater()) return;
-        double angle = tickCount * 0.003D + getId();
-        setDeltaMovement(Math.cos(angle) * 0.008D, Math.sin(tickCount * 0.01D) * 0.002D, Math.sin(angle) * 0.008D);
-        setYRot(getYRot() + 0.08F);
+        float turn = Mth.sin(tickCount * 0.004F + getId()) * 0.35F;
+        float r = getYRot() * Mth.DEG_TO_RAD;
+        if (!water(getX() - Mth.sin(r) * 2.5D, getY() + 0.4D, getZ() + Mth.cos(r) * 2.5D)) turn = 1.5F;
+        setYRot(getYRot() + turn);
+        r = getYRot() * Mth.DEG_TO_RAD;
+        double rise = Mth.sin(tickCount * 0.009F + getId()) * 0.012D;
+        if (!water(getX(), getY() + 2.0D, getZ())) rise = -0.012D;
+        else if (!water(getX(), getY() - 2.0D, getZ())) rise = 0.012D;
+        setDeltaMovement(-Mth.sin(r) * 0.016D, rise, Mth.cos(r) * 0.016D);
         yBodyRot = getYRot();
         yHeadRot = getYRot();
     }

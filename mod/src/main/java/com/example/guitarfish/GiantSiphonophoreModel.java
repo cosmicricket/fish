@@ -1241,8 +1241,11 @@ public class GiantSiphonophoreModel extends HierarchicalModel<Guitarfish> {
     @Override
     public void setupAnim(Guitarfish e, float swing, float amount, float age, float yaw, float pitch) {
         // a slow wave down the whole colony on top of its curled shape, with the tentacles trailing after it
+        float t = age + e.getId() * 37F;
+        float coil = 0.55F + 0.45F * Mth.sin(t * 0.007F);   // slowly curls up and straightens out
         for (int i = 0; i < chain.length; i++) {
-            chain[i].yRot = curve[i] + Mth.sin(age * 0.05F - i * 0.5F) * 0.07F;
+            chain[i].yRot = curve[i] * coil + Mth.sin(t * 0.05F - i * 0.55F) * 0.13F + Mth.sin(t * 0.017F + i * 0.23F) * 0.05F;
+            chain[i].xRot = Mth.sin(t * 0.035F - i * 0.45F) * 0.07F;
             for (int k = 0; k < 9; k++) {
                 chain[i].getChild("t" + k).xRot = 0.12F + Mth.sin(age * 0.06F - i * 0.5F - k * 0.4F) * 0.14F;
             }
