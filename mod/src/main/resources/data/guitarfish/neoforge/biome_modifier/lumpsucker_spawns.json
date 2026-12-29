@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:ocean",
+    "minecraft:cold_ocean",
+    "minecraft:frozen_ocean"
+  ],
+  "spawners": {
+    "type": "guitarfish:lumpsucker",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}
