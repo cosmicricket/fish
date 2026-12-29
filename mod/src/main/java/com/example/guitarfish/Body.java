@@ -34,6 +34,8 @@ class Body {
             case "tarpon" -> new float[] { 1.11F, 1.87F, 0.15F };
             case "amberjack" -> new float[] { 1.41F, 1.57F, 0.20F };
             case "cobia" -> new float[] { 1.34F, 1.65F, 0.18F };
+            case "sturgeon" -> new float[] { 1.21F, 1.81F, 0.20F };
+            case "whalefish" -> new float[] { 0.43F, 0.65F, 0.09F };
             default -> new float[] { 0.3F, 0.3F, 0.2F };
         };
     }

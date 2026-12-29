@@ -42,6 +42,9 @@ public class GuitarfishClient {
     static final ModelLayerLocation AMBERJACK = layer("amberjack");
     static final ModelLayerLocation COBIA = layer("cobia");
 
+    static final ModelLayerLocation STURGEON = layer("sturgeon");
+    static final ModelLayerLocation WHALEFISH = layer("whalefish");
+
     private static ModelLayerLocation layer(String name) {
         return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(GuitarfishMod.ID, name), "main");
     }
@@ -55,6 +58,8 @@ public class GuitarfishClient {
         e.registerLayerDefinition(GOLIATH_GROUPER, GoliathGrouperModel::createLayer);
         e.registerLayerDefinition(BAT_RAY, BatRayModel::createLayer);
         e.registerLayerDefinition(ARCHERFISH, ArcherfishModel::createLayer);
+        e.registerLayerDefinition(STURGEON, SturgeonModel::createLayer);
+        e.registerLayerDefinition(WHALEFISH, WhalefishModel::createLayer);
         e.registerLayerDefinition(TARPON, TarponModel::createLayer);
         e.registerLayerDefinition(AMBERJACK, AmberjackModel::createLayer);
         e.registerLayerDefinition(COBIA, CobiaModel::createLayer);
@@ -86,6 +91,10 @@ public class GuitarfishClient {
             c -> new FishRenderer<>(c, new BatRayModel(c.bakeLayer(BAT_RAY)), 0.3F, "bat_ray"));
         e.registerEntityRenderer(GuitarfishMod.ARCHERFISH.get(),
             c -> new FishRenderer<>(c, new ArcherfishModel(c.bakeLayer(ARCHERFISH)), 0.16F, "archerfish"));
+        e.registerEntityRenderer(GuitarfishMod.STURGEON.get(),
+            c -> new FishRenderer<>(c, new SturgeonModel(c.bakeLayer(STURGEON)), 0.7F, "sturgeon"));
+        e.registerEntityRenderer(GuitarfishMod.WHALEFISH.get(),
+            c -> new FishRenderer<>(c, new WhalefishModel(c.bakeLayer(WHALEFISH)), 0.25F, "whalefish"));
         e.registerEntityRenderer(GuitarfishMod.TARPON.get(),
             c -> new FishRenderer<>(c, new TarponModel(c.bakeLayer(TARPON)), 0.6F, "tarpon"));
         e.registerEntityRenderer(GuitarfishMod.AMBERJACK.get(),
@@ -139,6 +148,8 @@ public class GuitarfishClient {
         protected void scale(T e, PoseStack pose, float partial) {
             if (e instanceof BatRay) pose.scale(0.6F, 0.6F, 0.6F);
             if (e instanceof Archerfish) pose.scale(0.44F, 0.44F, 0.44F);
+            if (e instanceof Sturgeon) pose.scale(0.72F, 0.72F, 0.72F);
+            if (e instanceof Whalefish) pose.scale(0.36F, 0.36F, 0.36F);
             if (e instanceof Tarpon) pose.scale(0.65F, 0.65F, 0.65F);
             if (e instanceof Amberjack) pose.scale(0.84F, 0.84F, 0.84F);
             if (e instanceof Cobia) pose.scale(0.74F, 0.74F, 0.74F);

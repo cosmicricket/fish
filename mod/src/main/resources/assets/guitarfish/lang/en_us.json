@@ -40,5 +40,9 @@
   "entity.guitarfish.amberjack": "Amberjack",
   "item.guitarfish.amberjack_spawn_egg": "Amberjack Spawn Egg",
   "entity.guitarfish.cobia": "Cobia",
-  "item.guitarfish.cobia_spawn_egg": "Cobia Spawn Egg"
+  "item.guitarfish.cobia_spawn_egg": "Cobia Spawn Egg",
+  "entity.guitarfish.sturgeon": "White Sturgeon",
+  "item.guitarfish.sturgeon_spawn_egg": "White Sturgeon Spawn Egg",
+  "entity.guitarfish.whalefish": "Whalefish",
+  "item.guitarfish.whalefish_spawn_egg": "Whalefish Spawn Egg"
 }
