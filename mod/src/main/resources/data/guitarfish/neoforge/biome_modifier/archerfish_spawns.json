@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp",
+    "minecraft:river"
+  ],
+  "spawners": {
+    "type": "guitarfish:archerfish",
+    "weight": 8,
+    "minCount": 3,
+    "maxCount": 5
+  }
+}

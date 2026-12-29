@@ -1,0 +1,16 @@
+{
+  "entity.guitarfish.guitarfish": "Guitarfish",
+  "item.guitarfish.guitarfish_spawn_egg": "Guitarfish Spawn Egg",
+  "entity.guitarfish.bowmouth": "Bowmouth Guitarfish",
+  "item.guitarfish.bowmouth_spawn_egg": "Bowmouth Guitarfish Spawn Egg",
+  "entity.guitarfish.alligator_gar": "Alligator Gar",
+  "item.guitarfish.alligator_gar_spawn_egg": "Alligator Gar Spawn Egg",
+  "entity.guitarfish.sawfish": "Sawfish",
+  "item.guitarfish.sawfish_spawn_egg": "Sawfish Spawn Egg",
+  "entity.guitarfish.goliath_grouper": "Goliath Grouper",
+  "item.guitarfish.goliath_grouper_spawn_egg": "Goliath Grouper Spawn Egg",
+  "entity.guitarfish.bat_ray": "Bat Ray",
+  "item.guitarfish.bat_ray_spawn_egg": "Bat Ray Spawn Egg",
+  "entity.guitarfish.archerfish": "Archerfish",
+  "item.guitarfish.archerfish_spawn_egg": "Archerfish Spawn Egg"
+}
