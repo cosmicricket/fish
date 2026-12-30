@@ -1,0 +1,28 @@
+{
+ "render_type": "minecraft:translucent",
+ "ambientocclusion": false,
+ "textures": {
+  "t": "guitarfish:block/pink_water",
+  "particle": "guitarfish:block/tank_glass_edge"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0.9
+   ],
+   "to": [
+    16,
+    16,
+    0.91
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}
