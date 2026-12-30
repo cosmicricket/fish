@@ -15,6 +15,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.behavior.BehaviorUtils;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
@@ -44,20 +45,31 @@ public class Guitarfish extends AbstractFish {
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(0, new RestGoal(this));
-        goalSelector.addGoal(1, new FloorSwimGoal(this));
+        if (getClass() == Guitarfish.class) {
+            registerFloorGoals(2400);
+            return;
+        }
+        goalSelector.addGoal(1, new LowSwimGoal(this));
     }
 
-    // Open-water swimmers override this to false
-    protected boolean staysOnBottom() { return true; }
+    // long slow cruising along the floor, with a lie down now and then
+    protected void registerFloorGoals(int restChance) {
+        goalSelector.addGoal(0, new RestGoal(this, restChance));
+        goalSelector.addGoal(1, new FloorCruiseGoal(this));
+    }
+
+    // the guitarfish hugs the floor, as do the kinds that override this
+    protected boolean staysOnBottom() { return getClass() == Guitarfish.class; }
 
     @Override
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide) return;
         unstick.tick(this, resting);
-        if (isInWater()) {
-            Body.keepClear(this);
+        // no wall dodging inside a tank cell, it is all wall
+        boolean inCell = level().getBlockState(blockPosition()).getBlock() instanceof TankGlassBlock;
+        if (isInWater() && !inCell) {
+            if (getClass() != Chiton.class) Body.keepClear(this);
             // turn early, before the nose reaches the glass
             if (wallWait > 0) wallWait--;
             else if (!resting && !getNavigation().isDone() && Body.wallAhead(this)) {
@@ -65,18 +77,57 @@ public class Guitarfish extends AbstractFish {
                 wallWait = 30;
             }
         }
-        // bottom dwellers hover just off the floor, and only touch it while resting
-        if (staysOnBottom() && !resting && isInWater()) {
-            if (onGround() || floorWithin(0.25D)) {
-                setDeltaMovement(getDeltaMovement().add(0.0D, 0.012D, 0.0D));
-            } else if (!floorWithin(1.2D)) {
-                setDeltaMovement(getDeltaMovement().add(0.0D, -0.004D, 0.0D));
-            }
+        // now and then drop the current path and head somewhere else
+        if (!resting && isInWater() && !inCell && !(this instanceof Chiton) && !staysOnBottom()
+                && !getNavigation().isDone() && random.nextInt(240) == 0) {
+            getNavigation().stop();
+        }
+        // every kind holds its own depth, whatever the pathfinding wants
+        if (!resting && isInWater() && !inCell) holdDepth();
+    }
+
+    // lowest and highest height this kind swims at, given the floor and the water line; null is anywhere
+    protected double[] depthBand(double floor, double surface) {
+        if (staysOnBottom()) return new double[] { floor + 0.08D, floor + 0.6D };
+        return new double[] { floor + clearance(floor, surface), Double.MAX_VALUE };
+    }
+
+    // room kept under a swimming fish
+    protected static double clearance(double floor, double surface) {
+        return Math.min(1.0D, (surface - floor) * 0.3D);
+    }
+
+    // the bottom half of the tank, however deep, without touching the floor
+    protected double[] lowerWater(double floor, double surface) {
+        double low = floor + clearance(floor, surface);
+        double depth = surface - floor;
+        double high = floor + depth * 0.5D;
+        return new double[] { low, Math.max(low + 0.2D, high) };
+    }
+
+    private void holdDepth() {
+        BlockPos here = blockPosition();
+        if (!level().getFluidState(here).is(FluidTags.WATER)) return;
+        BlockPos.MutableBlockPos low = here.mutable();
+        for (int i = 0; i < 48 && open(low.below()); i++) low.move(Direction.DOWN);
+        BlockPos.MutableBlockPos high = here.mutable();
+        for (int i = 0; i < 48 && level().getFluidState(high.above()).is(FluidTags.WATER); i++) high.move(Direction.UP);
+        double[] band = depthBand(low.getY(), high.getY() + 0.89D);
+        if (band == null) return;
+        Vec3 v = getDeltaMovement();
+        if (getY() > band[1] + 1.5D && v.y > -0.07D) {
+            // well above its half of a deep tank, so head down with more purpose
+            setDeltaMovement(v.add(0.0D, -0.018D, 0.0D));
+        } else if (getY() > band[1] && v.y > -0.035D) {
+            setDeltaMovement(v.add(0.0D, -0.01D, 0.0D));
+        } else if (getY() < band[0] && v.y < 0.035D) {
+            setDeltaMovement(v.add(0.0D, 0.012D, 0.0D));
         }
     }
 
-    private boolean floorWithin(double distance) {
-        return !level().noCollision(this, getBoundingBox().move(0.0D, -distance, 0.0D));
+    private boolean open(BlockPos pos) {
+        return level().getFluidState(pos).is(FluidTags.WATER)
+                && level().getBlockState(pos).getCollisionShape(level(), pos).isEmpty();
     }
 
     @Override
@@ -100,6 +151,7 @@ public class Guitarfish extends AbstractFish {
         CruiseControl(Guitarfish fish) { super(fish); }
 
         private boolean ledgeAhead() {
+            if (mob.level().getBlockState(mob.blockPosition()).getBlock() instanceof TankGlassBlock) return false;
             double reach = mob.getBbWidth() / 2.0D + 0.8D;
             float yaw = mob.getYRot() * Mth.DEG_TO_RAD;
             BlockPos ahead = BlockPos.containing(mob.getX() - Mth.sin(yaw) * reach, mob.getY() + 0.1D,
@@ -117,6 +169,11 @@ public class Guitarfish extends AbstractFish {
                 return;
             }
             float target = (float) (speedModifier * mob.getAttributeValue(Attributes.MOVEMENT_SPEED));
+            // floor cruisers glide at one steady slow pace in wide, straight sweeps
+            boolean cruiser = ((Guitarfish) mob).staysOnBottom();
+            // each fish speeds up and eases off on its own rhythm
+            float time = mob.tickCount + mob.getId() * 37.0F;
+            target *= cruiser ? 0.75F : 1.0F + 0.2F * Mth.sin(time * 0.023F);
             mob.setSpeed(Mth.lerp(0.05F, mob.getSpeed(), target));
             double dx = wantedX - mob.getX();
             double dy = wantedY - mob.getY();
@@ -131,7 +188,12 @@ public class Guitarfish extends AbstractFish {
             }
             if (dx != 0.0D || dz != 0.0D) {
                 float yaw = (float) (Mth.atan2(dz, dx) * (180.0D / Math.PI)) - 90.0F;
-                float next = rotlerp(mob.getYRot(), yaw, mob.horizontalCollision ? 15.0F : 5.0F);
+                // weave a little on the way there instead of swimming dead straight
+                if (mob.isInWater() && !cruiser && !(mob instanceof Chiton) && !mob.horizontalCollision
+                        && dx * dx + dz * dz > 4.0D) {
+                    yaw += 24.0F * Mth.sin(time * 0.041F) + 12.0F * Mth.sin(time * 0.097F);
+                }
+                float next = rotlerp(mob.getYRot(), yaw, mob.horizontalCollision ? 15.0F : cruiser ? 2.5F : 5.0F);
                 // in tight spots, turn gently so the tail does not sweep through the wall
                 if (Body.swingsInto(mob, next)) next = rotlerp(mob.getYRot(), yaw, 1.0F);
                 mob.setYRot(next);
@@ -144,15 +206,17 @@ public class Guitarfish extends AbstractFish {
     static class RestGoal extends Goal {
         private final Guitarfish fish;
         private int ticks;
+        private final int chance;
 
-        RestGoal(Guitarfish fish) {
+        RestGoal(Guitarfish fish, int chance) {
             this.fish = fish;
+            this.chance = chance;
             setFlags(EnumSet.of(Goal.Flag.MOVE));
         }
 
         @Override
         public boolean canUse() {
-            return fish.isInWater() && fish.getRandom().nextInt(reducedTickDelay(1200)) == 0;
+            return fish.isInWater() && fish.getRandom().nextInt(reducedTickDelay(chance)) == 0;
         }
 
         @Override
@@ -183,29 +247,39 @@ public class Guitarfish extends AbstractFish {
         }
     }
 
-    // Uses the whole tank, and dips down to the floor about half the time
-    static class MixedSwimGoal extends FloorSwimGoal {
+    // Uses the whole tank
+    static class MixedSwimGoal extends RandomSwimmingGoal {
         MixedSwimGoal(Guitarfish fish) { super(fish, 0.85D, 20); }
-
-        @Override
-        protected Vec3 getPosition() {
-            if (mob.getRandom().nextInt(100) < 45) return super.getPosition();
-            return net.minecraft.world.entity.ai.behavior.BehaviorUtils.getRandomSwimmablePos(mob, 10, 7);
-        }
     }
 
-    // Half the time on the floor, the other half somewhere in the lower third of the water
+    // Picks targets in the lower water, clear of the floor
     static class LowSwimGoal extends FloorSwimGoal {
         LowSwimGoal(Guitarfish fish) { super(fish, 0.85D, 20); }
 
         @Override
         protected Vec3 getPosition() {
             Vec3 floor = super.getPosition();
-            if (floor == null || mob.getRandom().nextBoolean()) return floor;
+            if (floor == null) return null;
             BlockPos pos = BlockPos.containing(floor);
-            int depth = 0;
-            while (depth < 48 && mob.level().getFluidState(pos.above(depth + 1)).is(FluidTags.WATER)) depth++;
-            return floor.add(0.0D, mob.getRandom().nextDouble() * depth / 3.0D, 0.0D);
+            int depth = 1;
+            while (depth < 48 && mob.level().getFluidState(pos.above(depth)).is(FluidTags.WATER)) depth++;
+            double[] band = ((Guitarfish) mob).lowerWater(pos.getY(), pos.getY() + depth - 0.11D);
+            return new Vec3(floor.x, band[0] + mob.getRandom().nextDouble() * (band[1] - band[0]), floor.z);
+        }
+    }
+
+    // Picks swim targets just under the water line
+    static class SurfaceSwimGoal extends RandomSwimmingGoal {
+        SurfaceSwimGoal(Guitarfish fish) { super(fish, 0.9D, 20); }
+
+        @Override
+        protected Vec3 getPosition() {
+            Vec3 target = super.getPosition();
+            if (target == null) return null;
+            BlockPos.MutableBlockPos pos = BlockPos.containing(target).mutable();
+            for (int i = 0; i < 48 && mob.level().getFluidState(pos.above()).is(FluidTags.WATER); i++) pos.move(Direction.UP);
+            if (mob.level().getFluidState(pos.below()).is(FluidTags.WATER)) pos.move(Direction.DOWN);
+            return Vec3.atBottomCenterOf(pos).add(0, 0.2, 0);
         }
     }
 
@@ -217,7 +291,7 @@ public class Guitarfish extends AbstractFish {
 
         @Override
         protected Vec3 getPosition() {
-            Vec3 target = super.getPosition();
+            Vec3 target = pick();
             if (target == null) return null;
             BlockPos.MutableBlockPos pos = BlockPos.containing(target).mutable();
             while (pos.getY() > mob.level().getMinBuildHeight()
@@ -225,6 +299,32 @@ public class Guitarfish extends AbstractFish {
                 pos.move(Direction.DOWN);
             }
             return Vec3.atBottomCenterOf(pos).add(0, 0.45, 0);
+        }
+
+        protected Vec3 pick() { return super.getPosition(); }
+    }
+
+    // Keeps moving, choosing far spots that are mostly ahead of it so it rarely doubles back
+    static class FloorCruiseGoal extends FloorSwimGoal {
+        FloorCruiseGoal(Guitarfish fish) { super(fish, 0.85D, 2); }
+
+        @Override
+        protected Vec3 pick() {
+            float yaw = mob.getYRot() * Mth.DEG_TO_RAD;
+            Vec3 heading = new Vec3(-Mth.sin(yaw), 0.0D, Mth.cos(yaw));
+            Vec3 best = null;
+            double bestScore = -Double.MAX_VALUE;
+            for (int i = 0; i < 6; i++) {
+                Vec3 spot = BehaviorUtils.getRandomSwimmablePos(mob, 16, 4);
+                if (spot == null) continue;
+                Vec3 way = new Vec3(spot.x - mob.getX(), 0.0D, spot.z - mob.getZ());
+                double score = way.normalize().dot(heading) * 8.0D + Math.min(way.length(), 14.0D);
+                if (score > bestScore) {
+                    bestScore = score;
+                    best = spot;
+                }
+            }
+            return best;
         }
     }
 }

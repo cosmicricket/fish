@@ -12,7 +12,6 @@ public class NurseShark extends Guitarfish {
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(0, new RestGoal(this));
         goalSelector.addGoal(1, new MixedSwimGoal(this));
     }
 }

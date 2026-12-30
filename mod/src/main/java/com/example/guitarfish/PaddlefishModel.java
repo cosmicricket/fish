@@ -25,15 +25,6 @@ public class PaddlefishModel extends HierarchicalModel<Guitarfish> {
         PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0F, 24F, 0F));
         PartDefinition seg1 = body.addOrReplaceChild("seg1", CubeListBuilder.create(), PartPose.offset(0.000F, -9.986F, 8.000F));
         PartDefinition seg2 = seg1.addOrReplaceChild("seg2", CubeListBuilder.create(), PartPose.offset(0.000F, 0.000F, 13.000F));
-        body.addOrReplaceChild("p0",
-            CubeListBuilder.create().texOffs(0, 0).addBox(-2.000F, -0.500F, -1.000F, 4.000F, 1.000F, 2.000F, new CubeDeformation(0.000F, -0.050F, 0.000F)),
-            PartPose.offsetAndRotation(0.000F, -11.636F, -41.000F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p1",
-            CubeListBuilder.create().texOffs(13, 0).addBox(-3.000F, -0.500F, -4.000F, 6.000F, 1.000F, 8.000F, new CubeDeformation(-0.197F, 0.051F, 0.000F)),
-            PartPose.offsetAndRotation(0.000F, -11.636F, -36.000F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p2",
-            CubeListBuilder.create().texOffs(42, 0).addBox(-2.000F, -0.500F, -2.500F, 4.000F, 1.000F, 5.000F, new CubeDeformation(0.206F, 0.153F, 0.000F)),
-            PartPose.offsetAndRotation(0.000F, -11.636F, -29.500F, 0.0000F, -0.0000F, 0.0000F));
         body.addOrReplaceChild("p3",
             CubeListBuilder.create().texOffs(61, 0).addBox(-1.500F, -1.000F, -3.000F, 3.000F, 2.000F, 6.000F, new CubeDeformation(-0.006F, -0.096F, 0.000F)),
             PartPose.offsetAndRotation(0.015F, -11.606F, -24.000F, 0.0000F, -0.0000F, 0.0000F));
@@ -118,6 +109,21 @@ public class PaddlefishModel extends HierarchicalModel<Guitarfish> {
         seg2.addOrReplaceChild("p30",
             CubeListBuilder.create().texOffs(94, 42).addBox(-0.500F, -0.750F, -1.250F, 1.000F, 10.000F, 4.000F, new CubeDeformation(0.056F, -0.247F, 0.250F)),
             PartPose.offsetAndRotation(0.000F, 0.000F, 10.500F, 0.8029F, -0.0000F, 0.0000F));
+        body.addOrReplaceChild("paddle0",
+            CubeListBuilder.create().texOffs(0, 100).addBox(-2.000F, -0.500F, -10.000F, 4.000F, 1.000F, 20.000F, new CubeDeformation(0.000F, -0.050F, -0.100F)),
+            PartPose.offsetAndRotation(0.000F, -11.620F, -33.400F, 0.0F, 0.0000F, 0.0F));
+        body.addOrReplaceChild("paddle1",
+            CubeListBuilder.create().texOffs(49, 100).addBox(-1.000F, -0.500F, -8.000F, 2.000F, 1.000F, 16.000F, new CubeDeformation(-0.150F, -0.080F, -0.204F)),
+            PartPose.offsetAndRotation(1.605F, -11.620F, -31.843F, 0.0F, 3.0324F, 0.0F));
+        body.addOrReplaceChild("paddle2",
+            CubeListBuilder.create().texOffs(86, 100).addBox(-1.000F, -0.500F, -2.500F, 2.000F, 1.000F, 5.000F, new CubeDeformation(-0.050F, -0.120F, 0.074F)),
+            PartPose.offsetAndRotation(1.383F, -11.620F, -41.262F, 0.0F, -2.7214F, 0.0F));
+        body.addOrReplaceChild("paddle3",
+            CubeListBuilder.create().texOffs(101, 100).addBox(-1.000F, -0.500F, -8.000F, 2.000F, 1.000F, 16.000F, new CubeDeformation(-0.150F, -0.100F, -0.204F)),
+            PartPose.offsetAndRotation(-1.605F, -11.620F, -31.843F, 0.0F, -3.0324F, 0.0F));
+        body.addOrReplaceChild("paddle4",
+            CubeListBuilder.create().texOffs(138, 100).addBox(-1.000F, -0.500F, -2.500F, 2.000F, 1.000F, 5.000F, new CubeDeformation(-0.050F, -0.140F, 0.074F)),
+            PartPose.offsetAndRotation(-1.383F, -11.620F, -41.262F, 0.0F, 2.7214F, 0.0F));
         return LayerDefinition.create(mesh, 256, 256);
     }
 

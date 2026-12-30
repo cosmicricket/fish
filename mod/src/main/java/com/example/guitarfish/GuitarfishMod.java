@@ -68,7 +68,7 @@ public class GuitarfishMod {
         () -> new DeferredSpawnEggItem(PORT_JACKSON, 0x9E886E, 0x3E3128, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Lumpsucker>> LUMPSUCKER = ENTITIES.register("lumpsucker",
-        () -> EntityType.Builder.of(Lumpsucker::new, MobCategory.WATER_AMBIENT).sized(0.35F, 0.28F).build("lumpsucker"));
+        () -> EntityType.Builder.of(Lumpsucker::new, MobCategory.WATER_AMBIENT).sized(0.3F, 0.24F).build("lumpsucker"));
     static final DeferredItem<DeferredSpawnEggItem> LUMPSUCKER_EGG = ITEMS.register("lumpsucker_spawn_egg",
         () -> new DeferredSpawnEggItem(LUMPSUCKER, 0x607A80, 0x805E3E, new Item.Properties()));
 
@@ -153,34 +153,34 @@ public class GuitarfishMod {
         () -> new DeferredSpawnEggItem(BLUE_GLAUCUS, 0x3468C4, 0xBED4E4, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<SandDollar>> SAND_DOLLAR = ENTITIES.register("sand_dollar",
-        () -> EntityType.Builder.of(SandDollar::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.12F).build("sand_dollar"));
+        () -> EntityType.Builder.of(SandDollar::new, MobCategory.WATER_AMBIENT).sized(0.6F, 0.15F).build("sand_dollar"));
     static final DeferredItem<DeferredSpawnEggItem> SAND_DOLLAR_EGG = ITEMS.register("sand_dollar_spawn_egg",
         () -> new DeferredSpawnEggItem(SAND_DOLLAR, 0x60466F, 0xBCA0C4, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<SandDollar>> BLEACHED_SAND_DOLLAR = ENTITIES.register("bleached_sand_dollar",
-        () -> EntityType.Builder.of(SandDollar::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.12F).build("bleached_sand_dollar"));
+        () -> EntityType.Builder.of(SandDollar::new, MobCategory.WATER_AMBIENT).sized(0.6F, 0.15F).build("bleached_sand_dollar"));
     static final DeferredItem<DeferredSpawnEggItem> BLEACHED_SAND_DOLLAR_EGG = ITEMS.register("bleached_sand_dollar_spawn_egg",
         () -> new DeferredSpawnEggItem(BLEACHED_SAND_DOLLAR, 0xE2DAC8, 0x96846E, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Frogfish>> RED_FROGFISH = ENTITIES.register("red_frogfish",
-        () -> EntityType.Builder.of(Frogfish::new, MobCategory.WATER_AMBIENT).sized(0.55F, 0.45F).build("red_frogfish"));
+        () -> EntityType.Builder.of(Frogfish::new, MobCategory.WATER_AMBIENT).sized(0.85F, 0.7F).build("red_frogfish"));
     static final DeferredItem<DeferredSpawnEggItem> RED_FROGFISH_EGG = ITEMS.register("red_frogfish_spawn_egg",
         () -> new DeferredSpawnEggItem(RED_FROGFISH, 0xC43E2E, 0x841E1E, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Frogfish>> YELLOW_FROGFISH = ENTITIES.register("yellow_frogfish",
-        () -> EntityType.Builder.of(Frogfish::new, MobCategory.WATER_AMBIENT).sized(0.55F, 0.45F).build("yellow_frogfish"));
+        () -> EntityType.Builder.of(Frogfish::new, MobCategory.WATER_AMBIENT).sized(0.85F, 0.7F).build("yellow_frogfish"));
     static final DeferredItem<DeferredSpawnEggItem> YELLOW_FROGFISH_EGG = ITEMS.register("yellow_frogfish_spawn_egg",
         () -> new DeferredSpawnEggItem(YELLOW_FROGFISH, 0xE4AA34, 0xC46C24, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Frogfish>> WHITE_FROGFISH = ENTITIES.register("white_frogfish",
-        () -> EntityType.Builder.of(Frogfish::new, MobCategory.WATER_AMBIENT).sized(0.55F, 0.45F).build("white_frogfish"));
+        () -> EntityType.Builder.of(Frogfish::new, MobCategory.WATER_AMBIENT).sized(0.85F, 0.7F).build("white_frogfish"));
     static final DeferredItem<DeferredSpawnEggItem> WHITE_FROGFISH_EGG = ITEMS.register("white_frogfish_spawn_egg",
         () -> new DeferredSpawnEggItem(WHITE_FROGFISH, 0xE2DED0, 0xBA9682, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Wobbegong>> WOBBEGONG = ENTITIES.register("wobbegong",
         () -> EntityType.Builder.of(Wobbegong::new, MobCategory.WATER_AMBIENT).sized(1.1F, 0.45F).build("wobbegong"));
     static final DeferredItem<DeferredSpawnEggItem> WOBBEGONG_EGG = ITEMS.register("wobbegong_spawn_egg",
-        () -> new DeferredSpawnEggItem(WOBBEGONG, 0xA88E64, 0x483626, new Item.Properties()));
+        () -> new DeferredSpawnEggItem(WOBBEGONG, 0x946A42, 0x624228, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<ZebraShark>> ZEBRA_SHARK = ENTITIES.register("zebra_shark",
         () -> EntityType.Builder.of(ZebraShark::new, MobCategory.WATER_AMBIENT).sized(1.2F, 0.55F).build("zebra_shark"));
@@ -197,9 +197,93 @@ public class GuitarfishMod {
     static final DeferredItem<DeferredSpawnEggItem> PORCUPINEFISH_EGG = ITEMS.register("porcupinefish_spawn_egg",
         () -> new DeferredSpawnEggItem(PORCUPINEFISH, 0xB69C70, 0x3E2E22, new Item.Properties()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<ZooAnimal>> ORANGUTAN_MALE = ENTITIES.register("orangutan_male",
+        () -> EntityType.Builder.<ZooAnimal>of(ZooAnimal::new, MobCategory.CREATURE).sized(1.0F, 1.4F).build("orangutan_male"));
+    static final DeferredItem<DeferredSpawnEggItem> ORANGUTAN_MALE_EGG = ITEMS.register("orangutan_male_spawn_egg",
+        () -> new DeferredSpawnEggItem(ORANGUTAN_MALE, 0x964638, 0x706E70, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ZooAnimal>> ORANGUTAN_FEMALE = ENTITIES.register("orangutan_female",
+        () -> EntityType.Builder.<ZooAnimal>of(ZooAnimal::new, MobCategory.CREATURE).sized(0.85F, 1.15F).build("orangutan_female"));
+    static final DeferredItem<DeferredSpawnEggItem> ORANGUTAN_FEMALE_EGG = ITEMS.register("orangutan_female_spawn_egg",
+        () -> new DeferredSpawnEggItem(ORANGUTAN_FEMALE, 0x964638, 0xB29486, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ZooAnimal>> ORANGUTAN_BABY = ENTITIES.register("orangutan_baby",
+        () -> EntityType.Builder.<ZooAnimal>of(ZooAnimal::new, MobCategory.CREATURE).sized(0.45F, 0.6F).build("orangutan_baby"));
+    static final DeferredItem<DeferredSpawnEggItem> ORANGUTAN_BABY_EGG = ITEMS.register("orangutan_baby_spawn_egg",
+        () -> new DeferredSpawnEggItem(ORANGUTAN_BABY, 0xA65642, 0xB2A096, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ZooAnimal>> CHIMPANZEE = ENTITIES.register("chimpanzee",
+        () -> EntityType.Builder.<ZooAnimal>of(ZooAnimal::new, MobCategory.CREATURE).sized(0.85F, 1.2F).build("chimpanzee"));
+    static final DeferredItem<DeferredSpawnEggItem> CHIMPANZEE_EGG = ITEMS.register("chimpanzee_spawn_egg",
+        () -> new DeferredSpawnEggItem(CHIMPANZEE, 0x2E2A2A, 0x967662, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ZooAnimal>> CHIMPANZEE_BABY = ENTITIES.register("chimpanzee_baby",
+        () -> EntityType.Builder.<ZooAnimal>of(ZooAnimal::new, MobCategory.CREATURE).sized(0.4F, 0.55F).build("chimpanzee_baby"));
+    static final DeferredItem<DeferredSpawnEggItem> CHIMPANZEE_BABY_EGG = ITEMS.register("chimpanzee_baby_spawn_egg",
+        () -> new DeferredSpawnEggItem(CHIMPANZEE_BABY, 0x2E2A2A, 0xD8B8A2, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ZooAnimal>> LEMUR = ENTITIES.register("lemur",
+        () -> EntityType.Builder.<ZooAnimal>of(ZooAnimal::new, MobCategory.CREATURE).sized(0.6F, 0.7F).build("lemur"));
+    static final DeferredItem<DeferredSpawnEggItem> LEMUR_EGG = ITEMS.register("lemur_spawn_egg",
+        () -> new DeferredSpawnEggItem(LEMUR, 0x969292, 0x221E20, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ZooAnimal>> GIBBON = ENTITIES.register("gibbon",
+        () -> EntityType.Builder.<ZooAnimal>of(ZooAnimal::new, MobCategory.CREATURE).sized(0.55F, 0.9F).build("gibbon"));
+    static final DeferredItem<DeferredSpawnEggItem> GIBBON_EGG = ITEMS.register("gibbon_spawn_egg",
+        () -> new DeferredSpawnEggItem(GIBBON, 0xD4C2A4, 0x4C4446, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ZooAnimal>> GILA_MONSTER = ENTITIES.register("gila_monster",
+        () -> EntityType.Builder.<ZooAnimal>of(ZooAnimal::new, MobCategory.CREATURE).sized(0.6F, 0.25F).build("gila_monster"));
+    static final DeferredItem<DeferredSpawnEggItem> GILA_MONSTER_EGG = ITEMS.register("gila_monster_spawn_egg",
+        () -> new DeferredSpawnEggItem(GILA_MONSTER, 0x26201F, 0xE08064, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> MOSSY_CHITON = ENTITIES.register("mossy_chiton",
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.2F).build("mossy_chiton"));
+    static final DeferredItem<DeferredSpawnEggItem> MOSSY_CHITON_EGG = ITEMS.register("mossy_chiton_spawn_egg",
+        () -> new DeferredSpawnEggItem(MOSSY_CHITON, 0x786848, 0x485034, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> BLACK_CHITON = ENTITIES.register("black_chiton",
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.2F).build("black_chiton"));
+    static final DeferredItem<DeferredSpawnEggItem> BLACK_CHITON_EGG = ITEMS.register("black_chiton_spawn_egg",
+        () -> new DeferredSpawnEggItem(BLACK_CHITON, 0x3A3636, 0x80807C, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> PURPLE_CHITON = ENTITIES.register("purple_chiton",
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.2F).build("purple_chiton"));
+    static final DeferredItem<DeferredSpawnEggItem> PURPLE_CHITON_EGG = ITEMS.register("purple_chiton_spawn_egg",
+        () -> new DeferredSpawnEggItem(PURPLE_CHITON, 0x80766E, 0x5C4456, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> BLUE_CHITON = ENTITIES.register("blue_chiton",
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.2F).build("blue_chiton"));
+    static final DeferredItem<DeferredSpawnEggItem> BLUE_CHITON_EGG = ITEMS.register("blue_chiton_spawn_egg",
+        () -> new DeferredSpawnEggItem(BLUE_CHITON, 0x706E6C, 0x3A4C62, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> GREEN_CHITON = ENTITIES.register("green_chiton",
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.2F).build("green_chiton"));
+    static final DeferredItem<DeferredSpawnEggItem> GREEN_CHITON_EGG = ITEMS.register("green_chiton_spawn_egg",
+        () -> new DeferredSpawnEggItem(GREEN_CHITON, 0x7A6040, 0x405638, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ZooAnimal>> BLACK_GIBBON = ENTITIES.register("black_gibbon",
+        () -> EntityType.Builder.<ZooAnimal>of(ZooAnimal::new, MobCategory.CREATURE).sized(0.55F, 0.9F).build("black_gibbon"));
+    static final DeferredItem<DeferredSpawnEggItem> BLACK_GIBBON_EGG = ITEMS.register("black_gibbon_spawn_egg",
+        () -> new DeferredSpawnEggItem(BLACK_GIBBON, 0x262224, 0xDEDAD2, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ZooAnimal>> BROWN_GIBBON = ENTITIES.register("brown_gibbon",
+        () -> EntityType.Builder.<ZooAnimal>of(ZooAnimal::new, MobCategory.CREATURE).sized(0.55F, 0.9F).build("brown_gibbon"));
+    static final DeferredItem<DeferredSpawnEggItem> BROWN_GIBBON_EGG = ITEMS.register("brown_gibbon_spawn_egg",
+        () -> new DeferredSpawnEggItem(BROWN_GIBBON, 0x886244, 0xE6DCCC, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ZooAnimal>> GOLDEN_GIBBON = ENTITIES.register("golden_gibbon",
+        () -> EntityType.Builder.<ZooAnimal>of(ZooAnimal::new, MobCategory.CREATURE).sized(0.55F, 0.9F).build("golden_gibbon"));
+    static final DeferredItem<DeferredSpawnEggItem> GOLDEN_GIBBON_EGG = ITEMS.register("golden_gibbon_spawn_egg",
+        () -> new DeferredSpawnEggItem(GOLDEN_GIBBON, 0xD6AA6C, 0xECD6AC, new Item.Properties()));
+
     public GuitarfishMod(IEventBus bus) {
+        WildSpawns.init();
+        Resize.register();
         ENTITIES.register(bus);
         Placards.register(bus);
+        TankBlocks.register(bus);
+        ExhibitSigns.register(bus);
         ITEMS.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(GUITARFISH.get(), Guitarfish.createAttributes().build()));
         bus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(GUITARFISH.get(), SpawnPlacementTypes.IN_WATER,
@@ -305,6 +389,22 @@ public class GuitarfishMod {
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(ZEBRA_SHARK.get(), Guitarfish.createAttributes().build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(CONGER_EEL.get(), Guitarfish.createAttributes().build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(PORCUPINEFISH.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(ORANGUTAN_MALE.get(), ZooAnimal.createAttributes(0.14D).build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(ORANGUTAN_FEMALE.get(), ZooAnimal.createAttributes(0.15D).build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(ORANGUTAN_BABY.get(), ZooAnimal.createAttributes(0.14D).build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(CHIMPANZEE.get(), ZooAnimal.createAttributes(0.2D).build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(CHIMPANZEE_BABY.get(), ZooAnimal.createAttributes(0.18D).build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(LEMUR.get(), ZooAnimal.createAttributes(0.22D).build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(GIBBON.get(), ZooAnimal.createAttributes(0.2D).build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(GILA_MONSTER.get(), ZooAnimal.createAttributes(0.1D).build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(MOSSY_CHITON.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(BLACK_CHITON.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(PURPLE_CHITON.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(BLUE_CHITON.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(GREEN_CHITON.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(BLACK_GIBBON.get(), ZooAnimal.createAttributes(0.2D).build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(BROWN_GIBBON.get(), ZooAnimal.createAttributes(0.2D).build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(GOLDEN_GIBBON.get(), ZooAnimal.createAttributes(0.2D).build()));
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
                 e.accept(GUITARFISH_EGG.get());
@@ -314,6 +414,22 @@ public class GuitarfishMod {
                 e.accept(GOLIATH_GROUPER_EGG.get());
                 e.accept(BAT_RAY_EGG.get());
                 e.accept(ARCHERFISH_EGG.get());
+                e.accept(ORANGUTAN_MALE_EGG.get());
+                e.accept(ORANGUTAN_FEMALE_EGG.get());
+                e.accept(ORANGUTAN_BABY_EGG.get());
+                e.accept(CHIMPANZEE_EGG.get());
+                e.accept(CHIMPANZEE_BABY_EGG.get());
+                e.accept(LEMUR_EGG.get());
+                e.accept(GIBBON_EGG.get());
+                e.accept(BLACK_GIBBON_EGG.get());
+                e.accept(BROWN_GIBBON_EGG.get());
+                e.accept(GOLDEN_GIBBON_EGG.get());
+                e.accept(GILA_MONSTER_EGG.get());
+                e.accept(MOSSY_CHITON_EGG.get());
+                e.accept(BLACK_CHITON_EGG.get());
+                e.accept(PURPLE_CHITON_EGG.get());
+                e.accept(BLUE_CHITON_EGG.get());
+                e.accept(GREEN_CHITON_EGG.get());
                 e.accept(PORCUPINEFISH_EGG.get());
                 e.accept(CONGER_EEL_EGG.get());
                 e.accept(ZEBRA_SHARK_EGG.get());

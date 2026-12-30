@@ -6,6 +6,8 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 public class SiphonophoreModel extends HierarchicalModel<Guitarfish> {
     private final ModelPart root;
@@ -404,15 +406,38 @@ public class SiphonophoreModel extends HierarchicalModel<Guitarfish> {
 
     @Override
     public void setupAnim(Guitarfish e, float swing, float amount, float age, float yaw, float pitch) {
-        // a slow wave down the whole colony on top of its curled shape, with the tentacles trailing after it
+        // deep sea movement: loops travel down the colony in three directions while it winds up and lets go
         float t = age + e.getId() * 37F;
-        float coil = 0.55F + 0.45F * Mth.sin(t * 0.007F);   // slowly curls up and straightens out
+        float coil = 1.05F + 0.95F * Mth.sin(t * 0.021F);
         for (int i = 0; i < chain.length; i++) {
-            chain[i].yRot = curve[i] * coil + Mth.sin(t * 0.05F - i * 0.55F) * 0.13F + Mth.sin(t * 0.017F + i * 0.23F) * 0.05F;
-            chain[i].xRot = Mth.sin(t * 0.035F - i * 0.45F) * 0.07F;
+            float along = i * 0.55F;
+            float swell = 0.75F + 0.25F * Mth.sin(t * 0.031F - along * 0.6F);
+            chain[i].yRot = curve[i] * coil + swell * 0.42F * Mth.sin(t * 0.085F - along)
+                    + 0.3F * 0.42F * Mth.sin(t * 0.033F + along * 1.7F);
+            chain[i].xRot = swell * 0.3F * Mth.cos(t * 0.085F - along) + 0.3F * 0.3F * Mth.sin(t * 0.051F - along * 1.4F);
+            chain[i].zRot = 0.11F * Mth.sin(t * 0.045F - along * 0.7F);
             for (int k = 0; k < 9; k++) {
-                chain[i].getChild("t" + k).xRot = 0.12F + Mth.sin(age * 0.06F - i * 0.5F - k * 0.4F) * 0.14F;
+                ModelPart arm = chain[i].getChild("t" + k);
+                arm.xRot = 0.2F + Mth.sin(age * 0.11F - i * 0.5F - k * 0.4F) * 0.45F;
+                arm.zRot = arm.getInitialPose().zRot + Mth.cos(age * 0.083F - i * 0.4F - k * 0.9F) * 0.3F;
             }
         }
+        recentre();
+    }
+
+    // keeps the middle of the colony over its hitbox however it is wound
+    private void recentre() {
+        Matrix4f at = new Matrix4f();
+        Vector3f point = new Vector3f(), sum = new Vector3f();
+        for (int i = 0; i < chain.length; i++) {
+            ModelPart part = chain[i];
+            if (i > 0) at.translate(part.x, part.y, part.z);
+            at.rotateZYX(part.zRot, part.yRot, part.xRot);
+            sum.add(at.getTranslation(point));
+        }
+        sum.div(chain.length);
+        chain[0].x = -sum.x;
+        chain[0].y = chain[0].getInitialPose().y - sum.y;
+        chain[0].z = -sum.z;
     }
 }

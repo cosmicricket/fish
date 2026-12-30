@@ -8,11 +8,5 @@ public class Sturgeon extends Guitarfish {
     public Sturgeon(EntityType<? extends Sturgeon> type, Level level) { super(type, level); }
 
     @Override
-    protected boolean staysOnBottom() { return false; }
-
-    @Override
-    protected void registerGoals() {
-        goalSelector.addGoal(0, new RestGoal(this));
-        goalSelector.addGoal(1, new LowSwimGoal(this));
-    }
+    protected double[] depthBand(double floor, double surface) { return lowerWater(floor, surface); }
 }

@@ -13,10 +13,28 @@ import net.minecraft.world.entity.Mob;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 @EventBusSubscriber(modid = GuitarfishMod.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class GuitarfishClient {
+    @SubscribeEvent
+    public static void clientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            ExhibitSigns.TYPES.forEach(net.minecraft.client.renderer.Sheets::addWoodType);
+            // if the hook took, the colour is in the real water and shaders treat it as water
+            TintedWaterBlock.realTint = java.util.Arrays.stream(net.minecraft.client.renderer.BiomeColors.class.getDeclaredMethods())
+                    .anyMatch(method -> method.getName().contains("guitarfishTint"));
+            TankBlocks.WATERS.forEach(water -> ItemBlockRenderTypes.setRenderLayer(water.get(), RenderType.translucent()));
+            ItemBlockRenderTypes.setRenderLayer(TankBlocks.GLASS.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(TankBlocks.THIN_GLASS.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(TankBlocks.HALF_THIN_GLASS.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(TankBlocks.FRAMED_GLASS.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(TankBlocks.HALF_FRAMED_GLASS.get(), RenderType.translucent());
+        });
+    }
+
     static final ModelLayerLocation GUITARFISH = layer("guitarfish");
     static final ModelLayerLocation BOWMOUTH = layer("bowmouth");
     static final ModelLayerLocation ALLIGATOR_GAR = layer("alligator_gar");
@@ -84,6 +102,22 @@ public class GuitarfishClient {
         e.registerLayerDefinition(SAND_DOLLAR, SandDollarModel::createLayer);
         e.registerLayerDefinition(BLUE_GLAUCUS, BlueGlaucusModel::createLayer);
         e.registerLayerDefinition(CHITON, ChitonModel::createLayer);
+        e.registerLayerDefinition(layer("black_gibbon"), BlackGibbonLayer::create);
+        e.registerLayerDefinition(layer("brown_gibbon"), BrownGibbonLayer::create);
+        e.registerLayerDefinition(layer("golden_gibbon"), GoldenGibbonLayer::create);
+        e.registerLayerDefinition(layer("orangutan_male"), OrangutanMaleLayer::create);
+        e.registerLayerDefinition(layer("orangutan_female"), OrangutanFemaleLayer::create);
+        e.registerLayerDefinition(layer("orangutan_baby"), OrangutanBabyLayer::create);
+        e.registerLayerDefinition(layer("chimpanzee"), ChimpanzeeLayer::create);
+        e.registerLayerDefinition(layer("chimpanzee_baby"), ChimpanzeeBabyLayer::create);
+        e.registerLayerDefinition(layer("lemur"), LemurLayer::create);
+        e.registerLayerDefinition(layer("gibbon"), GibbonLayer::create);
+        e.registerLayerDefinition(layer("gila_monster"), GilaMonsterLayer::create);
+        e.registerLayerDefinition(layer("mossy_chiton"), MossyChitonLayer::create);
+        e.registerLayerDefinition(layer("black_chiton"), BlackChitonLayer::create);
+        e.registerLayerDefinition(layer("purple_chiton"), PurpleChitonLayer::create);
+        e.registerLayerDefinition(layer("blue_chiton"), BlueChitonLayer::create);
+        e.registerLayerDefinition(layer("green_chiton"), GreenChitonLayer::create);
         e.registerLayerDefinition(BICHIR, BichirModel::createLayer);
         e.registerLayerDefinition(STURGEON, SturgeonModel::createLayer);
         e.registerLayerDefinition(WHALEFISH, WhalefishModel::createLayer);
@@ -104,6 +138,10 @@ public class GuitarfishClient {
 
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers e) {
+        e.registerBlockEntityRenderer(ExhibitSigns.ENTITY.get(), net.minecraft.client.renderer.blockentity.SignRenderer::new);
+        e.registerBlockEntityRenderer(TankBlocks.SUNBEAM_ENTITY.get(), context -> new SunbeamRenderer());
+        e.registerBlockEntityRenderer(TankBlocks.BACKDROP_ENTITY.get(), context -> new SeaBackdropRenderer());
+        e.registerBlockEntityRenderer(TankBlocks.FACADE_ENTITY.get(), context -> new FacadeRenderer());
         e.registerEntityRenderer(GuitarfishMod.GUITARFISH.get(),
             c -> new FishRenderer<>(c, new GuitarfishModel(c.bakeLayer(GUITARFISH)), 0.5F, "guitarfish"));
         e.registerEntityRenderer(GuitarfishMod.BOWMOUTH.get(),
@@ -140,6 +178,38 @@ public class GuitarfishClient {
             c -> new FishRenderer<>(c, new BlueGlaucusModel(c.bakeLayer(BLUE_GLAUCUS)), 0.08F, "blue_glaucus"));
         e.registerEntityRenderer(GuitarfishMod.CHITON.get(),
             c -> new FishRenderer<>(c, new ChitonModel(c.bakeLayer(CHITON)), 0.12F, "chiton"));
+        e.registerEntityRenderer(GuitarfishMod.ORANGUTAN_MALE.get(),
+            c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("orangutan_male")), false), 0.6F, "orangutan_male"));
+        e.registerEntityRenderer(GuitarfishMod.ORANGUTAN_FEMALE.get(),
+            c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("orangutan_female")), false), 0.5F, "orangutan_female"));
+        e.registerEntityRenderer(GuitarfishMod.ORANGUTAN_BABY.get(),
+            c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("orangutan_baby")), false), 0.25F, "orangutan_baby"));
+        e.registerEntityRenderer(GuitarfishMod.CHIMPANZEE.get(),
+            c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("chimpanzee")), false), 0.5F, "chimpanzee"));
+        e.registerEntityRenderer(GuitarfishMod.CHIMPANZEE_BABY.get(),
+            c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("chimpanzee_baby")), false), 0.25F, "chimpanzee_baby"));
+        e.registerEntityRenderer(GuitarfishMod.LEMUR.get(),
+            c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("lemur")), false), 0.3F, "lemur"));
+        e.registerEntityRenderer(GuitarfishMod.GIBBON.get(),
+            c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("gibbon")), false), 0.3F, "gibbon"));
+        e.registerEntityRenderer(GuitarfishMod.GILA_MONSTER.get(),
+            c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("gila_monster")), true), 0.3F, "gila_monster"));
+        e.registerEntityRenderer(GuitarfishMod.MOSSY_CHITON.get(),
+            c -> new FishRenderer<>(c, new ChitonShellModel(c.bakeLayer(layer("mossy_chiton"))), 0.12F, "mossy_chiton"));
+        e.registerEntityRenderer(GuitarfishMod.BLACK_CHITON.get(),
+            c -> new FishRenderer<>(c, new ChitonShellModel(c.bakeLayer(layer("black_chiton"))), 0.12F, "black_chiton"));
+        e.registerEntityRenderer(GuitarfishMod.PURPLE_CHITON.get(),
+            c -> new FishRenderer<>(c, new ChitonShellModel(c.bakeLayer(layer("purple_chiton"))), 0.12F, "purple_chiton"));
+        e.registerEntityRenderer(GuitarfishMod.BLUE_CHITON.get(),
+            c -> new FishRenderer<>(c, new ChitonShellModel(c.bakeLayer(layer("blue_chiton"))), 0.12F, "blue_chiton"));
+        e.registerEntityRenderer(GuitarfishMod.GREEN_CHITON.get(),
+            c -> new FishRenderer<>(c, new ChitonShellModel(c.bakeLayer(layer("green_chiton"))), 0.12F, "green_chiton"));
+        e.registerEntityRenderer(GuitarfishMod.BLACK_GIBBON.get(),
+            c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("black_gibbon")), false), 0.3F, "black_gibbon"));
+        e.registerEntityRenderer(GuitarfishMod.BROWN_GIBBON.get(),
+            c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("brown_gibbon")), false), 0.3F, "brown_gibbon"));
+        e.registerEntityRenderer(GuitarfishMod.GOLDEN_GIBBON.get(),
+            c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("golden_gibbon")), false), 0.3F, "golden_gibbon"));
         e.registerEntityRenderer(GuitarfishMod.BICHIR.get(),
             c -> new FishRenderer<>(c, new BichirModel(c.bakeLayer(BICHIR)), 0.15F, "bichir"));
         e.registerEntityRenderer(GuitarfishMod.STURGEON.get(),
@@ -198,12 +268,24 @@ public class GuitarfishClient {
         @Override
         protected void scale(T e, PoseStack pose, float partial) {
             if (e instanceof Bichir) pose.scale(0.42F, 0.42F, 0.42F);
-            if (e instanceof Chiton) pose.scale(0.3F, 0.3F, 0.3F);
+            if (e.getType() == GuitarfishMod.MOSSY_CHITON.get() || e.getType() == GuitarfishMod.BLACK_CHITON.get() || e.getType() == GuitarfishMod.PURPLE_CHITON.get() || e.getType() == GuitarfishMod.BLUE_CHITON.get() || e.getType() == GuitarfishMod.GREEN_CHITON.get()) pose.scale(0.5F, 0.5F, 0.5F);
+            else if (e instanceof Chiton) pose.scale(0.3F, 0.3F, 0.3F);
+            if (e.getType() == GuitarfishMod.ORANGUTAN_MALE.get()) pose.scale(0.65F, 0.65F, 0.65F);
+            if (e.getType() == GuitarfishMod.ORANGUTAN_FEMALE.get()) pose.scale(0.55F, 0.55F, 0.55F);
+            if (e.getType() == GuitarfishMod.ORANGUTAN_BABY.get()) pose.scale(0.42F, 0.42F, 0.42F);
+            if (e.getType() == GuitarfishMod.CHIMPANZEE.get()) pose.scale(0.6F, 0.6F, 0.6F);
+            if (e.getType() == GuitarfishMod.CHIMPANZEE_BABY.get()) pose.scale(0.4F, 0.4F, 0.4F);
+            if (e.getType() == GuitarfishMod.LEMUR.get()) pose.scale(0.6F, 0.6F, 0.6F);
+            if (e.getType() == GuitarfishMod.BLACK_GIBBON.get()) pose.scale(0.6F, 0.6F, 0.6F);
+            if (e.getType() == GuitarfishMod.BROWN_GIBBON.get()) pose.scale(0.6F, 0.6F, 0.6F);
+            if (e.getType() == GuitarfishMod.GOLDEN_GIBBON.get()) pose.scale(0.6F, 0.6F, 0.6F);
+            if (e.getType() == GuitarfishMod.GIBBON.get()) pose.scale(0.6F, 0.6F, 0.6F);
+            if (e.getType() == GuitarfishMod.GILA_MONSTER.get()) pose.scale(0.5F, 0.5F, 0.5F);
             if (e instanceof BlueGlaucus) pose.scale(0.2F, 0.2F, 0.2F);
-            if (e instanceof SandDollar) pose.scale(0.35F, 0.35F, 0.35F);
-            if (e instanceof Frogfish) pose.scale(0.6F, 0.6F, 0.6F);
-            if (e instanceof Wobbegong) pose.scale(0.68F, 0.68F, 0.68F);
-            if (e instanceof ZebraShark) pose.scale(0.54F, 0.54F, 0.54F);
+            if (e instanceof SandDollar) pose.scale(0.7F, 0.7F, 0.7F);
+            if (e instanceof Frogfish) pose.scale(0.95F, 0.95F, 0.95F);
+            if (e instanceof Wobbegong) pose.scale(0.74F, 0.74F, 0.74F);
+            if (e instanceof ZebraShark) pose.scale(0.66F, 0.66F, 0.66F);
             if (e instanceof CongerEel) pose.scale(0.53F, 0.53F, 0.53F);
             if (e instanceof Porcupinefish) pose.scale(0.55F, 0.55F, 0.55F);
             if (e instanceof BatRay) pose.scale(0.6F, 0.6F, 0.6F);
@@ -220,7 +302,7 @@ public class GuitarfishClient {
             if (e instanceof Paddlefish) pose.scale(0.65F, 0.65F, 0.65F);
             if (e instanceof NurseShark) pose.scale(0.8F, 0.8F, 0.8F);
             if (e instanceof PortJackson) pose.scale(0.65F, 0.65F, 0.65F);
-            if (e instanceof Lumpsucker) pose.scale(0.51F, 0.51F, 0.51F);
+            if (e instanceof Lumpsucker) pose.scale(0.4F, 0.4F, 0.4F);
             if (e instanceof Trumpetfish) pose.scale(0.47F, 0.47F, 0.47F);
             if (e instanceof Pipefish) pose.scale(0.8F, 0.8F, 0.8F);
         }
@@ -228,7 +310,11 @@ public class GuitarfishClient {
         @Override
         protected void setupRotations(T e, PoseStack pose, float bob, float yaw, float partial, float scale) {
             super.setupRotations(e, pose, bob, yaw, partial, scale);
-            if (!e.isInWater()) pose.mulPose(Axis.ZP.rotationDegrees(4F * (float) Math.sin(bob * 0.2F)));
+            if (e instanceof Chiton chiton && chiton.isClinging()) {
+                pose.translate(0.0F, 0.25F, -0.17F);
+                pose.mulPose(Axis.XP.rotationDegrees(90F));
+            }
+            if (!e.isInWater() && e.getClass() != Chiton.class && !(e instanceof ZooAnimal)) pose.mulPose(Axis.ZP.rotationDegrees(4F * (float) Math.sin(bob * 0.2F)));
         }
     }
 }
