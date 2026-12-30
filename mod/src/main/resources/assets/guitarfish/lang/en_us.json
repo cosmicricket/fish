@@ -176,5 +176,7 @@
   "block.guitarfish.sea_backdrop_cold_pacific": "Cold Pacific Sea Backdrop",
   "block.guitarfish.sea_backdrop_kelp_forest": "Kelp Forest Sea Backdrop",
   "block.guitarfish.sea_backdrop_mangrove": "Mangrove Sea Backdrop",
-  "block.guitarfish.sunbeam": "Sunbeam"
+  "block.guitarfish.sunbeam": "Sunbeam",
+  "entity.guitarfish.little_blue_penguin": "Little Blue Penguin",
+  "item.guitarfish.little_blue_penguin_spawn_egg": "Little Blue Penguin Spawn Egg"
 }

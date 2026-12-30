@@ -277,6 +277,11 @@ public class GuitarfishMod {
     static final DeferredItem<DeferredSpawnEggItem> GOLDEN_GIBBON_EGG = ITEMS.register("golden_gibbon_spawn_egg",
         () -> new DeferredSpawnEggItem(GOLDEN_GIBBON, 0xD6AA6C, 0xECD6AC, new Item.Properties()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<Penguin>> LITTLE_BLUE_PENGUIN = ENTITIES.register("little_blue_penguin",
+        () -> EntityType.Builder.<Penguin>of(Penguin::new, MobCategory.CREATURE).sized(0.35F, 0.6F).build("little_blue_penguin"));
+    static final DeferredItem<DeferredSpawnEggItem> LITTLE_BLUE_PENGUIN_EGG = ITEMS.register("little_blue_penguin_spawn_egg",
+        () -> new DeferredSpawnEggItem(LITTLE_BLUE_PENGUIN, 0x30445E, 0xE8E7E0, new Item.Properties()));
+
     public GuitarfishMod(IEventBus bus) {
         WildSpawns.init();
         Resize.register();
@@ -405,6 +410,7 @@ public class GuitarfishMod {
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(BLACK_GIBBON.get(), ZooAnimal.createAttributes(0.2D).build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(BROWN_GIBBON.get(), ZooAnimal.createAttributes(0.2D).build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(GOLDEN_GIBBON.get(), ZooAnimal.createAttributes(0.2D).build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(LITTLE_BLUE_PENGUIN.get(), ZooAnimal.createAttributes(0.14D).build()));
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
                 e.accept(GUITARFISH_EGG.get());
@@ -414,6 +420,7 @@ public class GuitarfishMod {
                 e.accept(GOLIATH_GROUPER_EGG.get());
                 e.accept(BAT_RAY_EGG.get());
                 e.accept(ARCHERFISH_EGG.get());
+                e.accept(LITTLE_BLUE_PENGUIN_EGG.get());
                 e.accept(ORANGUTAN_MALE_EGG.get());
                 e.accept(ORANGUTAN_FEMALE_EGG.get());
                 e.accept(ORANGUTAN_BABY_EGG.get());

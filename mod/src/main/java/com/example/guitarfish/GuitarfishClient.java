@@ -102,6 +102,7 @@ public class GuitarfishClient {
         e.registerLayerDefinition(SAND_DOLLAR, SandDollarModel::createLayer);
         e.registerLayerDefinition(BLUE_GLAUCUS, BlueGlaucusModel::createLayer);
         e.registerLayerDefinition(CHITON, ChitonModel::createLayer);
+        e.registerLayerDefinition(layer("little_blue_penguin"), PenguinLayer::create);
         e.registerLayerDefinition(layer("black_gibbon"), BlackGibbonLayer::create);
         e.registerLayerDefinition(layer("brown_gibbon"), BrownGibbonLayer::create);
         e.registerLayerDefinition(layer("golden_gibbon"), GoldenGibbonLayer::create);
@@ -210,6 +211,8 @@ public class GuitarfishClient {
             c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("brown_gibbon")), false), 0.3F, "brown_gibbon"));
         e.registerEntityRenderer(GuitarfishMod.GOLDEN_GIBBON.get(),
             c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("golden_gibbon")), false), 0.3F, "golden_gibbon"));
+        e.registerEntityRenderer(GuitarfishMod.LITTLE_BLUE_PENGUIN.get(),
+            c -> new FishRenderer<>(c, new PenguinModel(c.bakeLayer(layer("little_blue_penguin"))), 0.18F, "little_blue_penguin"));
         e.registerEntityRenderer(GuitarfishMod.BICHIR.get(),
             c -> new FishRenderer<>(c, new BichirModel(c.bakeLayer(BICHIR)), 0.15F, "bichir"));
         e.registerEntityRenderer(GuitarfishMod.STURGEON.get(),
@@ -268,6 +271,7 @@ public class GuitarfishClient {
         @Override
         protected void scale(T e, PoseStack pose, float partial) {
             if (e instanceof Bichir) pose.scale(0.42F, 0.42F, 0.42F);
+            if (e instanceof Penguin) pose.scale(1.215F, 1.215F, 1.215F);
             if (e.getType() == GuitarfishMod.MOSSY_CHITON.get() || e.getType() == GuitarfishMod.BLACK_CHITON.get() || e.getType() == GuitarfishMod.PURPLE_CHITON.get() || e.getType() == GuitarfishMod.BLUE_CHITON.get() || e.getType() == GuitarfishMod.GREEN_CHITON.get()) pose.scale(0.5F, 0.5F, 0.5F);
             else if (e instanceof Chiton) pose.scale(0.3F, 0.3F, 0.3F);
             if (e.getType() == GuitarfishMod.ORANGUTAN_MALE.get()) pose.scale(0.65F, 0.65F, 0.65F);
