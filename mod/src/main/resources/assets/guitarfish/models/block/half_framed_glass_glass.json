@@ -1,0 +1,33 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:translucent",
+ "ambientocclusion": false,
+ "textures": {
+  "g": "guitarfish:block/tank_glass",
+  "f": "guitarfish:block/tank_frame",
+  "particle": "guitarfish:block/tank_frame"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0.45
+   ],
+   "to": [
+    16,
+    8,
+    0.55
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#g"
+    },
+    "south": {
+     "texture": "#g"
+    }
+   }
+  }
+ ]
+}

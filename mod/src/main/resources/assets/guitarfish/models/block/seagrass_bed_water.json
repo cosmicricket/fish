@@ -1,0 +1,49 @@
+{
+ "render_type": "minecraft:translucent",
+ "ambientocclusion": false,
+ "textures": {
+  "t": "guitarfish:block/seagrass_bed_water",
+  "particle": "guitarfish:block/seagrass_bed_water"
+ },
+ "elements": [
+  {
+   "from": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "to": [
+    15.98,
+    15.98,
+    15.98
+   ],
+   "shade": false,
+   "faces": {
+    "down": {
+     "texture": "#t",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#t",
+     "cullface": "up"
+    },
+    "north": {
+     "texture": "#t",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#t",
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#t",
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#t",
+     "cullface": "west"
+    }
+   }
+  }
+ ]
+}
