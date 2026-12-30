@@ -1,0 +1,49 @@
+{
+ "render_type": "minecraft:translucent",
+ "ambientocclusion": false,
+ "textures": {
+  "all": "guitarfish:block/amber_water",
+  "particle": "guitarfish:block/amber_water"
+ },
+ "elements": [
+  {
+   "from": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "to": [
+    15.95,
+    15.95,
+    15.95
+   ],
+   "shade": false,
+   "faces": {
+    "down": {
+     "texture": "#all",
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#all",
+     "cullface": "up"
+    },
+    "north": {
+     "texture": "#all",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#all",
+     "cullface": "south"
+    },
+    "west": {
+     "texture": "#all",
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#all",
+     "cullface": "east"
+    }
+   }
+  }
+ ]
+}

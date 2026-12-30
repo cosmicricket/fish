@@ -1,0 +1,96 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "down": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "north": "true",
+    "rim": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass_rim"
+   }
+  },
+  {
+   "when": {
+    "east": "true",
+    "rim": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass_rim",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true",
+    "rim": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass_rim",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true",
+    "rim": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass_rim",
+    "y": 270
+   }
+  }
+ ]
+}

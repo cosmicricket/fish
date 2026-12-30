@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/abyss_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/abyss_water_top"
+  }
+ }
+}

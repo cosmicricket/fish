@@ -1,0 +1,78 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass_half"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass_half",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass_half",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass_half",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "north": "true",
+    "rim": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass_half_rim"
+   }
+  },
+  {
+   "when": {
+    "east": "true",
+    "rim": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass_half_rim",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true",
+    "rim": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass_half_rim",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true",
+    "rim": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/thin_glass_half_rim",
+    "y": 270
+   }
+  }
+ ]
+}

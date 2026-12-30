@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/amazon_whitewater_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/amazon_whitewater_water_top"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/rocky_tide_pool_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/rocky_tide_pool_water_top"
+  }
+ }
+}

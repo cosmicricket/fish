@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/kelp_forest_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/kelp_forest_water_top"
+  }
+ }
+}

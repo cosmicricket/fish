@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/white_sand_lagoon_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/white_sand_lagoon_water_top"
+  }
+ }
+}

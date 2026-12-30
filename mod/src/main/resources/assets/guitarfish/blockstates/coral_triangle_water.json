@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/coral_triangle_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/coral_triangle_water_top"
+  }
+ }
+}

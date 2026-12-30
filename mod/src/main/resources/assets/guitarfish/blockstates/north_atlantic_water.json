@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/north_atlantic_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/north_atlantic_water_top"
+  }
+ }
+}

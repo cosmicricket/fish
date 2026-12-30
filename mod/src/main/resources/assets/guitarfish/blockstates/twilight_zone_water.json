@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/twilight_zone_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/twilight_zone_water_top"
+  }
+ }
+}

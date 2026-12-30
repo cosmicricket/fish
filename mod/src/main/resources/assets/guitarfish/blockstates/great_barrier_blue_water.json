@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/great_barrier_blue_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/great_barrier_blue_water_top"
+  }
+ }
+}

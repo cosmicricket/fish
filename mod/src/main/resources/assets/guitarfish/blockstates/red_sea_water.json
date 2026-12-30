@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/red_sea_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/red_sea_water_top"
+  }
+ }
+}

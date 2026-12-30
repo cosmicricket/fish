@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/moon_jelly_blue_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/moon_jelly_blue_water_top"
+  }
+ }
+}

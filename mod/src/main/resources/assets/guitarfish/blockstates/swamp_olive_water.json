@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/swamp_olive_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/swamp_olive_water_top"
+  }
+ }
+}

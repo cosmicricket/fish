@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/crystal_beach_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/crystal_beach_water_top"
+  }
+ }
+}

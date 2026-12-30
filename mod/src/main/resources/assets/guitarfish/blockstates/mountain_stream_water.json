@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/mountain_stream_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/mountain_stream_water_top"
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_glass"
+   }
+  },
+  {
+   "when": {
+    "north": "true",
+    "up": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_top"
+   }
+  },
+  {
+   "when": {
+    "north": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_bottom"
+   }
+  },
+  {
+   "when": {
+    "north": "true",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_post"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_glass",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "true",
+    "up": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_top",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_bottom",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "true",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_post",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_glass",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "true",
+    "up": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_top",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_bottom",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "true",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_post",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_glass",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "true",
+    "up": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_top",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_bottom",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "true",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_post",
+    "y": 270
+   }
+  }
+ ]
+}

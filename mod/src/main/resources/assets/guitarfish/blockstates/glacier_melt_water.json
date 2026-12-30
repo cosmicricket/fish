@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/glacier_melt_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/glacier_melt_water_top"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/silty_river_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/silty_river_water_top"
+  }
+ }
+}

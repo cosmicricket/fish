@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "surface=false": {
+   "model": "guitarfish:block/night_tank_water"
+  },
+  "surface=true": {
+   "model": "guitarfish:block/night_tank_water_top"
+  }
+ }
+}
