@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "guitarfish:block/orange_water"
+ },
+ "render_type": "minecraft:translucent"
+}
