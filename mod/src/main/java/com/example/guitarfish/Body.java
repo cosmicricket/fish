@@ -13,11 +13,20 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 class Body {
     // blocks from the middle to the nose, to the tail tip, and to each side
     static float[] of(Entity e) {
+        float[] b = normal(e);
+        // follow along when an animal has been resized
+        if (e instanceof net.minecraft.world.entity.LivingEntity living) {
+            for (int i = 0; i < b.length; i++) b[i] *= living.getScale();
+        }
+        return b;
+    }
+
+    private static float[] normal(Entity e) {
         return switch (BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()) {
             case "guitarfish" -> new float[] { 1.44F, 1.69F, 0.41F };
             case "bowmouth" -> new float[] { 1.00F, 1.12F, 0.31F };
             case "alligator_gar" -> new float[] { 1.50F, 1.50F, 0.23F };
-            case "sawfish" -> new float[] { 2.12F, 1.56F, 0.38F };
+            case "sawfish" -> new float[] { 2.12F, 1.88F, 0.38F };
             case "goliath_grouper" -> new float[] { 1.69F, 2.12F, 0.34F };
             case "bat_ray" -> new float[] { 0.38F, 1.05F, 0.36F };
             case "nurse_shark" -> new float[] { 1.36F, 2.09F, 0.30F };
@@ -37,13 +46,18 @@ class Body {
             case "sturgeon" -> new float[] { 1.21F, 1.81F, 0.20F };
             case "whalefish" -> new float[] { 0.43F, 0.65F, 0.09F };
             case "bichir" -> new float[] { 0.45F, 0.59F, 0.08F };
+            case "mossy_chiton" -> new float[] { 0.28F, 0.28F, 0.12F };
+            case "black_chiton" -> new float[] { 0.28F, 0.28F, 0.12F };
+            case "purple_chiton" -> new float[] { 0.28F, 0.28F, 0.12F };
+            case "blue_chiton" -> new float[] { 0.28F, 0.28F, 0.12F };
+            case "green_chiton" -> new float[] { 0.28F, 0.28F, 0.12F };
             case "chiton" -> new float[] { 0.28F, 0.28F, 0.10F };
             case "blue_glaucus" -> new float[] { 0.19F, 0.23F, 0.10F };
-            case "sand_dollar" -> new float[] { 0.20F, 0.20F, 0.13F };
-            case "bleached_sand_dollar" -> new float[] { 0.20F, 0.20F, 0.13F };
-            case "red_frogfish" -> new float[] { 0.37F, 0.49F, 0.19F };
-            case "yellow_frogfish" -> new float[] { 0.37F, 0.49F, 0.19F };
-            case "white_frogfish" -> new float[] { 0.37F, 0.49F, 0.19F };
+            case "sand_dollar" -> new float[] { 0.31F, 0.31F, 0.20F };
+            case "bleached_sand_dollar" -> new float[] { 0.31F, 0.31F, 0.20F };
+            case "red_frogfish" -> new float[] { 0.59F, 0.78F, 0.30F };
+            case "yellow_frogfish" -> new float[] { 0.59F, 0.78F, 0.30F };
+            case "white_frogfish" -> new float[] { 0.59F, 0.78F, 0.30F };
             case "wobbegong" -> new float[] { 1.56F, 1.66F, 0.38F };
             case "zebra_shark" -> new float[] { 1.63F, 1.96F, 0.25F };
             case "conger_eel" -> new float[] { 2.35F, 2.99F, 0.14F };
