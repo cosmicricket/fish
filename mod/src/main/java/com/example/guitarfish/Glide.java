@@ -91,6 +91,9 @@ class Glide {
     void tick() {
         if (!mob.isInWater()) return;
         var random = mob.getRandom();
+        // a resized animal swims in proportion: big ones faster and in wider turns, small ones slower and tighter
+        float size = mob.getScale(), pacing = Mth.sqrt(size);
+        float cruise = style.speed * pacing, swing = style.turn / pacing, lift = style.climb * pacing;
         if (Float.isNaN(heading)) {
             heading = mob.getYRot();
             level = style.low + random.nextFloat() * (style.high - style.low);
@@ -109,7 +112,7 @@ class Glide {
 
         // turn away from walls well before the nose gets there
         float[] body = Body.of(mob);
-        double look = body[0] + 0.6D + style.speed * 30.0D;
+        double look = body[0] + 0.6D * size + cruise * 30.0D;
         boolean blocked = !open(heading, look, body);
         if (blocked || mob.horizontalCollision) {
             boolean found = false;
@@ -128,8 +131,8 @@ class Glide {
         }
 
         // the turn builds up and dies away
-        float want = Mth.clamp(Mth.wrapDegrees(heading - mob.getYRot()) * 0.06F, -style.turn, style.turn);
-        turning = Mth.approach(turning, want, style.turn * 0.06F);
+        float want = Mth.clamp(Mth.wrapDegrees(heading - mob.getYRot()) * 0.06F, -swing, swing);
+        turning = Mth.approach(turning, want, swing * 0.06F);
         float yaw = mob.getYRot() + turning;
         // never swing the nose or tail through glass: hold the heading, ease back and try the other way
         boolean pinned = !Body.clear(mob, Vec3.ZERO, yaw) && Body.clear(mob, Vec3.ZERO, mob.getYRot());
@@ -144,12 +147,12 @@ class Glide {
         mob.yBodyRot = yaw;
         mob.yHeadRot = yaw;
 
-        boolean tight = !open(yaw, body[0] + 0.25D, body);
-        float speed = hoverTime-- > 0 ? style.speed * 0.12F : style.speed;
+        boolean tight = !open(yaw, body[0] + 0.25D * size, body);
+        float speed = hoverTime-- > 0 ? cruise * 0.12F : cruise;
         if (tight) speed = 0.0F;
         else if (blocked) speed *= 0.6F;
-        if (pinned) speed = -style.speed * 0.35F;
-        pace = Mth.approach(pace, speed, tight ? style.speed * 0.1F : style.speed * 0.02F);
+        if (pinned) speed = -cruise * 0.35F;
+        pace = Mth.approach(pace, speed, tight ? cruise * 0.1F : cruise * 0.02F);
 
         double rise = 0.0D;
         if (mob.tickCount % 5 == 0 || Double.isNaN(floor)) column();
@@ -161,7 +164,7 @@ class Glide {
                 case UNDER -> Math.max(bottom, surface - 0.9D - mob.getBbHeight());
                 case RANGE -> bottom + level * Math.max(0.0D, top - bottom);
             };
-            rise = Mth.clamp((goal - mob.getY()) * 0.015D, -style.climb, style.climb);
+            rise = Mth.clamp((goal - mob.getY()) * 0.015D, -lift, lift);
         }
         climbing += Mth.clamp(rise - climbing, -0.0004D, 0.0004D);
 

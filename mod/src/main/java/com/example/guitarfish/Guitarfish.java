@@ -205,6 +205,8 @@ public class Guitarfish extends AbstractFish {
             // floor cruisers glide at one steady slow pace in wide, straight sweeps
             boolean cruiser = ((Guitarfish) mob).staysOnBottom();
             target *= cruiser ? 0.75F : 1.0F;
+            float pacing = Mth.sqrt(mob.getScale());
+            target *= pacing;
             mob.setSpeed(Mth.lerp(0.05F, mob.getSpeed(), target));
             double dx = wantedX - mob.getX();
             double dy = wantedY - mob.getY();
@@ -219,9 +221,9 @@ public class Guitarfish extends AbstractFish {
             }
             if (dx != 0.0D || dz != 0.0D) {
                 float yaw = (float) (Mth.atan2(dz, dx) * (180.0D / Math.PI)) - 90.0F;
-                float next = rotlerp(mob.getYRot(), yaw, mob.horizontalCollision ? 15.0F : cruiser ? 2.5F : 3.0F);
+                float next = rotlerp(mob.getYRot(), yaw, (mob.horizontalCollision ? 15.0F : cruiser ? 2.5F : 3.0F) / pacing);
                 // in tight spots, turn gently so the tail does not sweep through the wall
-                if (Body.swingsInto(mob, next)) next = rotlerp(mob.getYRot(), yaw, 1.0F);
+                if (Body.swingsInto(mob, next)) next = rotlerp(mob.getYRot(), yaw, 1.0F / pacing);
                 mob.setYRot(next);
                 mob.yBodyRot = mob.getYRot();
             }
