@@ -34,6 +34,7 @@ class TankBlocks {
     static DeferredBlock<FramedGlassBlock> FRAMED_GLASS;
     static DeferredBlock<FramedGlassBlock> HALF_FRAMED_GLASS;
     static DeferredBlock<FacadeBlock> FACADE;
+    static DeferredBlock<GlassFloorBlock> GLASS_FLOOR;
     static DeferredBlock<VerticalTankGlassBlock> VERTICAL_GLASS;
     static DeferredBlock<GlowWaterBlock> GLOW_WATER;
     static DeferredBlock<GlazedGlassBlock> GLAZED;
@@ -95,6 +96,10 @@ class TankBlocks {
                 .strength(0.3F).sound(SoundType.GLASS).noOcclusion().dynamicShape()));
         ITEMS.add(GuitarfishMod.ITEMS.register("vertical_tank_glass",
                 () -> new AtopWaterItem(VERTICAL_GLASS.get(), new Item.Properties())));
+        GLASS_FLOOR = BLOCKS.register("glass_floor", () -> new GlassFloorBlock(BlockBehaviour.Properties.of()
+                .strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
+        ITEMS.add(GuitarfishMod.ITEMS.register("glass_floor",
+                () -> new GlassFloorItem(GLASS_FLOOR.get(), new Item.Properties())));
         GLAZED = BLOCKS.register("glazed_glass", () -> new GlazedGlassBlock(BlockBehaviour.Properties.of()
                 .strength(0.3F).sound(SoundType.GLASS).noOcclusion().dynamicShape()));
         GLOW_WATER = BLOCKS.register("glow_water", () -> new GlowWaterBlock(BlockBehaviour.Properties.of()

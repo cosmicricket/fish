@@ -24,13 +24,8 @@ public class GuitarfishClient {
         if (level == null) return;
         int colour = WaterColors.of(level.getBlockState(e.getCamera().getBlockPosition()));
         if (colour < 0) return;
-        int tint = WaterTints.deepen(colour);
+        int tint = WaterTints.fog(colour);
         float r = (tint >> 16 & 255) / 255.0F, g = (tint >> 8 & 255) / 255.0F, b = (tint & 255) / 255.0F;
-        if (WaterTints.shaders()) {          // the pack flattens fog colour hard, so push it the other way first
-            r = (float) Math.pow(r, 3.0D);
-            g = (float) Math.pow(g, 4.0D);
-            b = (float) Math.pow(b, 3.5D);
-        }
         e.setRed(r);
         e.setGreen(g);
         e.setBlue(b);

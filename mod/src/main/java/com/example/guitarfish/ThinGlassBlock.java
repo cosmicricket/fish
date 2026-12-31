@@ -33,6 +33,9 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
     // on while there is no more glass above, draws the thin top edge
     public static final BooleanProperty RIM = BooleanProperty.create("rim");
 
+    // on while there is no more glass below, draws the bottom edge
+    public static final BooleanProperty BASE = BooleanProperty.create("base");
+
     // 0 is plain water, anything else is one of the dye colours held behind the glass
     public static final IntegerProperty TINT = IntegerProperty.create("tint", 0, WaterColors.TINT.length);
 
@@ -40,12 +43,12 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
         super(properties);
         BlockState state = stateDefinition.any().setValue(BlockStateProperties.WATERLOGGED, false);
         for (BooleanProperty side : SIDES.values()) state = state.setValue(side, false);
-        registerDefaultState(state.setValue(RIM, true).setValue(TINT, 0));
+        registerDefaultState(state.setValue(RIM, true).setValue(BASE, false).setValue(TINT, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.WATERLOGGED, RIM, TINT);
+        builder.add(BlockStateProperties.WATERLOGGED, RIM, BASE, TINT);
         PipeBlock.PROPERTY_BY_DIRECTION.values().forEach(builder::add);
     }
 
@@ -59,7 +62,9 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
             state = state.setValue(TINT, WaterDyeItem.tintAt(context.getLevel(), context.getClickedPos()));
         }
         if (Sides.doubled(context, side(context))) return null;
-        return state.setValue(SIDES.get(side(context)), true).setValue(RIM, !(above.getBlock() instanceof ThinGlassBlock));
+        state = state.setValue(SIDES.get(side(context)), true).setValue(RIM, !(above.getBlock() instanceof ThinGlassBlock));
+        state = state.setValue(BASE, !(context.getLevel().getBlockState(context.getClickedPos().below()).getBlock() instanceof ThinGlassBlock));
+        return turns() ? Sides.corner(state, context.getLevel(), context.getClickedPos()) : state;
     }
 
     protected Direction side(BlockPlaceContext context) { return Sides.pick(context); }
@@ -104,6 +109,11 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
     // next to one of its open sides takes the water in and it reaches right up to the glass
     static void soak(BlockState state, ServerLevel level, BlockPos pos) {
         if (state.getValue(BlockStateProperties.WATERLOGGED)) return;
+        for (Direction d : Direction.values()) {
+            if (d != Direction.UP && !state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)) && level.getBlockState(pos.relative(d)).isAir()) {
+                return;
+            }
+        }
         for (Direction d : new Direction[] { Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST }) {
             if (state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d))) continue;
             BlockPos beside = pos.relative(d);
@@ -116,12 +126,14 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
                     && next.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d.getOpposite()))) continue;
             level.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, true)
                     .setValue(TINT, WaterDyeItem.tintAt(level, pos)), 3);
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
             return;
         }
     }
 
     protected boolean holdsWater() { return true; }
+
+    // whether it closes corners by itself
+    protected boolean turns() { return true; }
 
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
@@ -137,10 +149,9 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
     protected BlockState updateShape(BlockState state, Direction side, BlockState next, LevelAccessor level,
             BlockPos pos, BlockPos nextPos) {
         if (holdsWater()) level.scheduleTick(pos, this, 2);
+        if (turns()) state = Sides.corner(state, level, pos);
+        if (side == Direction.DOWN) state = state.setValue(BASE, !(next.getBlock() instanceof ThinGlassBlock));
         if (side == Direction.UP) state = state.setValue(RIM, !(next.getBlock() instanceof ThinGlassBlock));
-        if (state.getValue(BlockStateProperties.WATERLOGGED)) {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-        }
         return state;
     }
 
@@ -148,5 +159,13 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
     protected boolean skipRendering(BlockState state, BlockState next, Direction side) {
         int colour = WaterColors.of(state);
         return colour >= 0 && WaterColors.of(next) == colour;
+    }
+
+    // glass water stays where it is: it is filled without being told to flow
+    @Override
+    public boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, net.minecraft.world.level.material.FluidState fluid) {
+        if (state.getValue(BlockStateProperties.WATERLOGGED) || fluid.getType() != Fluids.WATER) return false;
+        if (!level.isClientSide()) level.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, true), 3);
+        return true;
     }
 }

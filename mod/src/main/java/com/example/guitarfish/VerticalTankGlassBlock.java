@@ -13,6 +13,9 @@ public class VerticalTankGlassBlock extends ThinGlassBlock {
     public VerticalTankGlassBlock(Properties properties) { super(properties); }
 
     @Override
+    protected boolean turns() { return false; }
+
+    @Override
     protected Direction side(BlockPlaceContext context) {
         Direction side = Sides.pick(context);
         return side.getAxis().isHorizontal() ? side : context.getHorizontalDirection();

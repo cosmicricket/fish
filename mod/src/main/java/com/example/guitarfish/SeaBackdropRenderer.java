@@ -28,11 +28,15 @@ public class SeaBackdropRenderer implements BlockEntityRenderer<SeaBackdropBlock
         Direction look = facing.getOpposite();
         Direction right = look.getClockWise();
 
-        // how tall this column is, so the fade stretches over the whole wall
-        int above = count(level, pos, state, Direction.UP);
-        int height = above + count(level, pos, state, Direction.DOWN) + 1;
-        float v0 = above / (float) height;
-        float v1 = (above + 1) / (float) height;
+        // the fade stretches over the whole joined wall, so neighbouring columns always match
+        long now = level.getGameTime();
+        if (now - entity.measured >= 40 || now < entity.measured) {
+            entity.measured = now;
+            measure(level, entity, state, right);
+        }
+        int height = entity.top - entity.bottom + 1;
+        float v0 = (entity.top - pos.getY()) / (float) height;
+        float v1 = (entity.top - pos.getY() + 1) / (float) height;
         int column = Math.floorMod(pos.getX() * right.getStepX() + pos.getZ() * right.getStepZ(), WIDTH);
         float u0 = column / (float) WIDTH;
         float u1 = (column + 1) / (float) WIDTH;
@@ -41,7 +45,7 @@ public class SeaBackdropRenderer implements BlockEntityRenderer<SeaBackdropBlock
         float cz = 0.5F + look.getStepZ() * 0.4375F;
         float lx = cx - right.getStepX() * 0.5F, lz = cz - right.getStepZ() * 0.5F;
         float rx = cx + right.getStepX() * 0.5F, rz = cz + right.getStepZ() * 0.5F;
-        int light = LightTexture.pack(Math.max(LightTexture.block(packedLight), 10), LightTexture.sky(packedLight));
+        int light = LightTexture.pack(13, 13);      // the same on every block
         VertexConsumer out = buffers.getBuffer(RenderType.entitySolid(ResourceLocation.fromNamespaceAndPath(
                 GuitarfishMod.ID, "textures/block/" + backdrop.id + ".png")));
         PoseStack.Pose pose = poseStack.last();
@@ -56,16 +60,26 @@ public class SeaBackdropRenderer implements BlockEntityRenderer<SeaBackdropBlock
         vertex(out, pose, rx, 1, rz, u1, v0, light, look);
     }
 
-    private static int count(Level level, BlockPos pos, BlockState self, Direction way) {
-        BlockPos.MutableBlockPos next = pos.mutable();
-        int n = 0;
-        while (n < 32) {
-            BlockState state = level.getBlockState(next.move(way));
-            if (!state.is(self.getBlock()) || state.getValue(BlockStateProperties.HORIZONTAL_FACING)
-                    != self.getValue(BlockStateProperties.HORIZONTAL_FACING)) break;
-            n++;
+    private static void measure(Level level, SeaBackdropBlockEntity entity, BlockState self, Direction right) {
+        java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
+        java.util.HashSet<BlockPos> seen = new java.util.HashSet<>();
+        queue.add(entity.getBlockPos());
+        seen.add(entity.getBlockPos());
+        int top = entity.getBlockPos().getY(), bottom = top;
+        while (!queue.isEmpty()) {
+            BlockPos at = queue.poll();
+            top = Math.max(top, at.getY());
+            bottom = Math.min(bottom, at.getY());
+            for (Direction way : new Direction[] { Direction.UP, Direction.DOWN, right, right.getOpposite() }) {
+                BlockPos next = at.relative(way);
+                if (seen.size() >= 600 || !seen.add(next)) continue;
+                BlockState state = level.getBlockState(next);
+                if (state.is(self.getBlock()) && state.getValue(BlockStateProperties.HORIZONTAL_FACING)
+                        == self.getValue(BlockStateProperties.HORIZONTAL_FACING)) queue.add(next);
+            }
         }
-        return n;
+        entity.top = top;
+        entity.bottom = bottom;
     }
 
     private static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float y, float z, float u, float v,

@@ -256,5 +256,6 @@
   "block.guitarfish.glazed_glass": "Glazed Block",
   "entity.guitarfish.grayling": "Grayling",
   "item.guitarfish.grayling_spawn_egg": "Grayling Spawn Egg",
-  "block.guitarfish.vertical_tank_glass": "Vertical Tank Glass"
+  "block.guitarfish.vertical_tank_glass": "Vertical Tank Glass",
+  "block.guitarfish.glass_floor": "Glass Floor"
 }

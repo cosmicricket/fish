@@ -59,9 +59,9 @@ public class FramedGlassBlock extends HalfTransparentBlock implements SimpleWate
             state = state.setValue(ThinGlassBlock.TINT, WaterDyeItem.tintAt(context.getLevel(), pos));
         }
         if (Sides.doubled(context, side(context))) return null;
-        return state.setValue(SIDES.get(side(context)), true)
+        return Sides.corner(state.setValue(SIDES.get(side(context)), true)
                 .setValue(SIDES.get(Direction.UP), context.getLevel().getBlockState(pos.above()).is(this))
-                .setValue(SIDES.get(Direction.DOWN), context.getLevel().getBlockState(pos.below()).is(this));
+                .setValue(SIDES.get(Direction.DOWN), context.getLevel().getBlockState(pos.below()).is(this)), context.getLevel(), pos);
     }
 
     @Override
@@ -116,10 +116,8 @@ public class FramedGlassBlock extends HalfTransparentBlock implements SimpleWate
     @Override
     protected BlockState updateShape(BlockState state, Direction side, BlockState next, LevelAccessor level,
             BlockPos pos, BlockPos nextPos) {
-        if (!half && state.getValue(BlockStateProperties.WATERLOGGED)) {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-        }
         if (!half) level.scheduleTick(pos, this, 2);
+        state = Sides.corner(state, level, pos);
         if (side.getAxis() == Direction.Axis.Y) return state.setValue(SIDES.get(side), next.is(this));
         return state;
     }
@@ -128,5 +126,13 @@ public class FramedGlassBlock extends HalfTransparentBlock implements SimpleWate
     protected boolean skipRendering(BlockState state, BlockState next, Direction side) {
         int colour = WaterColors.of(state);
         return colour >= 0 && WaterColors.of(next) == colour;
+    }
+
+    // glass water stays where it is: it is filled without being told to flow
+    @Override
+    public boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, net.minecraft.world.level.material.FluidState fluid) {
+        if (state.getValue(BlockStateProperties.WATERLOGGED) || fluid.getType() != Fluids.WATER) return false;
+        if (!level.isClientSide()) level.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, true), 3);
+        return true;
     }
 }

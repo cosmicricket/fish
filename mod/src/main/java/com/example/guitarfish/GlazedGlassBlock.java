@@ -29,6 +29,9 @@ public class GlazedGlassBlock extends ThinGlassBlock implements EntityBlock {
     public GlazedGlassBlock(Properties properties) { super(properties); }
 
     @Override
+    protected boolean turns() { return false; }
+
+    @Override
     protected boolean holdsWater() { return false; }
 
     @Override
@@ -87,7 +90,7 @@ public class GlazedGlassBlock extends ThinGlassBlock implements EntityBlock {
         if (!(stack.getItem() instanceof BlockItem item) || item instanceof AtopWaterItem || item instanceof WaterDyeItem) return;
         Block block = item.getBlock();
         if (block instanceof FacadeBlock || block instanceof TankGlassBlock || block instanceof ThinGlassBlock
-                || block instanceof FramedGlassBlock) return;
+                || block instanceof FramedGlassBlock || block instanceof GlassFloorBlock) return;
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
         if (!takesBlocks(level.getBlockState(pos))) pos = pos.relative(event.getHitVec().getDirection());

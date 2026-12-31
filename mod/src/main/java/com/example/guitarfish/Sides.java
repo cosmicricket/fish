@@ -3,6 +3,7 @@ package com.example.guitarfish;
 import net.minecraft.core.BlockPos;
 import java.util.function.Predicate;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
@@ -69,6 +70,26 @@ class Sides {
             if (wall.test(d)) shape = Shapes.or(shape, slab(d).move(0.0D, 0.5D, 0.0D));
         }
         return shape;
+    }
+
+    private static boolean walled(BlockState state, Direction side) {
+        return (state.getBlock() instanceof ThinGlassBlock || state.getBlock() instanceof FramedGlassBlock)
+                && !(state.getBlock() instanceof GlazedGlassBlock) && state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side));
+    }
+
+    // where a run of glass turns, the corner space gets its second wall so no water gets out
+    static BlockState corner(BlockState state, BlockGetter level, BlockPos pos) {
+        for (Direction wall : Direction.Plane.HORIZONTAL) {
+            if (!state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(wall))) continue;
+            BlockState behind = level.getBlockState(pos.relative(wall.getOpposite()));
+            for (Direction turn : new Direction[] { wall.getClockWise(), wall.getCounterClockWise() }) {
+                // the other run arrives from behind, and this one does not carry on past the turn
+                if (walled(behind, turn) && !walled(level.getBlockState(pos.relative(turn)), wall)) {
+                    state = state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(turn), true);
+                }
+            }
+        }
+        return state;
     }
 
     static VoxelShape slab(Direction d) {

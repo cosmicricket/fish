@@ -40,6 +40,16 @@ public class WaterDyeItem extends BlockItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        // standing or swimming in water dyes all of it, wherever you aim
+        if (!player.isShiftKeyDown()) {
+            BlockPos in = BlockPos.containing(player.getEyePosition());
+            if (!dyeable(level.getBlockState(in))) in = player.blockPosition();
+            if (dyeable(level.getBlockState(in))) {
+                if (!level.isClientSide) fill(level, in, getBlock());
+                level.playSound(player, in, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
+                return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+            }
+        }
         BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
         if (hit.getType() != HitResult.Type.BLOCK) return InteractionResultHolder.pass(stack);
         BlockPos pos = hit.getBlockPos();
