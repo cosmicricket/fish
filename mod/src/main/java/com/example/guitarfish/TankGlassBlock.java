@@ -39,19 +39,17 @@ public class TankGlassBlock extends HalfTransparentBlock {
         super(properties);
         BlockState state = stateDefinition.any();
         for (BooleanProperty side : SIDES.values()) state = state.setValue(side, false);
-        registerDefaultState(state.setValue(ThinGlassBlock.TINT, 0));
+        registerDefaultState(state);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         PipeBlock.PROPERTY_BY_DIRECTION.values().forEach(builder::add);
-        builder.add(ThinGlassBlock.TINT);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockState state = defaultBlockState().setValue(ThinGlassBlock.TINT,
-                WaterDyeItem.tintAt(context.getLevel(), context.getClickedPos()));
+        BlockState state = defaultBlockState();
         for (Direction d : Direction.values()) {
             BlockState next = context.getLevel().getBlockState(context.getClickedPos().relative(d));
             state = state.setValue(SIDES.get(d), next.is(this) || next.getBlock() instanceof GlazedGlassBlock);

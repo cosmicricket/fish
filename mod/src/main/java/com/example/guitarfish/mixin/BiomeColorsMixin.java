@@ -31,6 +31,9 @@ public class BiomeColorsMixin {
         } else if (here.getBlock() instanceof TankGlassBlock) {
             // undyed tank glass holds clear water, not the biome's blue
             cir.setReturnValue(WaterTints.surface(0xECECEC));
+        } else if (here.getBlock() instanceof com.example.guitarfish.ThinGlassBlock && !here.getFluidState().isEmpty()) {
+            // water held in glass never borrows a colour from across the pane
+            return;
         } else if ((!here.is(Blocks.WATER) || here.getBlock() instanceof SunbeamBlock)) {
             // glass, sand, air and light blocks beside tinted water answer with its colour
             BlockPos.MutableBlockPos near = new BlockPos.MutableBlockPos();

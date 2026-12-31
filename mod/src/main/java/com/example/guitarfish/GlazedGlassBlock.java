@@ -64,7 +64,7 @@ public class GlazedGlassBlock extends ThinGlassBlock implements EntityBlock {
             if (!player.isCreative()) Block.popResource(level, pos, new ItemStack(glazed.look().getBlock()));
             BlockState back;
             if (glazed.fromTank()) {
-                back = TankBlocks.GLASS.get().defaultBlockState().setValue(ThinGlassBlock.TINT, state.getValue(ThinGlassBlock.TINT));
+                back = TankBlocks.GLASS.get().defaultBlockState();
                 for (Direction d : Direction.values()) {
                     back = back.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d), !state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)));
                 }
@@ -102,7 +102,6 @@ public class GlazedGlassBlock extends ThinGlassBlock implements EntityBlock {
         if (!level.isClientSide) {
             boolean tank = old.getBlock() instanceof TankGlassBlock;
             BlockState glazed = TankBlocks.GLAZED.get().defaultBlockState()
-                    .setValue(ThinGlassBlock.TINT, old.getValue(ThinGlassBlock.TINT))
                     .setValue(ThinGlassBlock.RIM, !(level.getBlockState(pos.above()).getBlock() instanceof ThinGlassBlock));
             for (Direction d : Direction.values()) {
                 boolean set = old.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d));

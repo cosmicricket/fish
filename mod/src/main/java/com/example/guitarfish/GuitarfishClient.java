@@ -31,6 +31,16 @@ public class GuitarfishClient {
         e.setBlue(b);
     }
 
+    // the sheet of water just inside thin glass takes the colour of the water it holds
+    @SubscribeEvent
+    public static void glassWater(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, index) -> {
+            if (level == null || pos == null) return -1;
+            int colour = WaterColors.at(level, pos);
+            return colour >= 0 ? colour : net.minecraft.client.renderer.BiomeColors.getAverageWaterColor(level, pos);
+        }, TankBlocks.THIN_GLASS.get());
+    }
+
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
@@ -41,11 +51,8 @@ public class GuitarfishClient {
             TintedWaterBlock.realTint = java.util.Arrays.stream(net.minecraft.client.renderer.BiomeColors.class.getDeclaredMethods())
                     .anyMatch(method -> method.getName().contains("guitarfishTint"));
             TankBlocks.WATERS.forEach(water -> ItemBlockRenderTypes.setRenderLayer(water.get(), RenderType.translucent()));
-            ItemBlockRenderTypes.setRenderLayer(TankBlocks.GLASS.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(TankBlocks.THIN_GLASS.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(TankBlocks.HALF_THIN_GLASS.get(), RenderType.translucent());
-            ItemBlockRenderTypes.setRenderLayer(TankBlocks.FRAMED_GLASS.get(), RenderType.translucent());
-            ItemBlockRenderTypes.setRenderLayer(TankBlocks.HALF_FRAMED_GLASS.get(), RenderType.translucent());
         });
     }
 
@@ -180,7 +187,6 @@ public class GuitarfishClient {
         e.registerEntityRenderer(StunStick.BOLT.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         e.registerBlockEntityRenderer(TankBlocks.BACKDROP_ENTITY.get(), context -> new SeaBackdropRenderer());
         e.registerBlockEntityRenderer(TankBlocks.FACADE_ENTITY.get(), context -> new FacadeRenderer());
-        e.registerBlockEntityRenderer(TankBlocks.GLAZED_ENTITY.get(), context -> new GlazedGlassRenderer());
         e.registerEntityRenderer(GuitarfishMod.GUITARFISH.get(),
             c -> new FishRenderer<>(c, new GuitarfishModel(c.bakeLayer(GUITARFISH)), 0.5F, "guitarfish"));
         e.registerEntityRenderer(GuitarfishMod.BOWMOUTH.get(),

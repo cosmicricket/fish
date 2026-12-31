@@ -34,12 +34,12 @@ public class FramedGlassBlock extends HalfTransparentBlock implements SimpleWate
         this.half = half;
         BlockState state = stateDefinition.any().setValue(BlockStateProperties.WATERLOGGED, false);
         for (Direction d : Direction.values()) state = state.setValue(SIDES.get(d), false);
-        registerDefaultState(state.setValue(ThinGlassBlock.TINT, 0));
+        registerDefaultState(state);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.WATERLOGGED, ThinGlassBlock.TINT);
+        builder.add(BlockStateProperties.WATERLOGGED);
         PipeBlock.PROPERTY_BY_DIRECTION.values().forEach(builder::add);
     }
 
@@ -55,9 +55,6 @@ public class FramedGlassBlock extends HalfTransparentBlock implements SimpleWate
         BlockState old = context.getLevel().getBlockState(pos);
         BlockState state = old.is(this) ? old : defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,
                 context.getLevel().getFluidState(pos).getType() == Fluids.WATER);
-        if (!old.is(this) && state.getValue(BlockStateProperties.WATERLOGGED)) {
-            state = state.setValue(ThinGlassBlock.TINT, WaterDyeItem.tintAt(context.getLevel(), pos));
-        }
         if (Sides.doubled(context, side(context))) return null;
         return Sides.corner(state.setValue(SIDES.get(side(context)), true)
                 .setValue(SIDES.get(Direction.UP), context.getLevel().getBlockState(pos.above()).is(this))

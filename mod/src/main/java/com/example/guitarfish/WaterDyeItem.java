@@ -5,7 +5,6 @@ import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.sounds.SoundEvents;
@@ -67,40 +66,13 @@ public class WaterDyeItem extends BlockItem {
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
-    private static int number(Block to) {
-        String id = BuiltInRegistries.BLOCK.getKey(to).getPath();
-        for (int i = 0; i < WaterColors.IDS.length; i++) if (WaterColors.IDS[i].equals(id)) return i + 1;
-        return 0;
-    }
-
-    // the dye number held here, or in the water right under or beside it
-    static int tintAt(Level level, BlockPos pos) {
-        for (Direction d : new Direction[] {null, Direction.DOWN, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST}) {
-            BlockState state = level.getBlockState(d == null ? pos : pos.relative(d));
-            if (state.getBlock() instanceof TintedWaterBlock) return number(state.getBlock());
-            if (state.hasProperty(ThinGlassBlock.TINT) && state.getValue(ThinGlassBlock.TINT) > 0) {
-                return state.getValue(ThinGlassBlock.TINT);
-            }
-            int seen = WaterColors.at(level, d == null ? pos : pos.relative(d));
-            for (int i = 0; i < WaterColors.TINT.length; i++) if (WaterColors.TINT[i] == seen) return i + 1;
-        }
-        return 0;
-    }
-
     static boolean dyeable(BlockState state) {
         return state.getBlock() instanceof TintedWaterBlock
-                || (state.is(Blocks.WATER) && state.getFluidState().isSource())
-                || state.getBlock() instanceof TankGlassBlock
-                || wetGlass(state);
+                || (state.is(Blocks.WATER) && state.getFluidState().isSource());
     }
 
     // water the dye can travel through, whether or not the block itself changes
     static boolean wet(BlockState state) { return dyeable(state) || WaterColors.decor(state); }
-
-    private static boolean wetGlass(BlockState state) {
-        return (state.getBlock() instanceof ThinGlassBlock || state.getBlock() instanceof FramedGlassBlock)
-                && state.getValue(BlockStateProperties.WATERLOGGED);
-    }
 
     static boolean pane(BlockState state, Direction side) {
         return (state.getBlock() instanceof ThinGlassBlock || state.getBlock() instanceof FramedGlassBlock)
@@ -110,7 +82,6 @@ public class WaterDyeItem extends BlockItem {
     static void fill(Level level, BlockPos start, Block to) {
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         Set<BlockPos> seen = new HashSet<>();
-        int was = WaterColors.at(level, start);
         queue.add(start);
         seen.add(start);
         while (!queue.isEmpty()) {
@@ -123,10 +94,6 @@ public class WaterDyeItem extends BlockItem {
                         && seen.add(next)) {
                     if (!pane(level.getBlockState(pos), d) && !pane(level.getBlockState(next), d.getOpposite())) {
                         queue.add(next);
-                    } else if (wetGlass(level.getBlockState(next))
-                            && (level.getBlockState(next).getValue(ThinGlassBlock.TINT) == 0
-                                    || WaterColors.of(level.getBlockState(next)) == was)) {
-                        paint(level, next, to);      // the water sharing that wall's space
                     } else {
                         seen.remove(next);           // may still be reached the long way round
                     }
@@ -136,11 +103,6 @@ public class WaterDyeItem extends BlockItem {
     }
 
     static void paint(Level level, BlockPos pos, Block to) {
-        BlockState old = level.getBlockState(pos);
-        if (wetGlass(old) || old.getBlock() instanceof TankGlassBlock) {
-            level.setBlock(pos, old.setValue(ThinGlassBlock.TINT, number(to)), 2 | 16);
-            return;
-        }
         BlockState state = to.defaultBlockState();
         if (to instanceof TintedWaterBlock) {
             state = state.setValue(TintedWaterBlock.SURFACE,

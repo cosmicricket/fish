@@ -5,17 +5,13 @@ public class WaterColors {
     // the colour of the water in a block, or -1 for ordinary water
     public static int of(net.minecraft.world.level.block.state.BlockState state) {
         if (state.getBlock() instanceof TintedWaterBlock water) return water.tint;
-        if (state.hasProperty(ThinGlassBlock.TINT)) {
-            int tint = state.getValue(ThinGlassBlock.TINT);
-            if (tint > 0) return TINT[tint - 1];
-        }
         return -1;
     }
 
     // a plant, anemone, coral or any other block with still water in it
     public static boolean decor(net.minecraft.world.level.block.state.BlockState state) {
         return !state.is(net.minecraft.world.level.block.Blocks.WATER) && !(state.getBlock() instanceof TintedWaterBlock)
-                && !state.hasProperty(ThinGlassBlock.TINT) && state.getFluidState().isSource()
+                && state.getFluidState().isSource()
                 && state.getFluidState().getType() == net.minecraft.world.level.material.Fluids.WATER;
     }
 
@@ -34,7 +30,7 @@ public class WaterColors {
                 net.minecraft.core.BlockPos next = from.relative(d);
                 if (next.distManhattan(pos) > 8 || seen.size() > 120 || !seen.add(next)) continue;
                 net.minecraft.world.level.block.state.BlockState state = level.getBlockState(next);
-                if (WaterDyeItem.pane(state, d.getOpposite())) continue;
+                if (WaterDyeItem.pane(level.getBlockState(from), d) || WaterDyeItem.pane(state, d.getOpposite())) continue;
                 int colour = of(state);
                 if (colour >= 0 && !state.getFluidState().isEmpty()) return colour;
                 if (decor(state)) queue.add(next);

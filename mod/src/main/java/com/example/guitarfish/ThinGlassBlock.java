@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -37,19 +36,16 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
     public static final BooleanProperty LEFT = BooleanProperty.create("left");
     public static final BooleanProperty RIGHT = BooleanProperty.create("right");
 
-    // 0 is plain water, anything else is one of the dye colours held behind the glass
-    public static final IntegerProperty TINT = IntegerProperty.create("tint", 0, WaterColors.TINT.length);
-
     public ThinGlassBlock(Properties properties) {
         super(properties);
         BlockState state = stateDefinition.any().setValue(BlockStateProperties.WATERLOGGED, false);
         for (BooleanProperty side : SIDES.values()) state = state.setValue(side, false);
-        registerDefaultState(state.setValue(RIM, true).setValue(LEFT, false).setValue(RIGHT, false).setValue(TINT, 0));
+        registerDefaultState(state.setValue(RIM, true).setValue(LEFT, false).setValue(RIGHT, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.WATERLOGGED, RIM, LEFT, RIGHT, TINT);
+        builder.add(BlockStateProperties.WATERLOGGED, RIM, LEFT, RIGHT);
         PipeBlock.PROPERTY_BY_DIRECTION.values().forEach(builder::add);
     }
 
@@ -59,9 +55,6 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
         BlockState state = old.is(this) ? old : defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,
                 context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
         BlockState above = context.getLevel().getBlockState(context.getClickedPos().above());
-        if (!old.is(this) && state.getValue(BlockStateProperties.WATERLOGGED)) {
-            state = state.setValue(TINT, WaterDyeItem.tintAt(context.getLevel(), context.getClickedPos()));
-        }
         if (Sides.doubled(context, side(context))) return null;
         state = state.setValue(SIDES.get(side(context)), true).setValue(RIM, !(above.getBlock() instanceof ThinGlassBlock));
         if (turns()) state = Sides.corner(state, context.getLevel(), context.getClickedPos());
@@ -125,8 +118,7 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
             if (next.getBlock() instanceof TankGlassBlock) continue;
             if ((next.getBlock() instanceof ThinGlassBlock || next.getBlock() instanceof FramedGlassBlock)
                     && next.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d.getOpposite()))) continue;
-            level.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, true)
-                    .setValue(TINT, WaterDyeItem.tintAt(level, pos)), 3);
+            level.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, true), 3);
             return;
         }
     }
@@ -188,12 +180,9 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
         return edges(state, level, pos);
     }
 
+    // every pane is drawn, even against another one
     @Override
-    protected boolean skipRendering(BlockState state, BlockState next, Direction side) {
-        int colour = WaterColors.of(state);
-        if (colour >= 0 && WaterColors.decor(next) && !state.getValue(SIDES.get(side))) return true;
-        return colour >= 0 && WaterColors.of(next) == colour;
-    }
+    protected boolean skipRendering(BlockState state, BlockState next, Direction side) { return false; }
 
     // glass water stays where it is: it is filled without being told to flow
     @Override
