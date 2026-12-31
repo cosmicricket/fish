@@ -30,12 +30,12 @@ public class FramedGlassBlock extends Block implements SimpleWaterloggedBlock {
         this.half = half;
         BlockState state = stateDefinition.any().setValue(BlockStateProperties.WATERLOGGED, false);
         for (Direction d : Direction.values()) state = state.setValue(SIDES.get(d), false);
-        registerDefaultState(state);
+        registerDefaultState(state.setValue(ThinGlassBlock.TINT, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.WATERLOGGED);
+        builder.add(BlockStateProperties.WATERLOGGED, ThinGlassBlock.TINT);
         PipeBlock.PROPERTY_BY_DIRECTION.values().forEach(builder::add);
     }
 
@@ -43,7 +43,8 @@ public class FramedGlassBlock extends Block implements SimpleWaterloggedBlock {
     private static Direction side(BlockPlaceContext context) {
         Direction face = context.getClickedFace();
         if (face.getAxis().isHorizontal()) return face.getOpposite();
-        return context.getHorizontalDirection().getOpposite();
+        Direction same = Sides.continued(context);
+        return same != null ? same : context.getHorizontalDirection().getOpposite();
     }
 
     @Override
@@ -52,6 +53,9 @@ public class FramedGlassBlock extends Block implements SimpleWaterloggedBlock {
         BlockState old = context.getLevel().getBlockState(pos);
         BlockState state = old.is(this) ? old : defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,
                 context.getLevel().getFluidState(pos).getType() == Fluids.WATER);
+        if (!old.is(this) && state.getValue(BlockStateProperties.WATERLOGGED)) {
+            state = state.setValue(ThinGlassBlock.TINT, WaterDyeItem.tintAt(context.getLevel(), pos));
+        }
         return state.setValue(SIDES.get(side(context)), true)
                 .setValue(SIDES.get(Direction.UP), context.getLevel().getBlockState(pos.above()).is(this))
                 .setValue(SIDES.get(Direction.DOWN), context.getLevel().getBlockState(pos.below()).is(this));
@@ -99,5 +103,11 @@ public class FramedGlassBlock extends Block implements SimpleWaterloggedBlock {
         }
         if (side.getAxis() == Direction.Axis.Y) return state.setValue(SIDES.get(side), next.is(this));
         return state;
+    }
+
+    @Override
+    protected boolean skipRendering(BlockState state, BlockState next, Direction side) {
+        int colour = WaterColors.of(state);
+        return colour >= 0 && WaterColors.of(next) == colour;
     }
 }

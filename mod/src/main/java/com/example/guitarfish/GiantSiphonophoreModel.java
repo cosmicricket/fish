@@ -1259,6 +1259,7 @@ public class GiantSiphonophoreModel extends HierarchicalModel<Guitarfish> {
             }
         }
         recentre();
+        TankFit.apply(root, e, age, 1.1F);
     }
 
     // keeps the middle of the colony over its hitbox however it is wound

@@ -50,12 +50,12 @@ class ChimpanzeeBabyLayer {
         leg_r.addOrReplaceChild("p11",
             CubeListBuilder.create().texOffs(87, 18).addBox(-2.000F, -1.000F, -3.000F, 4.000F, 2.000F, 6.000F, new CubeDeformation(-0.188F, 0.006F, 0.000F)),
             PartPose.offsetAndRotation(-0.400F, 5.500F, -2.000F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p12",
+        head.addOrReplaceChild("p12",
             CubeListBuilder.create().texOffs(0, 31).addBox(-5.500F, -5.500F, -4.000F, 11.000F, 11.000F, 8.000F, new CubeDeformation(0.015F, -0.192F, 0.250F)),
-            PartPose.offsetAndRotation(-0.000F, -16.300F, -3.750F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p13",
+            PartPose.offsetAndRotation(-0.000F, -3.300F, -0.750F, 0.0000F, -0.0000F, 0.0000F));
+        head.addOrReplaceChild("p13",
             CubeListBuilder.create().texOffs(39, 31).addBox(-4.000F, -0.500F, -3.000F, 8.000F, 1.000F, 6.000F, new CubeDeformation(0.218F, 0.209F, 0.250F)),
-            PartPose.offsetAndRotation(-0.000F, -21.900F, -3.750F, 0.0000F, -0.0000F, 0.0000F));
+            PartPose.offsetAndRotation(-0.000F, -8.900F, -0.750F, 0.0000F, -0.0000F, 0.0000F));
         head.addOrReplaceChild("p14",
             CubeListBuilder.create().texOffs(68, 31).addBox(-1.500F, -2.500F, -0.500F, 3.000F, 5.000F, 1.000F, new CubeDeformation(0.000F, -0.100F, 0.100F)),
             PartPose.offsetAndRotation(6.800F, -4.400F, -2.600F, 0.0000F, -0.0000F, 0.0000F));

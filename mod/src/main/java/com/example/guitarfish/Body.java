@@ -25,25 +25,25 @@ class Body {
         return switch (BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()) {
             case "guitarfish" -> new float[] { 1.44F, 1.69F, 0.41F };
             case "bowmouth" -> new float[] { 1.00F, 1.12F, 0.31F };
-            case "alligator_gar" -> new float[] { 1.50F, 1.50F, 0.23F };
+            case "alligator_gar" -> new float[] { 1.26F, 1.26F, 0.15F };
             case "sawfish" -> new float[] { 2.12F, 1.88F, 0.38F };
-            case "goliath_grouper" -> new float[] { 1.69F, 2.12F, 0.34F };
+            case "goliath_grouper" -> new float[] { 2.15F, 2.10F, 0.41F };
             case "bat_ray" -> new float[] { 0.38F, 1.05F, 0.36F };
             case "nurse_shark" -> new float[] { 1.36F, 2.09F, 0.30F };
             case "port_jackson_shark" -> new float[] { 0.78F, 1.27F, 0.21F };
-            case "lumpsucker" -> new float[] { 0.21F, 0.34F, 0.11F };
-            case "trumpetfish" -> new float[] { 0.88F, 1.12F, 0.05F };
+            case "lumpsucker" -> new float[] { 0.30F, 0.49F, 0.16F };
+            case "trumpetfish" -> new float[] { 1.20F, 1.52F, 0.09F };
             case "pipefish" -> new float[] { 0.45F, 0.55F, 0.03F };
             case "cownose_ray" -> new float[] { 0.38F, 1.05F, 0.36F };
-            case "electric_eel" -> new float[] { 0.85F, 2.17F, 0.12F };
-            case "paddlefish" -> new float[] { 1.71F, 1.75F, 0.18F };
-            case "wels_catfish" -> new float[] { 1.52F, 2.59F, 0.37F };
+            case "electric_eel" -> new float[] { 0.81F, 2.07F, 0.12F };
+            case "paddlefish" -> new float[] { 2.42F, 2.48F, 0.25F };
+            case "wels_catfish" -> new float[] { 1.52F, 2.59F, 0.51F };
             case "siphonophore" -> new float[] { 0.30F, 0.30F, 0.30F };
             case "giant_siphonophore" -> new float[] { 0.55F, 0.55F, 0.55F };
             case "tarpon" -> new float[] { 1.11F, 1.87F, 0.15F };
             case "amberjack" -> new float[] { 1.41F, 1.57F, 0.20F };
             case "cobia" -> new float[] { 1.34F, 1.65F, 0.18F };
-            case "sturgeon" -> new float[] { 1.21F, 1.81F, 0.20F };
+            case "sturgeon" -> new float[] { 2.00F, 2.99F, 0.36F };
             case "whalefish" -> new float[] { 0.43F, 0.65F, 0.09F };
             case "bichir" -> new float[] { 0.45F, 0.59F, 0.08F };
             case "mossy_chiton" -> new float[] { 0.28F, 0.28F, 0.12F };
@@ -55,13 +55,41 @@ class Body {
             case "blue_glaucus" -> new float[] { 0.19F, 0.23F, 0.10F };
             case "sand_dollar" -> new float[] { 0.31F, 0.31F, 0.20F };
             case "bleached_sand_dollar" -> new float[] { 0.31F, 0.31F, 0.20F };
-            case "red_frogfish" -> new float[] { 0.59F, 0.78F, 0.30F };
-            case "yellow_frogfish" -> new float[] { 0.59F, 0.78F, 0.30F };
-            case "white_frogfish" -> new float[] { 0.59F, 0.78F, 0.30F };
+            case "red_frogfish" -> new float[] { 0.24F, 0.32F, 0.12F };
+            case "yellow_frogfish" -> new float[] { 0.24F, 0.32F, 0.12F };
+            case "white_frogfish" -> new float[] { 0.24F, 0.32F, 0.12F };
             case "wobbegong" -> new float[] { 1.56F, 1.66F, 0.38F };
             case "zebra_shark" -> new float[] { 1.63F, 1.96F, 0.25F };
-            case "conger_eel" -> new float[] { 2.35F, 2.99F, 0.14F };
-            case "porcupinefish" -> new float[] { 0.34F, 0.67F, 0.19F };
+            case "conger_eel" -> new float[] { 1.72F, 2.19F, 0.10F };
+            case "porcupinefish" -> new float[] { 0.51F, 1.01F, 0.29F };
+            case "giant_sea_bass" -> new float[] { 1.96F, 1.91F, 0.37F };
+            case "sockeye_salmon" -> new float[] { 0.57F, 0.73F, 0.15F };
+            case "male_sockeye_salmon" -> new float[] { 0.81F, 0.81F, 0.18F };
+            case "coho_salmon" -> new float[] { 0.72F, 0.91F, 0.19F };
+            case "chinook_salmon" -> new float[] { 0.82F, 1.05F, 0.22F };
+            case "atlantic_salmon" -> new float[] { 0.78F, 1.00F, 0.21F };
+            case "rainbow_trout" -> new float[] { 0.62F, 0.79F, 0.16F };
+            case "steelhead" -> new float[] { 0.76F, 0.96F, 0.20F };
+            case "cutthroat_trout" -> new float[] { 0.60F, 0.77F, 0.16F };
+            case "lake_trout" -> new float[] { 0.74F, 0.95F, 0.20F };
+            case "arctic_char" -> new float[] { 0.65F, 0.82F, 0.17F };
+            case "sea_trout" -> new float[] { 0.69F, 0.88F, 0.18F };
+            case "golden_dorado" -> new float[] { 0.76F, 0.96F, 0.20F };
+            case "atlantic_cod" -> new float[] { 0.52F, 0.79F, 0.21F };
+            case "haddock" -> new float[] { 0.41F, 0.62F, 0.17F };
+            case "pollock" -> new float[] { 0.47F, 0.70F, 0.19F };
+            case "goliath_tigerfish" -> new float[] { 1.05F, 1.05F, 0.27F };
+            case "longnose_gar" -> new float[] { 1.00F, 1.00F, 0.11F };
+            case "spotted_gar" -> new float[] { 0.75F, 0.75F, 0.08F };
+            case "dogface_puffer" -> new float[] { 0.74F, 0.74F, 0.41F };
+            case "fugu" -> new float[] { 0.74F, 0.74F, 0.34F };
+            case "green_sea_turtle" -> new float[] { 0.70F, 0.84F, 0.56F };
+            case "loggerhead_sea_turtle" -> new float[] { 0.74F, 0.89F, 0.56F };
+            case "kemps_ridley_sea_turtle" -> new float[] { 0.57F, 0.68F, 0.43F };
+            case "hawksbill_sea_turtle" -> new float[] { 0.63F, 0.76F, 0.49F };
+            case "olive_ridley_sea_turtle" -> new float[] { 0.60F, 0.72F, 0.46F };
+            case "leatherback_sea_turtle" -> new float[] { 0.83F, 1.00F, 0.69F };
+            case "baby_sea_turtle" -> new float[] { 0.12F, 0.14F, 0.09F };
             default -> new float[] { 0.3F, 0.3F, 0.2F };
         };
     }
@@ -114,5 +142,19 @@ class Body {
             if (solid(e, point(e, newYaw, along, 0)) && !solid(e, point(e, e.getYRot(), along, 0))) return true;
         }
         return false;
+    }
+
+    // is the whole outline of the fish, moved by this much and facing this way, free of glass and walls
+    static boolean clear(Entity e, Vec3 move, float yaw) {
+        float[] b = of(e);
+        Vec3 middle = point(e, yaw, 0, 0).add(move);
+        double wide = b[2] + 0.08D, nose = b[0] + 0.12D, tail = -b[1] - 0.12D;
+        for (double along : new double[] { nose, nose * 0.5D, 0.0D, tail * 0.5D, tail }) {
+            Vec3 spine = point(e, yaw, along, 0).add(move);
+            if (along != 0.0D && crosses(e, middle, spine)) return false;
+            if (crosses(e, spine, point(e, yaw, along, wide).add(move))
+                    || crosses(e, spine, point(e, yaw, along, -wide).add(move))) return false;
+        }
+        return true;
     }
 }
