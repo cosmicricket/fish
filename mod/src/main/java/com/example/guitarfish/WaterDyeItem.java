@@ -43,8 +43,8 @@ public class WaterDyeItem extends BlockItem {
         // standing or swimming in water dyes all of it, wherever you aim
         if (!player.isShiftKeyDown()) {
             BlockPos in = BlockPos.containing(player.getEyePosition());
-            if (!dyeable(level.getBlockState(in))) in = player.blockPosition();
-            if (dyeable(level.getBlockState(in))) {
+            if (!wet(level.getBlockState(in))) in = player.blockPosition();
+            if (wet(level.getBlockState(in))) {
                 if (!level.isClientSide) fill(level, in, getBlock());
                 level.playSound(player, in, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
                 return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
@@ -59,8 +59,8 @@ public class WaterDyeItem extends BlockItem {
                     || !level.getBlockState(pos).canBeReplaced()) return InteractionResultHolder.fail(stack);
             if (!level.isClientSide) paint(level, pos, getBlock());
         } else {
-            if (!dyeable(level.getBlockState(pos))) pos = pos.relative(hit.getDirection());
-            if (!dyeable(level.getBlockState(pos))) return InteractionResultHolder.pass(stack);
+            if (!wet(level.getBlockState(pos))) pos = pos.relative(hit.getDirection());
+            if (!wet(level.getBlockState(pos))) return InteractionResultHolder.pass(stack);
             if (!level.isClientSide) fill(level, pos, getBlock());
         }
         level.playSound(player, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -81,6 +81,8 @@ public class WaterDyeItem extends BlockItem {
             if (state.hasProperty(ThinGlassBlock.TINT) && state.getValue(ThinGlassBlock.TINT) > 0) {
                 return state.getValue(ThinGlassBlock.TINT);
             }
+            int seen = WaterColors.at(level, d == null ? pos : pos.relative(d));
+            for (int i = 0; i < WaterColors.TINT.length; i++) if (WaterColors.TINT[i] == seen) return i + 1;
         }
         return 0;
     }
@@ -92,12 +94,15 @@ public class WaterDyeItem extends BlockItem {
                 || wetGlass(state);
     }
 
+    // water the dye can travel through, whether or not the block itself changes
+    static boolean wet(BlockState state) { return dyeable(state) || WaterColors.decor(state); }
+
     private static boolean wetGlass(BlockState state) {
         return (state.getBlock() instanceof ThinGlassBlock || state.getBlock() instanceof FramedGlassBlock)
                 && state.getValue(BlockStateProperties.WATERLOGGED);
     }
 
-    private static boolean pane(BlockState state, Direction side) {
+    static boolean pane(BlockState state, Direction side) {
         return (state.getBlock() instanceof ThinGlassBlock || state.getBlock() instanceof FramedGlassBlock)
                 && state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side));
     }
@@ -105,15 +110,15 @@ public class WaterDyeItem extends BlockItem {
     static void fill(Level level, BlockPos start, Block to) {
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         Set<BlockPos> seen = new HashSet<>();
-        int was = WaterColors.of(level.getBlockState(start));
+        int was = WaterColors.at(level, start);
         queue.add(start);
         seen.add(start);
         while (!queue.isEmpty()) {
             BlockPos pos = queue.poll();
-            paint(level, pos, to);
+            if (dyeable(level.getBlockState(pos))) paint(level, pos, to);
             for (Direction d : Direction.values()) {
                 BlockPos next = pos.relative(d);
-                if (seen.size() < LIMIT && level.isLoaded(next) && dyeable(level.getBlockState(next))
+                if (seen.size() < LIMIT && level.isLoaded(next) && wet(level.getBlockState(next))
                         // the colour stays on its own side of a pane
                         && seen.add(next)) {
                     if (!pane(level.getBlockState(pos), d) && !pane(level.getBlockState(next), d.getOpposite())) {

@@ -25,7 +25,7 @@ public class BiomeColorsMixin {
     @Inject(method = "getAverageWaterColor", at = @At("HEAD"), cancellable = true, require = 0)
     private static void guitarfishTint(BlockAndTintGetter level, BlockPos pos, CallbackInfoReturnable<Integer> cir) {
         BlockState here = level.getBlockState(pos);
-        int own = colourOf(here);
+        int own = WaterColors.at(level, pos);
         if (own >= 0) {
             cir.setReturnValue(WaterTints.surface(own));
         } else if (here.getBlock() instanceof TankGlassBlock) {

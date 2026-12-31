@@ -158,6 +158,7 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
     @Override
     protected boolean skipRendering(BlockState state, BlockState next, Direction side) {
         int colour = WaterColors.of(state);
+        if (colour >= 0 && WaterColors.decor(next) && !state.getValue(SIDES.get(side))) return true;
         return colour >= 0 && WaterColors.of(next) == colour;
     }
 

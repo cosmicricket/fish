@@ -12,7 +12,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class SeaBackdropRenderer implements BlockEntityRenderer<SeaBackdropBlockEntity> {
     private static final int WIDTH = 10;    // the picture repeats every ten blocks sideways
@@ -24,19 +23,28 @@ public class SeaBackdropRenderer implements BlockEntityRenderer<SeaBackdropBlock
         BlockState state = entity.getBlockState();
         if (level == null || !(state.getBlock() instanceof SeaBackdropBlock backdrop)) return;
         BlockPos pos = entity.getBlockPos();
-        Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
-        Direction look = facing.getOpposite();
+        for (Direction side : Direction.values()) {
+            if (!SeaBackdropBlock.has(state, side)) continue;
+            if (side.getAxis().isVertical()) flat(backdrop, pos, side.getOpposite(), poseStack, buffers);
+            else wall(backdrop, entity, level, pos, side, poseStack, buffers);
+        }
+    }
+
+    private void wall(SeaBackdropBlock backdrop, SeaBackdropBlockEntity entity, Level level, BlockPos pos,
+            Direction look, PoseStack poseStack, MultiBufferSource buffers) {
+        Direction facing = look.getOpposite();
         Direction right = look.getClockWise();
+        int i = look.get3DDataValue();
 
         // the fade stretches over the whole joined wall, so neighbouring columns always match
         long now = level.getGameTime();
-        if (now - entity.measured >= 40 || now < entity.measured) {
-            entity.measured = now;
-            measure(level, entity, state, right);
+        if (now - entity.measured[i] >= 40 || now < entity.measured[i]) {
+            entity.measured[i] = now;
+            measure(level, entity, backdrop, look);
         }
-        int height = entity.top - entity.bottom + 1;
-        float v0 = (entity.top - pos.getY()) / (float) height;
-        float v1 = (entity.top - pos.getY() + 1) / (float) height;
+        int height = entity.top[i] - entity.bottom[i] + 1;
+        float v0 = (entity.top[i] - pos.getY()) / (float) height;
+        float v1 = (entity.top[i] - pos.getY() + 1) / (float) height;
         int column = Math.floorMod(pos.getX() * right.getStepX() + pos.getZ() * right.getStepZ(), WIDTH);
         float u0 = column / (float) WIDTH;
         float u1 = (column + 1) / (float) WIDTH;
@@ -60,7 +68,31 @@ public class SeaBackdropRenderer implements BlockEntityRenderer<SeaBackdropBlock
         vertex(out, pose, rx, 1, rz, u1, v0, light, look);
     }
 
-    private static void measure(Level level, SeaBackdropBlockEntity entity, BlockState self, Direction right) {
+    // floor takes the deepest colour of the picture, ceiling the surface colour with its light rays
+    private static void flat(SeaBackdropBlock backdrop, BlockPos pos, Direction facing, PoseStack poseStack,
+            MultiBufferSource buffers) {
+        int column = Math.floorMod(pos.getX(), WIDTH);
+        float u0 = column / (float) WIDTH, u1 = (column + 1) / (float) WIDTH;
+        boolean floor = facing == Direction.UP;
+        float v0 = floor ? 0.97F : 0.0F, v1 = floor ? 1.0F : 0.04F;
+        float y = floor ? 0.0625F : 0.9375F;
+        int light = LightTexture.pack(13, 13);
+        VertexConsumer out = buffers.getBuffer(RenderType.entitySolid(ResourceLocation.fromNamespaceAndPath(
+                GuitarfishMod.ID, "textures/block/" + backdrop.id + ".png")));
+        PoseStack.Pose pose = poseStack.last();
+        // both sides, shaded like a wall so floor, wall and ceiling match
+        vertex(out, pose, 0, y, 0, u0, v0, light, Direction.NORTH);
+        vertex(out, pose, 0, y, 1, u0, v1, light, Direction.NORTH);
+        vertex(out, pose, 1, y, 1, u1, v1, light, Direction.NORTH);
+        vertex(out, pose, 1, y, 0, u1, v0, light, Direction.NORTH);
+        vertex(out, pose, 1, y, 0, u1, v0, light, Direction.NORTH);
+        vertex(out, pose, 1, y, 1, u1, v1, light, Direction.NORTH);
+        vertex(out, pose, 0, y, 1, u0, v1, light, Direction.NORTH);
+        vertex(out, pose, 0, y, 0, u0, v0, light, Direction.NORTH);
+    }
+
+    private static void measure(Level level, SeaBackdropBlockEntity entity, SeaBackdropBlock self, Direction side) {
+        Direction right = side.getClockWise();
         java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
         java.util.HashSet<BlockPos> seen = new java.util.HashSet<>();
         queue.add(entity.getBlockPos());
@@ -74,12 +106,11 @@ public class SeaBackdropRenderer implements BlockEntityRenderer<SeaBackdropBlock
                 BlockPos next = at.relative(way);
                 if (seen.size() >= 600 || !seen.add(next)) continue;
                 BlockState state = level.getBlockState(next);
-                if (state.is(self.getBlock()) && state.getValue(BlockStateProperties.HORIZONTAL_FACING)
-                        == self.getValue(BlockStateProperties.HORIZONTAL_FACING)) queue.add(next);
+                if (state.is(self) && SeaBackdropBlock.has(state, side)) queue.add(next);
             }
         }
-        entity.top = top;
-        entity.bottom = bottom;
+        entity.top[side.get3DDataValue()] = top;
+        entity.bottom[side.get3DDataValue()] = bottom;
     }
 
     private static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float y, float z, float u, float v,

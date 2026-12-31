@@ -53,7 +53,7 @@ public class TintedWaterBlock extends Block {
     protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
     @Override
-    protected boolean skipRendering(BlockState state, BlockState next, Direction side) { return WaterColors.of(next) == tint; }
+    protected boolean skipRendering(BlockState state, BlockState next, Direction side) { return WaterColors.of(next) == tint || WaterColors.decor(next); }
 
     @Override
     protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) { return true; }

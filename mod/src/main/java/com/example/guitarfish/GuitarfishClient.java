@@ -22,7 +22,7 @@ public class GuitarfishClient {
     private static void waterFog(net.neoforged.neoforge.client.event.ViewportEvent.ComputeFogColor e) {
         net.minecraft.world.level.Level level = net.minecraft.client.Minecraft.getInstance().level;
         if (level == null) return;
-        int colour = WaterColors.of(level.getBlockState(e.getCamera().getBlockPosition()));
+        int colour = WaterColors.at(level, e.getCamera().getBlockPosition());
         if (colour < 0) return;
         int tint = WaterTints.fog(colour);
         float r = (tint >> 16 & 255) / 255.0F, g = (tint >> 8 & 255) / 255.0F, b = (tint & 255) / 255.0F;

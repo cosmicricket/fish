@@ -125,6 +125,7 @@ public class FramedGlassBlock extends HalfTransparentBlock implements SimpleWate
     @Override
     protected boolean skipRendering(BlockState state, BlockState next, Direction side) {
         int colour = WaterColors.of(state);
+        if (colour >= 0 && WaterColors.decor(next) && !state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side))) return true;
         return colour >= 0 && WaterColors.of(next) == colour;
     }
 
