@@ -26,6 +26,7 @@ class NewFish {
             new Kind("cutthroat_trout", 0.08F, 0.09F, 0x585C34, 0xD64220, 0.22F),
             new Kind("lake_trout", 0.21F, 0.27F, 0x34403C, 0xB8BEA2, 0.64F),
             new Kind("arctic_char", 0.11F, 0.13F, 0x2E4246, 0xD65430, 0.32F),
+            new Kind("grayling", 0.20F, 0.25F, 0x5A5C74, 0xC46A48, 0.60F),
             new Kind("sea_trout", 0.32F, 0.40F, 0x404C44, 0xAEB2A2, 0.96F),
             new Kind("golden_dorado", 0.36F, 0.46F, 0xD6A428, 0xE27020, 1.10F),
             new Kind("atlantic_cod", 0.38F, 0.43F, 0x6C5A32, 0xC4BA98, 1.40F),

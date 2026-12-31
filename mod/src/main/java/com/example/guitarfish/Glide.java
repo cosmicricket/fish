@@ -24,6 +24,8 @@ class Glide {
     // null for the floor cruisers, crawlers and drifters, which move their own way
     static Style of(EntityType<?> type) {
         return switch (BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath()) {
+            case "narwhal" -> new Style(0.028F, 0.9F, 0.006F, 0.15F, 0.85F, 0.10F);
+            case "beluga" -> new Style(0.028F, 0.9F, 0.006F, 0.15F, 0.85F, 0.10F);
             case "tarpon" -> new Style(0.050F, 1.5F, 0.010F, 0.35F, 0.85F, 0.05F);
             case "amberjack" -> new Style(0.055F, 1.7F, 0.011F, 0.25F, 0.80F, 0.0F);
             case "cobia" -> new Style(0.042F, 1.3F, 0.009F, 0.20F, 0.85F, 0.05F);
@@ -55,6 +57,7 @@ class Glide {
             case "cutthroat_trout" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
             case "lake_trout" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
             case "arctic_char" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
+            case "grayling" -> new Style(0.022F, 2.0F, 0.007F, 0.15F, 0.75F, 0.15F);
             case "sea_trout" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
             case "golden_dorado" -> new Style(0.032F, 2.0F, 0.008F, 0.20F, 0.80F, 0.05F);
             case "atlantic_cod" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);

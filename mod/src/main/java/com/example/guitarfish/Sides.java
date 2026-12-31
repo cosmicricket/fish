@@ -1,7 +1,11 @@
 package com.example.guitarfish;
 
 import net.minecraft.core.BlockPos;
+import java.util.function.Predicate;
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -11,30 +15,30 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 class Sides {
-    // which side of the cell a new flat piece sticks to: against a wall you click,
-    // on your near edge when you click a floor, flat on the floor or ceiling if sneaking
+    // which side of the cell a new flat piece takes: the side you are looking toward, wherever
+    // in the space you aim. A second side only goes in when you come at it facing another way.
     static Direction pick(BlockPlaceContext context) {
+        Direction same = continued(context);
+        if (same != null) return same;
         Direction face = context.getClickedFace();
         Player player = context.getPlayer();
-        if (!face.getAxis().isHorizontal() && (player == null || !player.isShiftKeyDown())) {
-            Direction same = continued(context);
-            if (same != null) return same;
-        }
-        if (face.getAxis().isHorizontal() || player == null || player.isShiftKeyDown()) return face.getOpposite();
-        return context.getHorizontalDirection().getOpposite();
+        // sneaking on a floor or ceiling lays it flat
+        if (!face.getAxis().isHorizontal() && player != null && player.isShiftKeyDown()) return face.getOpposite();
+        return context.getHorizontalDirection();
     }
 
-    // clicking the top or bottom edge of a pane carries the same wall on upwards or downwards
+    // clicking the thin edge of a pane carries the same wall on, up, down or sideways
     static Direction continued(BlockPlaceContext context) {
         Vec3 spot = context.getClickLocation();
         Direction face = context.getClickedFace();
-        BlockPos pos = BlockPos.containing(spot.x, spot.y - face.getStepY() * 0.01D, spot.z);
+        BlockPos pos = BlockPos.containing(spot.x - face.getStepX() * 0.01D, spot.y - face.getStepY() * 0.01D,
+                spot.z - face.getStepZ() * 0.01D);
         BlockState state = context.getLevel().getBlockState(pos);
         if (!(state.getBlock() instanceof ThinGlassBlock || state.getBlock() instanceof FramedGlassBlock)) return null;
         Direction best = null;
         double nearest = 0.3D;
         for (Direction d : Direction.Plane.HORIZONTAL) {
-            if (!state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d))) continue;
+            if (d.getAxis() == face.getAxis() || !state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d))) continue;
             double away = d.getAxis() == Direction.Axis.X
                     ? Math.abs(spot.x - pos.getX() - (d.getStepX() > 0 ? 1 : 0))
                     : Math.abs(spot.z - pos.getZ() - (d.getStepZ() > 0 ? 1 : 0));
@@ -44,6 +48,27 @@ class Sides {
             }
         }
         return best;
+    }
+
+    // is there already glass on the far face of this same boundary, in the space next door
+    static boolean doubled(BlockPlaceContext context, Direction side) {
+        BlockState next = context.getLevel().getBlockState(context.getClickedPos().relative(side));
+        Direction back = side.getOpposite();
+        if (next.getBlock() instanceof ThinGlassBlock) return next.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(back));
+        if (next.getBlock() instanceof FramedGlassBlock) {
+            return back.getAxis().isHorizontal() && next.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(back));
+        }
+        // tank glass has a wall wherever it is not joined
+        return next.getBlock() instanceof TankGlassBlock && !next.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(back));
+    }
+
+    // to animals a glass wall stands half a block higher than it looks, so they can't hop or swim over
+    static VoxelShape tall(VoxelShape shape, CollisionContext context, Predicate<Direction> wall) {
+        if (!(context instanceof EntityCollisionContext entity) || !(entity.getEntity() instanceof LivingEntity living) || living instanceof Player) return shape;
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            if (wall.test(d)) shape = Shapes.or(shape, slab(d).move(0.0D, 0.5D, 0.0D));
+        }
+        return shape;
     }
 
     static VoxelShape slab(Direction d) {

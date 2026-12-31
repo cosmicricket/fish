@@ -1,5 +1,6 @@
 package com.example.guitarfish;
 
+import net.minecraft.world.level.block.HalfTransparentBlock;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,7 +32,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 // A water filled glass cell. Each side that does not touch more tank glass gets a thin wall,
 // so one block is a tiny aquarium and many join into one big one.
-public class TankGlassBlock extends Block {
+public class TankGlassBlock extends HalfTransparentBlock {
     private static final Map<Direction, BooleanProperty> SIDES = PipeBlock.PROPERTY_BY_DIRECTION;
 
     public TankGlassBlock(Properties properties) {
@@ -53,7 +54,7 @@ public class TankGlassBlock extends Block {
                 WaterDyeItem.tintAt(context.getLevel(), context.getClickedPos()));
         for (Direction d : Direction.values()) {
             BlockState next = context.getLevel().getBlockState(context.getClickedPos().relative(d));
-            state = state.setValue(SIDES.get(d), next.is(this));
+            state = state.setValue(SIDES.get(d), next.is(this) || next.getBlock() instanceof GlazedGlassBlock);
         }
         return state;
     }
@@ -61,7 +62,7 @@ public class TankGlassBlock extends Block {
     @Override
     protected BlockState updateShape(BlockState state, Direction side, BlockState next, LevelAccessor level,
             BlockPos pos, BlockPos nextPos) {
-        return state.setValue(SIDES.get(side), next.is(this));
+        return state.setValue(SIDES.get(side), next.is(this) || next.getBlock() instanceof GlazedGlassBlock);
     }
 
     private VoxelShape walls(BlockState state) {
@@ -83,7 +84,7 @@ public class TankGlassBlock extends Block {
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return walls(state);
+        return Sides.tall(walls(state), context, d -> !state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)));
     }
 
     @Override

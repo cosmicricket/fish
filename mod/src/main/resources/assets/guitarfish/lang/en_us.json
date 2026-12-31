@@ -248,5 +248,13 @@
   "entity.guitarfish.brownbanded_bamboo_shark": "Brownbanded Bamboo Shark",
   "item.guitarfish.brownbanded_bamboo_shark_spawn_egg": "Brownbanded Bamboo Shark Spawn Egg",
   "entity.guitarfish.swellshark": "Swellshark",
-  "item.guitarfish.swellshark_spawn_egg": "Swellshark Spawn Egg"
+  "item.guitarfish.swellshark_spawn_egg": "Swellshark Spawn Egg",
+  "entity.guitarfish.narwhal": "Narwhal",
+  "item.guitarfish.narwhal_spawn_egg": "Narwhal Spawn Egg",
+  "entity.guitarfish.beluga": "Beluga Whale",
+  "item.guitarfish.beluga_spawn_egg": "Beluga Whale Spawn Egg",
+  "block.guitarfish.glazed_glass": "Glazed Block",
+  "entity.guitarfish.grayling": "Grayling",
+  "item.guitarfish.grayling_spawn_egg": "Grayling Spawn Egg",
+  "block.guitarfish.vertical_tank_glass": "Vertical Tank Glass"
 }

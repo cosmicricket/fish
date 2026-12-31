@@ -20,6 +20,9 @@ public class HalfThinGlassBlock extends ThinGlassBlock {
     public HalfThinGlassBlock(Properties properties) { super(properties); }
 
     @Override
+    protected boolean holdsWater() { return false; }
+
+    @Override
     protected Direction side(BlockPlaceContext context) {
         Direction side = Sides.pick(context);
         return side.getAxis().isHorizontal() ? side : context.getHorizontalDirection().getOpposite();
@@ -27,7 +30,8 @@ public class HalfThinGlassBlock extends ThinGlassBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return super.getStateForPlacement(context).setValue(BlockStateProperties.WATERLOGGED, false);
+        BlockState state = super.getStateForPlacement(context);
+        return state == null ? null : state.setValue(BlockStateProperties.WATERLOGGED, false);
     }
 
     @Override

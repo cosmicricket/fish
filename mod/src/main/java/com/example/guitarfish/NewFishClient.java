@@ -27,6 +27,7 @@ public class NewFishClient {
         e.registerLayerDefinition(layer("DogfacePuffer"), DogfacePufferModel::createLayer);
         e.registerLayerDefinition(layer("Fugu"), FuguModel::createLayer);
         e.registerLayerDefinition(layer("GoliathTigerfish"), GoliathTigerfishModel::createLayer);
+        e.registerLayerDefinition(layer("Grayling"), GraylingModel::createLayer);
         e.registerLayerDefinition(layer("GreenSeaTurtle"), GreenSeaTurtleModel::createLayer);
         e.registerLayerDefinition(layer("HawksbillSeaTurtle"), HawksbillSeaTurtleModel::createLayer);
         e.registerLayerDefinition(layer("KempsRidleySeaTurtle"), KempsRidleySeaTurtleModel::createLayer);
@@ -56,6 +57,7 @@ public class NewFishClient {
             case "cutthroat_trout" -> new SalmonidModel(context.bakeLayer(layer("Salmonid")));
             case "lake_trout" -> new SalmonidModel(context.bakeLayer(layer("Salmonid")));
             case "arctic_char" -> new SalmonidModel(context.bakeLayer(layer("Salmonid")));
+            case "grayling" -> new GraylingModel(context.bakeLayer(layer("Grayling")));
             case "sea_trout" -> new SalmonidModel(context.bakeLayer(layer("Salmonid")));
             case "golden_dorado" -> new SalmonidModel(context.bakeLayer(layer("Salmonid")), true);
             case "atlantic_cod" -> new CodFishModel(context.bakeLayer(layer("CodFish")));

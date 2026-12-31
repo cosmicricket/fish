@@ -34,9 +34,13 @@ class TankBlocks {
     static DeferredBlock<FramedGlassBlock> FRAMED_GLASS;
     static DeferredBlock<FramedGlassBlock> HALF_FRAMED_GLASS;
     static DeferredBlock<FacadeBlock> FACADE;
+    static DeferredBlock<VerticalTankGlassBlock> VERTICAL_GLASS;
+    static DeferredBlock<GlowWaterBlock> GLOW_WATER;
+    static DeferredBlock<GlazedGlassBlock> GLAZED;
     static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, GuitarfishMod.ID);
     static DeferredHolder<BlockEntityType<?>, BlockEntityType<FacadeBlockEntity>> FACADE_ENTITY;
+    static DeferredHolder<BlockEntityType<?>, BlockEntityType<GlazedGlassBlockEntity>> GLAZED_ENTITY;
 
     static DeferredHolder<BlockEntityType<?>, BlockEntityType<SeaBackdropBlockEntity>> BACKDROP_ENTITY;
     static DeferredBlock<SunbeamBlock> SUNBEAM;
@@ -68,30 +72,41 @@ class TankBlocks {
             ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(lamp));
         }
         GLASS = BLOCKS.register("tank_glass", () -> new TankGlassBlock(BlockBehaviour.Properties.of()
-                .strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
+                .strength(0.3F).sound(SoundType.GLASS).noOcclusion().dynamicShape()));
         ITEMS.add(GuitarfishMod.ITEMS.register("tank_glass",
                 () -> new AtopWaterItem(GLASS.get(), new Item.Properties())));
         THIN_GLASS = BLOCKS.register("thin_glass", () -> new ThinGlassBlock(BlockBehaviour.Properties.of()
-                .strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
+                .strength(0.3F).sound(SoundType.GLASS).noOcclusion().dynamicShape()));
         ITEMS.add(GuitarfishMod.ITEMS.register("thin_glass",
                 () -> new AtopWaterItem(THIN_GLASS.get(), new Item.Properties())));
         FRAMED_GLASS = BLOCKS.register("framed_glass", () -> new FramedGlassBlock(BlockBehaviour.Properties.of()
-                .strength(0.3F).sound(SoundType.GLASS).noOcclusion(), false));
+                .strength(0.3F).sound(SoundType.GLASS).noOcclusion().dynamicShape(), false));
         ITEMS.add(GuitarfishMod.ITEMS.register("framed_glass",
                 () -> new AtopWaterItem(FRAMED_GLASS.get(), new Item.Properties())));
         HALF_FRAMED_GLASS = BLOCKS.register("half_framed_glass", () -> new FramedGlassBlock(BlockBehaviour.Properties.of()
-                .strength(0.3F).sound(SoundType.GLASS).noOcclusion(), true));
+                .strength(0.3F).sound(SoundType.GLASS).noOcclusion().dynamicShape(), true));
         ITEMS.add(GuitarfishMod.ITEMS.register("half_framed_glass",
                 () -> new AtopWaterItem(HALF_FRAMED_GLASS.get(), new Item.Properties())));
         HALF_THIN_GLASS = BLOCKS.register("half_thin_glass", () -> new HalfThinGlassBlock(BlockBehaviour.Properties.of()
-                .strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
+                .strength(0.3F).sound(SoundType.GLASS).noOcclusion().dynamicShape()));
         ITEMS.add(GuitarfishMod.ITEMS.register("half_thin_glass",
                 () -> new AtopWaterItem(HALF_THIN_GLASS.get(), new Item.Properties())));
+        VERTICAL_GLASS = BLOCKS.register("vertical_tank_glass", () -> new VerticalTankGlassBlock(BlockBehaviour.Properties.of()
+                .strength(0.3F).sound(SoundType.GLASS).noOcclusion().dynamicShape()));
+        ITEMS.add(GuitarfishMod.ITEMS.register("vertical_tank_glass",
+                () -> new AtopWaterItem(VERTICAL_GLASS.get(), new Item.Properties())));
+        GLAZED = BLOCKS.register("glazed_glass", () -> new GlazedGlassBlock(BlockBehaviour.Properties.of()
+                .strength(0.3F).sound(SoundType.GLASS).noOcclusion().dynamicShape()));
+        GLOW_WATER = BLOCKS.register("glow_water", () -> new GlowWaterBlock(BlockBehaviour.Properties.of()
+                .replaceable().noCollission().noOcclusion().instabreak().lightLevel(s -> 14)
+                .pushReaction(PushReaction.DESTROY)));
         FACADE = BLOCKS.register("facade", () -> new FacadeBlock(BlockBehaviour.Properties.of()
                 .strength(0.5F).sound(SoundType.WOOD).noOcclusion()));
         ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(FACADE));
         FACADE_ENTITY = BLOCK_ENTITIES.register("facade",
                 () -> BlockEntityType.Builder.of(FacadeBlockEntity::new, FACADE.get()).build(null));
+        GLAZED_ENTITY = BLOCK_ENTITIES.register("glazed_glass",
+                () -> BlockEntityType.Builder.of(GlazedGlassBlockEntity::new, GLAZED.get()).build(null));
         List<DeferredBlock<SeaBackdropBlock>> backdrops = new ArrayList<>();
         for (String id : BACKDROPS) {
             DeferredBlock<SeaBackdropBlock> backdrop = BLOCKS.register(id, () -> new SeaBackdropBlock(id,
@@ -115,6 +130,7 @@ class TankBlocks {
 
     static void register(IEventBus bus) {
         BLOCKS.register(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GlazedGlassBlock::onUse);
         TABS.register(bus);
         BLOCK_ENTITIES.register(bus);
     }

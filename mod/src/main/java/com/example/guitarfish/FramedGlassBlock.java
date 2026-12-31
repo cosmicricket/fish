@@ -1,5 +1,9 @@
 package com.example.guitarfish;
 
+import net.minecraft.world.level.Level;
+import net.minecraft.util.RandomSource;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.HalfTransparentBlock;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,7 +25,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 // Thin tank wall with a slim dark frame, full or half height. Its water sits just under the rim.
-public class FramedGlassBlock extends Block implements SimpleWaterloggedBlock {
+public class FramedGlassBlock extends HalfTransparentBlock implements SimpleWaterloggedBlock {
     private static final Map<Direction, BooleanProperty> SIDES = PipeBlock.PROPERTY_BY_DIRECTION;
     private final boolean half;
 
@@ -39,12 +43,10 @@ public class FramedGlassBlock extends Block implements SimpleWaterloggedBlock {
         PipeBlock.PROPERTY_BY_DIRECTION.values().forEach(builder::add);
     }
 
-    // the wall you click, or your near edge when you click a floor
+    // the same aiming as thin glass, but always upright
     private static Direction side(BlockPlaceContext context) {
-        Direction face = context.getClickedFace();
-        if (face.getAxis().isHorizontal()) return face.getOpposite();
-        Direction same = Sides.continued(context);
-        return same != null ? same : context.getHorizontalDirection().getOpposite();
+        Direction side = Sides.pick(context);
+        return side.getAxis().isHorizontal() ? side : context.getHorizontalDirection().getOpposite();
     }
 
     @Override
@@ -56,6 +58,7 @@ public class FramedGlassBlock extends Block implements SimpleWaterloggedBlock {
         if (!old.is(this) && state.getValue(BlockStateProperties.WATERLOGGED)) {
             state = state.setValue(ThinGlassBlock.TINT, WaterDyeItem.tintAt(context.getLevel(), pos));
         }
+        if (Sides.doubled(context, side(context))) return null;
         return state.setValue(SIDES.get(side(context)), true)
                 .setValue(SIDES.get(Direction.UP), context.getLevel().getBlockState(pos.above()).is(this))
                 .setValue(SIDES.get(Direction.DOWN), context.getLevel().getBlockState(pos.below()).is(this));
@@ -81,6 +84,11 @@ public class FramedGlassBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return Sides.tall(walls(state), context, d -> state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)));
+    }
+
+    @Override
     protected VoxelShape getVisualShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return Shapes.empty();
     }
@@ -96,11 +104,22 @@ public class FramedGlassBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
+        if (!old.is(this) && !half) level.scheduleTick(pos, this, 2);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!half) ThinGlassBlock.soak(state, level, pos);
+    }
+
+    @Override
     protected BlockState updateShape(BlockState state, Direction side, BlockState next, LevelAccessor level,
             BlockPos pos, BlockPos nextPos) {
         if (!half && state.getValue(BlockStateProperties.WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
+        if (!half) level.scheduleTick(pos, this, 2);
         if (side.getAxis() == Direction.Axis.Y) return state.setValue(SIDES.get(side), next.is(this));
         return state;
     }

@@ -36,6 +36,8 @@ class Body {
             case "epaulette_shark" -> new float[] { 0.55F, 0.55F, 0.13F };
             case "brownbanded_bamboo_shark" -> new float[] { 0.55F, 0.55F, 0.13F };
             case "swellshark" -> new float[] { 0.60F, 0.60F, 0.18F };
+            case "narwhal" -> new float[] { 2.00F, 1.75F, 0.45F };
+            case "beluga" -> new float[] { 1.75F, 1.75F, 0.45F };
             case "horn_shark" -> new float[] { 0.59F, 0.59F, 0.17F };
             case "lumpsucker" -> new float[] { 0.30F, 0.49F, 0.16F };
             case "trumpetfish" -> new float[] { 0.88F, 1.12F, 0.07F };
@@ -63,9 +65,9 @@ class Body {
             case "blue_glaucus" -> new float[] { 0.19F, 0.23F, 0.10F };
             case "sand_dollar" -> new float[] { 0.31F, 0.31F, 0.20F };
             case "bleached_sand_dollar" -> new float[] { 0.31F, 0.31F, 0.20F };
-            case "red_frogfish" -> new float[] { 0.24F, 0.32F, 0.12F };
-            case "yellow_frogfish" -> new float[] { 0.24F, 0.32F, 0.12F };
-            case "white_frogfish" -> new float[] { 0.24F, 0.32F, 0.12F };
+            case "red_frogfish" -> new float[] { 0.34F, 0.46F, 0.17F };
+            case "yellow_frogfish" -> new float[] { 0.34F, 0.46F, 0.17F };
+            case "white_frogfish" -> new float[] { 0.34F, 0.46F, 0.17F };
             case "wobbegong" -> new float[] { 1.16F, 1.23F, 0.28F };
             case "zebra_shark" -> new float[] { 1.27F, 1.53F, 0.19F };
             case "conger_eel" -> new float[] { 1.72F, 2.19F, 0.10F };
@@ -81,6 +83,7 @@ class Body {
             case "cutthroat_trout" -> new float[] { 0.15F, 0.20F, 0.04F };
             case "lake_trout" -> new float[] { 0.44F, 0.56F, 0.12F };
             case "arctic_char" -> new float[] { 0.22F, 0.28F, 0.06F };
+            case "grayling" -> new float[] { 0.41F, 0.52F, 0.10F };
             case "sea_trout" -> new float[] { 0.66F, 0.84F, 0.17F };
             case "golden_dorado" -> new float[] { 0.76F, 0.96F, 0.20F };
             case "atlantic_cod" -> new float[] { 0.52F, 0.79F, 0.21F };
