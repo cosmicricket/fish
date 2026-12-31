@@ -1,0 +1,71 @@
+{
+ "render_type": "minecraft:translucent",
+ "ambientocclusion": false,
+ "textures": {
+  "t": "guitarfish:block/tank_glass_lip",
+  "s": "guitarfish:block/tank_glass_shine",
+  "particle": "guitarfish:block/tank_glass_lip"
+ },
+ "elements": [
+  {
+   "from": [
+    15.74,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    8,
+    0.26
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}
