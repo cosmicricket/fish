@@ -64,6 +64,9 @@ public class GuitarfishClient {
 
     static final ModelLayerLocation NURSE_SHARK = layer("nurse_shark");
     static final ModelLayerLocation PORT_JACKSON = layer("port_jackson_shark");
+    static final ModelLayerLocation SWELLSHARK = layer("swellshark");
+    static final ModelLayerLocation BAMBOO_SHARK = layer("brownbanded_bamboo_shark");
+    static final ModelLayerLocation EPAULETTE_SHARK = layer("epaulette_shark");
     static final ModelLayerLocation LUMPSUCKER = layer("lumpsucker");
     static final ModelLayerLocation TRUMPETFISH = layer("trumpetfish");
     static final ModelLayerLocation PIPEFISH = layer("pipefish");
@@ -160,6 +163,9 @@ public class GuitarfishClient {
         e.registerLayerDefinition(PADDLEFISH, PaddlefishModel::createLayer);
         e.registerLayerDefinition(NURSE_SHARK, NurseSharkModel::createLayer);
         e.registerLayerDefinition(PORT_JACKSON, PortJacksonModel::createLayer);
+        e.registerLayerDefinition(SWELLSHARK, SwellsharkModel::createLayer);
+        e.registerLayerDefinition(BAMBOO_SHARK, BambooSharkModel::createLayer);
+        e.registerLayerDefinition(EPAULETTE_SHARK, EpauletteSharkModel::createLayer);
         // the horn shark wears its own coat on the same body
         e.registerLayerDefinition(LUMPSUCKER, LumpsuckerModel::createLayer);
         e.registerLayerDefinition(TRUMPETFISH, TrumpetfishModel::createLayer);
@@ -274,6 +280,12 @@ public class GuitarfishClient {
             c -> new FishRenderer<>(c, new PaddlefishModel(c.bakeLayer(PADDLEFISH)), 0.5F, "paddlefish"));
         e.registerEntityRenderer(GuitarfishMod.NURSE_SHARK.get(),
             c -> new FishRenderer<>(c, new NurseSharkModel(c.bakeLayer(NURSE_SHARK)), 0.8F, "nurse_shark"));
+        e.registerEntityRenderer(GuitarfishMod.EPAULETTE_SHARK.get(),
+            c -> new FishRenderer<>(c, new EpauletteSharkModel(c.bakeLayer(EPAULETTE_SHARK)), 0.4F, "epaulette_shark"));
+        e.registerEntityRenderer(GuitarfishMod.BAMBOO_SHARK.get(),
+            c -> new FishRenderer<>(c, new BambooSharkModel(c.bakeLayer(BAMBOO_SHARK)), 0.4F, "brownbanded_bamboo_shark"));
+        e.registerEntityRenderer(GuitarfishMod.SWELLSHARK.get(),
+            c -> new FishRenderer<>(c, new SwellsharkModel(c.bakeLayer(SWELLSHARK)), 0.4F, "swellshark"));
         e.registerEntityRenderer(GuitarfishMod.HORN_SHARK.get(),
             c -> new FishRenderer<>(c, new PortJacksonModel(c.bakeLayer(PORT_JACKSON)), 0.5F, "horn_shark"));
         e.registerEntityRenderer(GuitarfishMod.PORT_JACKSON.get(),
@@ -346,6 +358,9 @@ public class GuitarfishClient {
             if (e instanceof ElectricEel) pose.scale(0.318F, 0.318F, 0.318F);
             if (e instanceof Paddlefish) pose.scale(0.56F, 0.56F, 0.56F);
             if (e instanceof NurseShark) pose.scale(0.823F, 0.823F, 0.823F);
+            if (e instanceof EpauletteShark) pose.scale(0.653F, 0.653F, 0.653F);
+            if (e instanceof BambooShark) pose.scale(0.653F, 0.653F, 0.653F);
+            if (e instanceof Swellshark) pose.scale(0.769F, 0.769F, 0.769F);
             if (e instanceof PortJackson || e instanceof HornShark) pose.scale(0.9F, 0.9F, 0.9F);
             if (e instanceof Lumpsucker) pose.scale(0.75F, 0.75F, 0.75F);
             if (e instanceof Trumpetfish) pose.scale(0.625F, 0.625F, 0.471F);

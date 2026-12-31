@@ -1,0 +1,16 @@
+package com.example.guitarfish;
+
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.Level;
+
+public class Swellshark extends Guitarfish {
+    public Swellshark(EntityType<? extends Swellshark> type, Level level) { super(type, level); }
+
+    @Override
+    protected boolean staysOnBottom() { return true; }
+
+    @Override
+    protected void registerGoals() {
+        registerFloorGoals(1600);
+    }
+}

@@ -33,6 +33,9 @@ class Body {
             case "bat_ray" -> new float[] { 0.38F, 1.05F, 0.36F };
             case "nurse_shark" -> new float[] { 1.10F, 1.69F, 0.24F };
             case "port_jackson_shark" -> new float[] { 0.59F, 0.59F, 0.17F };
+            case "epaulette_shark" -> new float[] { 0.55F, 0.55F, 0.13F };
+            case "brownbanded_bamboo_shark" -> new float[] { 0.55F, 0.55F, 0.13F };
+            case "swellshark" -> new float[] { 0.60F, 0.60F, 0.18F };
             case "horn_shark" -> new float[] { 0.59F, 0.59F, 0.17F };
             case "lumpsucker" -> new float[] { 0.30F, 0.49F, 0.16F };
             case "trumpetfish" -> new float[] { 0.88F, 1.12F, 0.07F };

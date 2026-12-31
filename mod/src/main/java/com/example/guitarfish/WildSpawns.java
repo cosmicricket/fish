@@ -1,6 +1,5 @@
 package com.example.guitarfish;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.GameRules;
@@ -37,11 +36,6 @@ class WildSpawns {
     private static void onJoin(EntityJoinLevelEvent e) {
         if (e.loadedFromDisk() || !(e.getEntity() instanceof Mob mob) || !on(e.getLevel())) return;
         MobSpawnType type = mob.getSpawnType();
-        if (wild(type)) {
-            e.setCanceled(true);
-        } else if (type == null && !mob.hasCustomName() && !mob.isPersistenceRequired()
-                && !BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getNamespace().equals("minecraft")) {
-            e.setCanceled(true);       // modded mobs that are dropped straight into the world
-        }
+        if (wild(type)) e.setCanceled(true);     // parts a mod adds itself, like centipede segments, have no type and pass
     }
 }

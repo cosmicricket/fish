@@ -82,6 +82,8 @@ class Glide {
     private int headingTime, levelTime, hoverTime, side = 1;
     private double floor = Double.NaN, surface;
     private double climbing;
+    private int stuck, escaping;
+    private float way;
 
     Glide(PathfinderMob mob, Style style) {
         this.mob = mob;
@@ -170,6 +172,42 @@ class Glide {
 
         float r = yaw * Mth.DEG_TO_RAD;
         mob.setDeltaMovement(new Vec3(-Mth.sin(r) * pace, climbing, Mth.cos(r) * pace));
+
+        // wedged, which mostly happens after a resize: ease out toward the most open water
+        boolean still = tight || mob.position().distanceToSqr(mob.xo, mob.yo, mob.zo) < cruise * cruise * 0.04D;
+        stuck = still && hoverTime <= 0 ? stuck + 1 : 0;
+        if (stuck > 60) {
+            way = openest();
+            escaping = 60;
+            stuck = 0;
+        }
+        if (escaping > 0) {
+            escaping--;
+            heading = way;
+            headingTime = 80;
+            float w = way * Mth.DEG_TO_RAD;
+            mob.setDeltaMovement(new Vec3(-Mth.sin(w) * cruise * 0.6D, climbing, Mth.cos(w) * cruise * 0.6D));
+        }
+    }
+
+    // the direction with the longest run of water from the middle of the animal
+    private float openest() {
+        float best = mob.getYRot() + 180.0F;
+        double far = 0.0D;
+        for (int step = 0; step < 360; step += 30) {
+            float yaw = mob.getYRot() + step;
+            double run = 0.0D;
+            while (run < 12.0D) {
+                Vec3 p = Body.point(mob, yaw, run + 0.5D, 0.0D);
+                if (Body.solid(mob, p) || !mob.level().getFluidState(BlockPos.containing(p)).is(FluidTags.WATER)) break;
+                run += 0.5D;
+            }
+            if (run > far) {
+                far = run;
+                best = yaw;
+            }
+        }
+        return best;
     }
 
     // is there water to swim into this way, for the nose and both sides of it

@@ -242,5 +242,11 @@
   "entity.guitarfish.pyrosome": "Giant Pyrosome",
   "item.guitarfish.pyrosome_spawn_egg": "Giant Pyrosome Spawn Egg",
   "entity.guitarfish.salp": "Salp",
-  "item.guitarfish.salp_spawn_egg": "Salp Spawn Egg"
+  "item.guitarfish.salp_spawn_egg": "Salp Spawn Egg",
+  "entity.guitarfish.epaulette_shark": "Epaulette Shark",
+  "item.guitarfish.epaulette_shark_spawn_egg": "Epaulette Shark Spawn Egg",
+  "entity.guitarfish.brownbanded_bamboo_shark": "Brownbanded Bamboo Shark",
+  "item.guitarfish.brownbanded_bamboo_shark_spawn_egg": "Brownbanded Bamboo Shark Spawn Egg",
+  "entity.guitarfish.swellshark": "Swellshark",
+  "item.guitarfish.swellshark_spawn_egg": "Swellshark Spawn Egg"
 }

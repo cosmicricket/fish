@@ -70,6 +70,18 @@ public class GuitarfishMod {
         () -> EntityType.Builder.of(HornShark::new, MobCategory.WATER_AMBIENT).sized(0.6F, 0.35F).build("horn_shark"));
     static final DeferredItem<DeferredSpawnEggItem> HORN_SHARK_EGG = ITEMS.register("horn_shark_spawn_egg",
         () -> new DeferredSpawnEggItem(HORN_SHARK, 0x96805C, 0x221C16, new Item.Properties()));
+    public static final DeferredHolder<EntityType<?>, EntityType<Swellshark>> SWELLSHARK = ENTITIES.register("swellshark",
+        () -> EntityType.Builder.of(Swellshark::new, MobCategory.WATER_AMBIENT).sized(0.60F, 0.36F).build("swellshark"));
+    static final DeferredItem<DeferredSpawnEggItem> SWELLSHARK_EGG = ITEMS.register("swellshark_spawn_egg",
+        () -> new DeferredSpawnEggItem(SWELLSHARK, 0xB6966C, 0x563E2C, new Item.Properties()));
+    public static final DeferredHolder<EntityType<?>, EntityType<BambooShark>> BAMBOO_SHARK = ENTITIES.register("brownbanded_bamboo_shark",
+        () -> EntityType.Builder.of(BambooShark::new, MobCategory.WATER_AMBIENT).sized(0.55F, 0.33F).build("brownbanded_bamboo_shark"));
+    static final DeferredItem<DeferredSpawnEggItem> BAMBOO_SHARK_EGG = ITEMS.register("brownbanded_bamboo_shark_spawn_egg",
+        () -> new DeferredSpawnEggItem(BAMBOO_SHARK, 0xC4A880, 0x584030, new Item.Properties()));
+    public static final DeferredHolder<EntityType<?>, EntityType<EpauletteShark>> EPAULETTE_SHARK = ENTITIES.register("epaulette_shark",
+        () -> EntityType.Builder.of(EpauletteShark::new, MobCategory.WATER_AMBIENT).sized(0.55F, 0.33F).build("epaulette_shark"));
+    static final DeferredItem<DeferredSpawnEggItem> EPAULETTE_SHARK_EGG = ITEMS.register("epaulette_shark_spawn_egg",
+        () -> new DeferredSpawnEggItem(EPAULETTE_SHARK, 0xC4A67A, 0x1A1412, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Lumpsucker>> LUMPSUCKER = ENTITIES.register("lumpsucker",
         () -> EntityType.Builder.of(Lumpsucker::new, MobCategory.WATER_AMBIENT).sized(0.43F, 0.35F).build("lumpsucker"));
@@ -347,10 +359,22 @@ public class GuitarfishMod {
             RegisterSpawnPlacementsEvent.Operation.REPLACE));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(PORT_JACKSON.get(), Guitarfish.createAttributes().build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(HORN_SHARK.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(SWELLSHARK.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(BAMBOO_SHARK.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(EPAULETTE_SHARK.get(), Guitarfish.createAttributes().build()));
         bus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(PORT_JACKSON.get(), SpawnPlacementTypes.IN_WATER,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
             RegisterSpawnPlacementsEvent.Operation.REPLACE));
         bus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(HORN_SHARK.get(), SpawnPlacementTypes.IN_WATER,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
+            RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        bus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(SWELLSHARK.get(), SpawnPlacementTypes.IN_WATER,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
+            RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        bus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(BAMBOO_SHARK.get(), SpawnPlacementTypes.IN_WATER,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
+            RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        bus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(EPAULETTE_SHARK.get(), SpawnPlacementTypes.IN_WATER,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
             RegisterSpawnPlacementsEvent.Operation.REPLACE));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(LUMPSUCKER.get(), Guitarfish.createAttributes().build()));
@@ -508,6 +532,9 @@ public class GuitarfishMod {
                 e.accept(NURSE_SHARK_EGG.get());
                 e.accept(PORT_JACKSON_EGG.get());
                 e.accept(HORN_SHARK_EGG.get());
+                e.accept(SWELLSHARK_EGG.get());
+                e.accept(BAMBOO_SHARK_EGG.get());
+                e.accept(EPAULETTE_SHARK_EGG.get());
                 e.accept(LUMPSUCKER_EGG.get());
                 e.accept(TRUMPETFISH_EGG.get());
                 e.accept(PIPEFISH_EGG.get());
