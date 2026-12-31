@@ -61,39 +61,9 @@ public class WelsCatfishModel extends HierarchicalModel<Guitarfish> {
         seg5.addOrReplaceChild("p10",
             CubeListBuilder.create().texOffs(105, 34).addBox(-1.500F, -2.000F, -2.500F, 3.000F, 4.000F, 5.000F, new CubeDeformation(0.109F, 0.205F, 0.000F)),
             PartPose.offsetAndRotation(0.000F, -4.099F, 2.500F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p11",
-            CubeListBuilder.create().texOffs(122, 34).addBox(-7.000F, -2.000F, -0.500F, 14.000F, 4.000F, 1.000F, new CubeDeformation(-0.188F, -0.194F, -0.350F)),
-            PartPose.offsetAndRotation(0.000F, -8.946F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p12",
-            CubeListBuilder.create().texOffs(153, 34).addBox(-5.500F, -1.000F, -0.500F, 11.000F, 2.000F, 1.000F, new CubeDeformation(0.115F, 0.108F, -0.400F)),
-            PartPose.offsetAndRotation(0.000F, -8.846F, -30.250F, 0.0000F, -0.0000F, 0.0000F));
         body.addOrReplaceChild("p13",
             CubeListBuilder.create().texOffs(178, 34).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.407F, 0.009F, 0.000F)),
-            PartPose.offsetAndRotation(7.695F, -10.246F, -26.000F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p14",
-            CubeListBuilder.create().texOffs(183, 34).addBox(-2.000F, -0.500F, -0.500F, 4.000F, 1.000F, 1.000F, new CubeDeformation(-0.200F, -0.200F, -0.250F)),
-            PartPose.offsetAndRotation(8.600F, -9.446F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p15",
-            CubeListBuilder.create().texOffs(194, 34).addBox(-0.500F, -2.000F, -0.500F, 1.000F, 4.000F, 1.000F, new CubeDeformation(-0.197F, -0.198F, -0.250F)),
-            PartPose.offsetAndRotation(10.100F, -7.946F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p16",
-            CubeListBuilder.create().texOffs(199, 34).addBox(-1.500F, -0.500F, -0.500F, 3.000F, 1.000F, 1.000F, new CubeDeformation(-0.194F, -0.197F, -0.250F)),
-            PartPose.offsetAndRotation(11.100F, -6.446F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p17",
-            CubeListBuilder.create().texOffs(208, 34).addBox(-0.500F, -1.000F, -0.500F, 1.000F, 2.000F, 1.000F, new CubeDeformation(-0.191F, 0.204F, -0.250F)),
-            PartPose.offsetAndRotation(12.100F, -7.346F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p18",
-            CubeListBuilder.create().texOffs(213, 34).addBox(-0.500F, -1.000F, -0.500F, 1.000F, 2.000F, 1.000F, new CubeDeformation(-0.188F, 0.206F, -0.250F)),
-            PartPose.offsetAndRotation(7.900F, -11.946F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p19",
-            CubeListBuilder.create().texOffs(218, 34).addBox(-1.000F, -0.500F, -0.500F, 2.000F, 1.000F, 1.000F, new CubeDeformation(0.215F, -0.193F, -0.250F)),
-            PartPose.offsetAndRotation(8.800F, -12.846F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p20",
-            CubeListBuilder.create().texOffs(225, 34).addBox(-0.500F, -1.500F, -0.500F, 1.000F, 3.000F, 1.000F, new CubeDeformation(-0.182F, -0.191F, -0.250F)),
-            PartPose.offsetAndRotation(7.100F, -6.246F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p21",
-            CubeListBuilder.create().texOffs(230, 34).addBox(-1.500F, -0.500F, -0.500F, 3.000F, 1.000F, 1.000F, new CubeDeformation(0.000F, -0.200F, -0.250F)),
-            PartPose.offsetAndRotation(8.300F, -5.246F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
+            PartPose.offsetAndRotation(7.695F, -8.046F, -26.500F, 0.0000F, -0.0000F, 0.0000F));
         body.addOrReplaceChild("p22",
             CubeListBuilder.create().texOffs(0, 50).addBox(0.000F, -0.750F, -2.000F, 7.000F, 1.000F, 4.000F, new CubeDeformation(0.003F, -0.248F, 0.100F)),
             PartPose.offsetAndRotation(9.000F, -6.346F, -15.000F, -0.2299F, -0.5136F, 0.4446F));
@@ -102,58 +72,38 @@ public class WelsCatfishModel extends HierarchicalModel<Guitarfish> {
             PartPose.offsetAndRotation(6.800F, 1.501F, 8.000F, -0.3368F, -0.5198F, 0.6139F));
         body.addOrReplaceChild("p24",
             CubeListBuilder.create().texOffs(38, 50).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.416F, 0.004F, 0.000F)),
-            PartPose.offsetAndRotation(-7.695F, -10.246F, -26.000F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p25",
-            CubeListBuilder.create().texOffs(43, 50).addBox(-2.000F, -0.500F, -0.500F, 4.000F, 1.000F, 1.000F, new CubeDeformation(-0.188F, -0.194F, -0.250F)),
-            PartPose.offsetAndRotation(-8.600F, -9.446F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p26",
-            CubeListBuilder.create().texOffs(54, 50).addBox(-0.500F, -2.000F, -0.500F, 1.000F, 4.000F, 1.000F, new CubeDeformation(-0.185F, -0.192F, -0.250F)),
-            PartPose.offsetAndRotation(-10.100F, -7.946F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p27",
-            CubeListBuilder.create().texOffs(59, 50).addBox(-1.500F, -0.500F, -0.500F, 3.000F, 1.000F, 1.000F, new CubeDeformation(-0.182F, -0.191F, -0.250F)),
-            PartPose.offsetAndRotation(-11.100F, -6.446F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p28",
-            CubeListBuilder.create().texOffs(68, 50).addBox(-0.500F, -1.000F, -0.500F, 1.000F, 2.000F, 1.000F, new CubeDeformation(-0.200F, 0.200F, -0.250F)),
-            PartPose.offsetAndRotation(-12.100F, -7.346F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p29",
-            CubeListBuilder.create().texOffs(73, 50).addBox(-0.500F, -1.000F, -0.500F, 1.000F, 2.000F, 1.000F, new CubeDeformation(-0.197F, 0.202F, -0.250F)),
-            PartPose.offsetAndRotation(-7.900F, -11.946F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p30",
-            CubeListBuilder.create().texOffs(78, 50).addBox(-1.000F, -0.500F, -0.500F, 2.000F, 1.000F, 1.000F, new CubeDeformation(0.206F, -0.197F, -0.250F)),
-            PartPose.offsetAndRotation(-8.800F, -12.846F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p31",
-            CubeListBuilder.create().texOffs(85, 50).addBox(-0.500F, -1.500F, -0.500F, 1.000F, 3.000F, 1.000F, new CubeDeformation(-0.191F, -0.196F, -0.250F)),
-            PartPose.offsetAndRotation(-7.100F, -6.246F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p32",
-            CubeListBuilder.create().texOffs(90, 50).addBox(-1.500F, -0.500F, -0.500F, 3.000F, 1.000F, 1.000F, new CubeDeformation(0.012F, -0.194F, -0.250F)),
-            PartPose.offsetAndRotation(-8.300F, -5.246F, -30.050F, 0.0000F, -0.0000F, 0.0000F));
+            PartPose.offsetAndRotation(-7.695F, -8.046F, -26.500F, 0.0000F, -0.0000F, 0.0000F));
         body.addOrReplaceChild("p33",
             CubeListBuilder.create().texOffs(99, 50).addBox(-7.000F, -0.750F, -2.000F, 7.000F, 1.000F, 4.000F, new CubeDeformation(0.015F, -0.242F, 0.100F)),
             PartPose.offsetAndRotation(-9.000F, -6.346F, -15.000F, -0.2299F, 0.5136F, -0.4446F));
         seg1.addOrReplaceChild("p34",
             CubeListBuilder.create().texOffs(122, 50).addBox(-4.000F, -0.750F, -1.500F, 4.000F, 1.000F, 3.000F, new CubeDeformation(0.018F, -0.241F, -0.100F)),
             PartPose.offsetAndRotation(-6.800F, 1.501F, 8.000F, -0.3368F, 0.5198F, -0.6139F));
-        seg1.addOrReplaceChild("p35",
-            CubeListBuilder.create().texOffs(137, 50).addBox(-0.500F, -3.000F, -2.500F, 1.000F, 6.000F, 5.000F, new CubeDeformation(-0.100F, -0.100F, -0.100F)),
-            PartPose.offsetAndRotation(0.000F, 3.191F, 14.000F, 0.1292F, -0.0000F, 0.0000F));
-        seg2.addOrReplaceChild("p36",
-            CubeListBuilder.create().texOffs(150, 50).addBox(-0.500F, -3.500F, -6.000F, 1.000F, 7.000F, 12.000F, new CubeDeformation(-0.097F, 0.002F, -0.100F)),
-            PartPose.offsetAndRotation(0.000F, 2.816F, 5.500F, 0.1292F, -0.0000F, 0.0000F));
-        seg3.addOrReplaceChild("p37",
-            CubeListBuilder.create().texOffs(177, 50).addBox(-0.500F, -3.500F, -5.500F, 1.000F, 7.000F, 11.000F, new CubeDeformation(-0.094F, -0.097F, -0.100F)),
-            PartPose.offsetAndRotation(0.000F, 1.351F, 5.000F, 0.1292F, -0.0000F, 0.0000F));
-        seg4.addOrReplaceChild("p38",
-            CubeListBuilder.create().texOffs(202, 50).addBox(-0.500F, -3.000F, -4.500F, 1.000F, 6.000F, 9.000F, new CubeDeformation(-0.091F, 0.205F, -0.100F)),
-            PartPose.offsetAndRotation(0.000F, -0.019F, 4.000F, 0.1292F, -0.0000F, 0.0000F));
-        seg5.addOrReplaceChild("p39",
-            CubeListBuilder.create().texOffs(223, 50).addBox(-0.500F, -3.000F, -3.000F, 1.000F, 6.000F, 6.000F, new CubeDeformation(-0.088F, 0.006F, -0.100F)),
-            PartPose.offsetAndRotation(0.000F, -1.064F, 2.500F, 0.1292F, -0.0000F, 0.0000F));
-        seg5.addOrReplaceChild("p40",
-            CubeListBuilder.create().texOffs(238, 50).addBox(-0.500F, -3.000F, -3.000F, 1.000F, 6.000F, 6.000F, new CubeDeformation(0.015F, -0.193F, 0.250F)),
-            PartPose.offsetAndRotation(0.000F, -3.899F, 5.250F, 0.1396F, -0.0000F, 0.0000F));
-        seg1.addOrReplaceChild("p41",
-            CubeListBuilder.create().texOffs(0, 70).addBox(-0.500F, -2.000F, -5.500F, 1.000F, 4.000F, 11.000F, new CubeDeformation(-0.032F, 0.209F, 0.232F)),
-            PartPose.offsetAndRotation(0.000F, 2.386F, 9.133F, -0.4129F, -0.0000F, 0.0000F));
+        seg1.addOrReplaceChild("d0", CubeListBuilder.create().texOffs(0, 200).addBox(-0.400F, -11.500F, 1.000F, 1F, 2F, 4F, new CubeDeformation(-0.1F, 0F, 0F)), PartPose.ZERO);
+        seg1.addOrReplaceChild("f10", CubeListBuilder.create().texOffs(48, 200).addBox(-0.5F, 2.100F, 0.000F, 1F, 2F, 13F, new CubeDeformation(-0.1F, 0F, 0F)), PartPose.ZERO);
+        seg1.addOrReplaceChild("f11", CubeListBuilder.create().texOffs(48, 200).addBox(-0.5F, 0.900F, 13.000F, 1F, 2F, 3F, new CubeDeformation(-0.1F, 0F, 0F)), PartPose.ZERO);
+        seg2.addOrReplaceChild("f12", CubeListBuilder.create().texOffs(48, 200).addBox(-0.5F, 0.900F, 0.000F, 1F, 2F, 8F, new CubeDeformation(-0.1F, 0F, 0F)), PartPose.ZERO);
+        seg2.addOrReplaceChild("f13", CubeListBuilder.create().texOffs(48, 200).addBox(-0.5F, -0.700F, 8.000F, 1F, 2F, 3F, new CubeDeformation(-0.1F, 0F, 0F)), PartPose.ZERO);
+        seg3.addOrReplaceChild("f14", CubeListBuilder.create().texOffs(48, 200).addBox(-0.5F, -0.700F, 0.000F, 1F, 2F, 7F, new CubeDeformation(-0.1F, 0F, 0F)), PartPose.ZERO);
+        seg3.addOrReplaceChild("f15", CubeListBuilder.create().texOffs(48, 200).addBox(-0.5F, -1.700F, 7.000F, 1F, 2F, 3F, new CubeDeformation(-0.1F, 0F, 0F)), PartPose.ZERO);
+        seg4.addOrReplaceChild("f16", CubeListBuilder.create().texOffs(48, 200).addBox(-0.5F, -1.700F, 0.000F, 1F, 2F, 6F, new CubeDeformation(-0.1F, 0F, 0F)), PartPose.ZERO);
+        seg4.addOrReplaceChild("f17", CubeListBuilder.create().texOffs(48, 200).addBox(-0.5F, -2.500F, 6.000F, 1F, 2F, 2F, new CubeDeformation(-0.1F, 0F, 0F)), PartPose.ZERO);
+        seg5.addOrReplaceChild("f18", CubeListBuilder.create().texOffs(48, 200).addBox(-0.5F, -2.500F, 0.000F, 1F, 2F, 5F, new CubeDeformation(-0.1F, 0F, 0F)), PartPose.ZERO);
+        seg5.addOrReplaceChild("f9", CubeListBuilder.create().texOffs(48, 200).addBox(-0.5F, -6.600F, 4.000F, 1F, 5F, 3F, new CubeDeformation(-0.1F, 0F, 0F)), PartPose.ZERO);
+        body.addOrReplaceChild("w0", CubeListBuilder.create().texOffs(16, 200).addBox(-2.081F, -0.5F, -0.5F, 4.162F, 1F, 1F, new CubeDeformation(-0.120F, -0.12F, -0.12F)), PartPose.offsetAndRotation(8.800F, -6.750F, -23.900F, 0F, -0.6657F, 0.0357F));
+        body.addOrReplaceChild("w1", CubeListBuilder.create().texOffs(16, 200).addBox(-1.932F, -0.5F, -0.5F, 3.863F, 1F, 1F, new CubeDeformation(-0.121F, -0.12F, -0.12F)), PartPose.offsetAndRotation(10.300F, -5.150F, -22.300F, 0F, -0.3114F, 1.5064F));
+        body.addOrReplaceChild("w2", CubeListBuilder.create().texOffs(16, 200).addBox(-2.295F, -0.5F, -0.5F, 4.590F, 1F, 1F, new CubeDeformation(-0.122F, -0.12F, -0.12F)), PartPose.offsetAndRotation(11.700F, -3.400F, -20.300F, 0F, -0.8509F, 0.1526F));
+        body.addOrReplaceChild("w3", CubeListBuilder.create().texOffs(16, 200).addBox(-1.078F, -0.5F, -0.5F, 2.156F, 1F, 1F, new CubeDeformation(-0.123F, -0.12F, -0.12F)), PartPose.offsetAndRotation(13.050F, -3.950F, -18.600F, 0F, -0.2601F, -1.5042F));
+        body.addOrReplaceChild("w4", CubeListBuilder.create().texOffs(16, 200).addBox(-2.360F, -0.5F, -0.5F, 4.719F, 1F, 1F, new CubeDeformation(-0.124F, -0.12F, -0.12F)), PartPose.offsetAndRotation(8.500F, -4.050F, -24.100F, 0F, -0.5634F, 0.8871F));
+        body.addOrReplaceChild("w5", CubeListBuilder.create().texOffs(16, 200).addBox(-1.271F, -0.5F, -0.5F, 2.542F, 1F, 1F, new CubeDeformation(-0.125F, -0.12F, -0.12F)), PartPose.offsetAndRotation(9.200F, -2.050F, -22.400F, 0F, -0.6662F, 2.1225F));
+        body.addOrReplaceChild("w6", CubeListBuilder.create().texOffs(16, 200).addBox(-1.787F, -0.5F, -0.5F, 3.573F, 1F, 1F, new CubeDeformation(-0.126F, -0.12F, -0.12F)), PartPose.offsetAndRotation(9.600F, -0.800F, -20.700F, 0F, -0.8330F, 0.6435F));
+        body.addOrReplaceChild("w7", CubeListBuilder.create().texOffs(16, 200).addBox(-2.081F, -0.5F, -0.5F, 4.162F, 1F, 1F, new CubeDeformation(-0.127F, -0.12F, -0.12F)), PartPose.offsetAndRotation(-8.800F, -6.750F, -23.900F, 0F, -0.6657F, 3.1059F));
+        body.addOrReplaceChild("w8", CubeListBuilder.create().texOffs(16, 200).addBox(-1.932F, -0.5F, -0.5F, 3.863F, 1F, 1F, new CubeDeformation(-0.128F, -0.12F, -0.12F)), PartPose.offsetAndRotation(-10.300F, -5.150F, -22.300F, 0F, -0.3114F, 1.6352F));
+        body.addOrReplaceChild("w9", CubeListBuilder.create().texOffs(16, 200).addBox(-2.295F, -0.5F, -0.5F, 4.590F, 1F, 1F, new CubeDeformation(-0.129F, -0.12F, -0.12F)), PartPose.offsetAndRotation(-11.700F, -3.400F, -20.300F, 0F, -0.8509F, 2.9889F));
+        body.addOrReplaceChild("w10", CubeListBuilder.create().texOffs(16, 200).addBox(-1.078F, -0.5F, -0.5F, 2.156F, 1F, 1F, new CubeDeformation(-0.130F, -0.12F, -0.12F)), PartPose.offsetAndRotation(-13.050F, -3.950F, -18.600F, 0F, -0.2601F, -1.6374F));
+        body.addOrReplaceChild("w11", CubeListBuilder.create().texOffs(16, 200).addBox(-2.360F, -0.5F, -0.5F, 4.719F, 1F, 1F, new CubeDeformation(-0.131F, -0.12F, -0.12F)), PartPose.offsetAndRotation(-8.500F, -4.050F, -24.100F, 0F, -0.5634F, 2.2545F));
+        body.addOrReplaceChild("w12", CubeListBuilder.create().texOffs(16, 200).addBox(-1.271F, -0.5F, -0.5F, 2.542F, 1F, 1F, new CubeDeformation(-0.132F, -0.12F, -0.12F)), PartPose.offsetAndRotation(-9.200F, -2.050F, -22.400F, 0F, -0.6662F, 1.0191F));
+        body.addOrReplaceChild("w13", CubeListBuilder.create().texOffs(16, 200).addBox(-1.787F, -0.5F, -0.5F, 3.573F, 1F, 1F, new CubeDeformation(-0.133F, -0.12F, -0.12F)), PartPose.offsetAndRotation(-9.600F, -0.800F, -20.700F, 0F, -0.8330F, 2.4981F));
         return LayerDefinition.create(mesh, 256, 256);
     }
 

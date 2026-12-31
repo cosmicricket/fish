@@ -1,0 +1,63 @@
+package com.example.guitarfish;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+
+// The salmon, trout, cod, gars, puffers, tigerfish and turtles
+class NewFish {
+    record Kind(String id, float width, float height, int eggBase, int eggSpots, float scale) {
+        boolean turtle() { return id.endsWith("turtle"); }
+    }
+
+    static final Kind[] KINDS = {
+            new Kind("sockeye_salmon", 0.28F, 0.35F, 0xA82A26, 0x56744E, 0.83F),
+            new Kind("male_sockeye_salmon", 0.33F, 0.42F, 0xC4201E, 0x467A48, 0.96F),
+            new Kind("coho_salmon", 0.34F, 0.43F, 0x34565C, 0xB28086, 1.04F),
+            new Kind("chinook_salmon", 0.39F, 0.50F, 0x304642, 0x9AA096, 1.20F),
+            new Kind("atlantic_salmon", 0.37F, 0.48F, 0x324656, 0xB2BCC2, 1.14F),
+            new Kind("rainbow_trout", 0.30F, 0.38F, 0x4A5E42, 0xCC5C70, 0.90F),
+            new Kind("steelhead", 0.36F, 0.46F, 0x3A5664, 0xBC9AA2, 1.10F),
+            new Kind("cutthroat_trout", 0.30F, 0.37F, 0x585C34, 0xD64220, 0.88F),
+            new Kind("lake_trout", 0.35F, 0.45F, 0x34403C, 0xB8BEA2, 1.08F),
+            new Kind("arctic_char", 0.31F, 0.39F, 0x2E4246, 0xD65430, 0.94F),
+            new Kind("sea_trout", 0.33F, 0.42F, 0x404C44, 0xAEB2A2, 1.00F),
+            new Kind("golden_dorado", 0.36F, 0.46F, 0xD6A428, 0xE27020, 1.10F),
+            new Kind("atlantic_cod", 0.38F, 0.43F, 0x6C5A32, 0xC4BA98, 1.40F),
+            new Kind("haddock", 0.30F, 0.34F, 0x52545E, 0xC8CACC, 1.10F),
+            new Kind("pollock", 0.34F, 0.38F, 0x2E3A32, 0x88908A, 1.25F),
+            new Kind("goliath_tigerfish", 0.48F, 0.72F, 0x96A29C, 0xDE5822, 1.15F),
+            new Kind("longnose_gar", 0.30F, 0.38F, 0x90803E, 0x362C18, 1.07F),
+            new Kind("spotted_gar", 0.30F, 0.28F, 0x6A4A32, 0x281C14, 0.80F),
+            new Kind("dogface_puffer", 0.74F, 0.55F, 0xD6C8B8, 0xC48A48, 0.71F),
+            new Kind("fugu", 0.60F, 0.53F, 0x56503A, 0xECE8E0, 0.68F),
+            new Kind("green_sea_turtle", 0.92F, 0.32F, 0x584A36, 0xA09A7A, 0.70F),
+            new Kind("loggerhead_sea_turtle", 0.98F, 0.33F, 0x804C26, 0xD6A658, 0.74F),
+            new Kind("kemps_ridley_sea_turtle", 0.75F, 0.26F, 0x4C504C, 0xE4DEAC, 0.57F),
+            new Kind("hawksbill_sea_turtle", 0.83F, 0.28F, 0x86421C, 0xD8AA6C, 0.63F),
+            new Kind("olive_ridley_sea_turtle", 0.79F, 0.27F, 0x727238, 0xB2AE70, 0.60F),
+            new Kind("leatherback_sea_turtle", 1.10F, 0.37F, 0x2C323E, 0xD6DADE, 0.83F),
+            new Kind("baby_sea_turtle", 0.28F, 0.14F, 0x36405A, 0xCECABA, 0.14F)
+    };
+
+    static final Map<Kind, DeferredHolder<EntityType<?>, EntityType<Swimmer>>> TYPES = new LinkedHashMap<>();
+
+    static void register(IEventBus bus) {
+        for (Kind kind : KINDS) {
+            EntityType.EntityFactory<Swimmer> factory = kind.turtle() ? SwimTurtle::new : Swimmer::new;
+            DeferredHolder<EntityType<?>, EntityType<Swimmer>> type = GuitarfishMod.ENTITIES.register(kind.id(),
+                    () -> EntityType.Builder.of(factory, MobCategory.WATER_AMBIENT)
+                            .sized(kind.width(), kind.height()).build(kind.id()));
+            GuitarfishMod.ITEMS.register(kind.id() + "_spawn_egg",
+                    () -> new DeferredSpawnEggItem(type, kind.eggBase(), kind.eggSpots(), new net.minecraft.world.item.Item.Properties()));
+            TYPES.put(kind, type);
+        }
+        bus.addListener((EntityAttributeCreationEvent e) ->
+                TYPES.values().forEach(type -> e.put(type.get(), Guitarfish.createAttributes().build())));
+    }
+}

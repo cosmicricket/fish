@@ -19,10 +19,29 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 @EventBusSubscriber(modid = GuitarfishMod.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class GuitarfishClient {
+    private static void waterFog(net.neoforged.neoforge.client.event.ViewportEvent.ComputeFogColor e) {
+        net.minecraft.world.level.Level level = net.minecraft.client.Minecraft.getInstance().level;
+        if (level == null) return;
+        int colour = WaterColors.of(level.getBlockState(e.getCamera().getBlockPosition()));
+        if (colour < 0) return;
+        int tint = WaterTints.deepen(colour);
+        float r = (tint >> 16 & 255) / 255.0F, g = (tint >> 8 & 255) / 255.0F, b = (tint & 255) / 255.0F;
+        if (WaterTints.shaders()) {          // the pack flattens fog colour hard, so push it the other way first
+            r = (float) Math.pow(r, 3.0D);
+            g = (float) Math.pow(g, 4.0D);
+            b = (float) Math.pow(b, 3.5D);
+        }
+        e.setRed(r);
+        e.setGreen(g);
+        e.setBlue(b);
+    }
+
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             ExhibitSigns.TYPES.forEach(net.minecraft.client.renderer.Sheets::addWoodType);
+            // looking around inside a tinted tank, the murk takes the tank's colour too
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GuitarfishClient::waterFog);
             // if the hook took, the colour is in the real water and shaders treat it as water
             TintedWaterBlock.realTint = java.util.Arrays.stream(net.minecraft.client.renderer.BiomeColors.class.getDeclaredMethods())
                     .anyMatch(method -> method.getName().contains("guitarfishTint"));
@@ -81,6 +100,8 @@ public class GuitarfishClient {
 
     static final ModelLayerLocation PORCUPINEFISH = layer("porcupinefish");
 
+    static final ModelLayerLocation GIANT_SEA_BASS = layer("giant_sea_bass");
+
     private static ModelLayerLocation layer(String name) {
         return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(GuitarfishMod.ID, name), "main");
     }
@@ -94,6 +115,7 @@ public class GuitarfishClient {
         e.registerLayerDefinition(GOLIATH_GROUPER, GoliathGrouperModel::createLayer);
         e.registerLayerDefinition(BAT_RAY, BatRayModel::createLayer);
         e.registerLayerDefinition(ARCHERFISH, ArcherfishModel::createLayer);
+        e.registerLayerDefinition(GIANT_SEA_BASS, GiantSeaBassModel::createLayer);
         e.registerLayerDefinition(PORCUPINEFISH, PorcupinefishModel::createLayer);
         e.registerLayerDefinition(CONGER_EEL, CongerEelModel::createLayer);
         e.registerLayerDefinition(ZEBRA_SHARK, ZebraSharkModel::createLayer);
@@ -157,6 +179,8 @@ public class GuitarfishClient {
             c -> new FishRenderer<>(c, new BatRayModel(c.bakeLayer(BAT_RAY)), 0.3F, "bat_ray"));
         e.registerEntityRenderer(GuitarfishMod.ARCHERFISH.get(),
             c -> new FishRenderer<>(c, new ArcherfishModel(c.bakeLayer(ARCHERFISH)), 0.16F, "archerfish"));
+        e.registerEntityRenderer(GuitarfishMod.GIANT_SEA_BASS.get(),
+            c -> new FishRenderer<>(c, new GiantSeaBassModel(c.bakeLayer(GIANT_SEA_BASS)), 0.8F, "giant_sea_bass"));
         e.registerEntityRenderer(GuitarfishMod.PORCUPINEFISH.get(),
             c -> new FishRenderer<>(c, new PorcupinefishModel(c.bakeLayer(PORCUPINEFISH)), 0.25F, "porcupinefish"));
         e.registerEntityRenderer(GuitarfishMod.CONGER_EEL.get(),
@@ -287,28 +311,30 @@ public class GuitarfishClient {
             if (e.getType() == GuitarfishMod.GILA_MONSTER.get()) pose.scale(0.5F, 0.5F, 0.5F);
             if (e instanceof BlueGlaucus) pose.scale(0.2F, 0.2F, 0.2F);
             if (e instanceof SandDollar) pose.scale(0.7F, 0.7F, 0.7F);
-            if (e instanceof Frogfish) pose.scale(0.95F, 0.95F, 0.95F);
-            if (e instanceof Wobbegong) pose.scale(0.74F, 0.74F, 0.74F);
-            if (e instanceof ZebraShark) pose.scale(0.66F, 0.66F, 0.66F);
-            if (e instanceof CongerEel) pose.scale(0.53F, 0.53F, 0.53F);
-            if (e instanceof Porcupinefish) pose.scale(0.55F, 0.55F, 0.55F);
+            if (e instanceof Frogfish) pose.scale(0.55F, 0.55F, 0.55F);
+            if (e instanceof Wobbegong) pose.scale(0.97F, 0.97F, 0.97F);
+            if (e instanceof ZebraShark) pose.scale(0.93F, 0.93F, 0.93F);
+            if (e instanceof CongerEel) pose.scale(0.389F, 0.389F, 0.389F);
+            if (e instanceof Porcupinefish) pose.scale(0.82F, 0.82F, 0.82F);
+            if (e instanceof GoliathGrouper) pose.scale(1.1F, 1.1F, 1.1F);
+            if (e instanceof AlligatorGar) pose.scale(1.55F, 1.55F, 1.55F);
             if (e instanceof BatRay) pose.scale(0.6F, 0.6F, 0.6F);
             if (e instanceof Archerfish) pose.scale(0.44F, 0.44F, 0.44F);
-            if (e instanceof Sturgeon) pose.scale(0.72F, 0.72F, 0.72F);
+            if (e instanceof Sturgeon) pose.scale(1.085F, 1.085F, 1.085F);
             if (e instanceof Whalefish) pose.scale(0.36F, 0.36F, 0.36F);
-            if (e instanceof Tarpon) pose.scale(0.65F, 0.65F, 0.65F);
-            if (e instanceof Amberjack) pose.scale(0.84F, 0.84F, 0.84F);
-            if (e instanceof Cobia) pose.scale(0.74F, 0.74F, 0.74F);
-            if (e instanceof WelsCatfish) pose.scale(0.8F, 0.8F, 0.8F);
+            if (e instanceof Tarpon) pose.scale(1.36F, 1.36F, 1.36F);
+            if (e instanceof Amberjack) pose.scale(1.69F, 1.69F, 1.69F);
+            if (e instanceof Cobia) pose.scale(1.66F, 1.66F, 1.66F);
+            if (e instanceof WelsCatfish) pose.scale(1.1F, 1.05F, 0.8F);
             if (e instanceof Siphonophore) pose.scale(0.6F, 0.6F, 0.6F);
             if (e instanceof GiantSiphonophore) pose.scale(1.1F, 1.1F, 1.1F);
-            if (e instanceof ElectricEel) pose.scale(0.44F, 0.44F, 0.44F);
-            if (e instanceof Paddlefish) pose.scale(0.65F, 0.65F, 0.65F);
-            if (e instanceof NurseShark) pose.scale(0.8F, 0.8F, 0.8F);
+            if (e instanceof ElectricEel) pose.scale(0.419F, 0.419F, 0.419F);
+            if (e instanceof Paddlefish) pose.scale(0.92F, 0.92F, 0.92F);
+            if (e instanceof NurseShark) pose.scale(1.02F, 1.02F, 1.02F);
             if (e instanceof PortJackson) pose.scale(0.65F, 0.65F, 0.65F);
-            if (e instanceof Lumpsucker) pose.scale(0.4F, 0.4F, 0.4F);
-            if (e instanceof Trumpetfish) pose.scale(0.47F, 0.47F, 0.47F);
-            if (e instanceof Pipefish) pose.scale(0.8F, 0.8F, 0.8F);
+            if (e instanceof Lumpsucker) pose.scale(0.75F, 0.75F, 0.75F);
+            if (e instanceof Trumpetfish) pose.scale(0.85F, 0.85F, 0.64F);
+            if (e instanceof Pipefish) pose.scale(0.42F, 0.42F, 0.42F);
         }
 
         @Override

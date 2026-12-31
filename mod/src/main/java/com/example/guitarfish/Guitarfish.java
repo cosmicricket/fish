@@ -12,6 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -32,10 +33,14 @@ public class Guitarfish extends AbstractFish {
     private final Unstick unstick = new Unstick();
     boolean resting;
     private int wallWait;
+    private final Glide glide;
 
     public Guitarfish(EntityType<? extends Guitarfish> type, Level level) {
         super(type, level);
         this.moveControl = new CruiseControl(this);
+        Glide.Style style = Glide.of(type);
+        this.glide = style == null ? null : new Glide(this, style);
+        if (glide != null) goalSelector.removeAllGoals(goal -> true);
     }
 
     // lets a fish resting on the floor step up onto the next block
@@ -61,10 +66,32 @@ public class Guitarfish extends AbstractFish {
     // the guitarfish hugs the floor, as do the kinds that override this
     protected boolean staysOnBottom() { return getClass() == Guitarfish.class; }
 
+    // a move that would push any part of the body into glass is cut back or dropped
+    @Override
+    public void move(net.minecraft.world.entity.MoverType type, Vec3 step) {
+        if (!level().isClientSide && isInWater() && type == net.minecraft.world.entity.MoverType.SELF
+                && Body.clear(this, Vec3.ZERO, getYRot()) && !Body.clear(this, step, getYRot())) {
+            Vec3 alongX = new Vec3(step.x, step.y, 0.0D), alongZ = new Vec3(0.0D, step.y, step.z);
+            step = Body.clear(this, alongX, getYRot()) ? alongX : Body.clear(this, alongZ, getYRot()) ? alongZ : Vec3.ZERO;
+        }
+        super.move(type, step);
+    }
+
     @Override
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide) return;
+        if (glide != null) {
+            if (isInWater()) {
+                if (level().getBlockState(blockPosition()).getBlock() instanceof TankGlassBlock) {
+                    setDeltaMovement(Vec3.ZERO);
+                } else {
+                    Body.keepClear(this);
+                    glide.tick();
+                }
+            }
+            return;
+        }
         unstick.tick(this, resting);
         // no wall dodging inside a tank cell, it is all wall
         boolean inCell = level().getBlockState(blockPosition()).getBlock() instanceof TankGlassBlock;
@@ -77,13 +104,19 @@ public class Guitarfish extends AbstractFish {
                 wallWait = 30;
             }
         }
-        // now and then drop the current path and head somewhere else
-        if (!resting && isInWater() && !inCell && !(this instanceof Chiton) && !staysOnBottom()
-                && !getNavigation().isDone() && random.nextInt(240) == 0) {
-            getNavigation().stop();
-        }
         // every kind holds its own depth, whatever the pathfinding wants
         if (!resting && isInWater() && !inCell) holdDepth();
+    }
+
+    // gliding fish move exactly as told, with none of the vanilla sinking and bobbing
+    @Override
+    public void travel(Vec3 input) {
+        if (glide != null && isControlledByLocalInstance() && isInWater()) {
+            move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+            calculateEntityAnimation(false);
+            return;
+        }
+        super.travel(input);
     }
 
     // lowest and highest height this kind swims at, given the floor and the water line; null is anywhere
@@ -115,14 +148,13 @@ public class Guitarfish extends AbstractFish {
         double[] band = depthBand(low.getY(), high.getY() + 0.89D);
         if (band == null) return;
         Vec3 v = getDeltaMovement();
-        if (getY() > band[1] + 1.5D && v.y > -0.07D) {
-            // well above its half of a deep tank, so head down with more purpose
-            setDeltaMovement(v.add(0.0D, -0.018D, 0.0D));
-        } else if (getY() > band[1] && v.y > -0.035D) {
-            setDeltaMovement(v.add(0.0D, -0.01D, 0.0D));
-        } else if (getY() < band[0] && v.y < 0.035D) {
-            setDeltaMovement(v.add(0.0D, 0.012D, 0.0D));
-        }
+        double y = v.y;
+        // a slow, even glide back to its own depth
+        if (getY() > band[1]) y = Math.max(y - 0.002D, Math.min(y, -0.022D));
+        else if (getY() < band[0]) y = Math.min(y + 0.002D, Math.max(y, 0.022D));
+        // and no quick drops or pops while it swims
+        y = Mth.clamp(y, -0.03D, 0.035D);
+        if (y != v.y) setDeltaMovement(v.x, y, v.z);
     }
 
     private boolean open(BlockPos pos) {
@@ -161,6 +193,7 @@ public class Guitarfish extends AbstractFish {
 
         @Override
         public void tick() {
+            if (((Guitarfish) mob).glide != null) return;
             if (mob.isEyeInFluid(FluidTags.WATER)) {
                 mob.setDeltaMovement(mob.getDeltaMovement().add(0.0D, 0.005D, 0.0D));
             }
@@ -171,9 +204,7 @@ public class Guitarfish extends AbstractFish {
             float target = (float) (speedModifier * mob.getAttributeValue(Attributes.MOVEMENT_SPEED));
             // floor cruisers glide at one steady slow pace in wide, straight sweeps
             boolean cruiser = ((Guitarfish) mob).staysOnBottom();
-            // each fish speeds up and eases off on its own rhythm
-            float time = mob.tickCount + mob.getId() * 37.0F;
-            target *= cruiser ? 0.75F : 1.0F + 0.2F * Mth.sin(time * 0.023F);
+            target *= cruiser ? 0.75F : 1.0F;
             mob.setSpeed(Mth.lerp(0.05F, mob.getSpeed(), target));
             double dx = wantedX - mob.getX();
             double dy = wantedY - mob.getY();
@@ -188,12 +219,7 @@ public class Guitarfish extends AbstractFish {
             }
             if (dx != 0.0D || dz != 0.0D) {
                 float yaw = (float) (Mth.atan2(dz, dx) * (180.0D / Math.PI)) - 90.0F;
-                // weave a little on the way there instead of swimming dead straight
-                if (mob.isInWater() && !cruiser && !(mob instanceof Chiton) && !mob.horizontalCollision
-                        && dx * dx + dz * dz > 4.0D) {
-                    yaw += 24.0F * Mth.sin(time * 0.041F) + 12.0F * Mth.sin(time * 0.097F);
-                }
-                float next = rotlerp(mob.getYRot(), yaw, mob.horizontalCollision ? 15.0F : cruiser ? 2.5F : 5.0F);
+                float next = rotlerp(mob.getYRot(), yaw, mob.horizontalCollision ? 15.0F : cruiser ? 2.5F : 3.0F);
                 // in tight spots, turn gently so the tail does not sweep through the wall
                 if (Body.swingsInto(mob, next)) next = rotlerp(mob.getYRot(), yaw, 1.0F);
                 mob.setYRot(next);
@@ -235,7 +261,7 @@ public class Guitarfish extends AbstractFish {
         @Override
         public void stop() {
             fish.resting = false;
-            fish.setDeltaMovement(fish.getDeltaMovement().add(0.0D, 0.08D, 0.0D));
+            fish.setDeltaMovement(fish.getDeltaMovement().add(0.0D, 0.025D, 0.0D));
         }
 
         @Override
@@ -247,9 +273,36 @@ public class Guitarfish extends AbstractFish {
         }
     }
 
+    // the best of a few spots: far off and mostly straight ahead, so it rarely doubles back
+    static Vec3 ahead(PathfinderMob mob) {
+        float yaw = mob.getYRot() * Mth.DEG_TO_RAD;
+        Vec3 heading = new Vec3(-Mth.sin(yaw), 0.0D, Mth.cos(yaw));
+        Vec3 best = null;
+        double bestScore = -Double.MAX_VALUE;
+        for (int i = 0; i < 6; i++) {
+            Vec3 spot = BehaviorUtils.getRandomSwimmablePos(mob, 16, 4);
+            if (spot == null) continue;
+            Vec3 way = new Vec3(spot.x - mob.getX(), 0.0D, spot.z - mob.getZ());
+            double score = way.normalize().dot(heading) * 8.0D + Math.min(way.length(), 14.0D);
+            if (score > bestScore) {
+                bestScore = score;
+                best = spot;
+            }
+        }
+        return best;
+    }
+
     // Uses the whole tank
     static class MixedSwimGoal extends RandomSwimmingGoal {
         MixedSwimGoal(Guitarfish fish) { super(fish, 0.85D, 20); }
+
+        @Override
+        protected Vec3 getPosition() {
+            Vec3 spot = ahead(mob);
+            if (spot == null) return null;
+            Vec3 level = new Vec3(spot.x, mob.getY() + Mth.clamp(spot.y - mob.getY(), -2.0D, 2.0D), spot.z);
+            return mob.level().getFluidState(BlockPos.containing(level)).is(FluidTags.WATER) ? level : spot;
+        }
     }
 
     // Picks targets in the lower water, clear of the floor
@@ -301,30 +354,11 @@ public class Guitarfish extends AbstractFish {
             return Vec3.atBottomCenterOf(pos).add(0, 0.45, 0);
         }
 
-        protected Vec3 pick() { return super.getPosition(); }
+        protected Vec3 pick() { return ahead(mob); }
     }
 
     // Keeps moving, choosing far spots that are mostly ahead of it so it rarely doubles back
     static class FloorCruiseGoal extends FloorSwimGoal {
         FloorCruiseGoal(Guitarfish fish) { super(fish, 0.85D, 2); }
-
-        @Override
-        protected Vec3 pick() {
-            float yaw = mob.getYRot() * Mth.DEG_TO_RAD;
-            Vec3 heading = new Vec3(-Mth.sin(yaw), 0.0D, Mth.cos(yaw));
-            Vec3 best = null;
-            double bestScore = -Double.MAX_VALUE;
-            for (int i = 0; i < 6; i++) {
-                Vec3 spot = BehaviorUtils.getRandomSwimmablePos(mob, 16, 4);
-                if (spot == null) continue;
-                Vec3 way = new Vec3(spot.x - mob.getX(), 0.0D, spot.z - mob.getZ());
-                double score = way.normalize().dot(heading) * 8.0D + Math.min(way.length(), 14.0D);
-                if (score > bestScore) {
-                    bestScore = score;
-                    best = spot;
-                }
-            }
-            return best;
-        }
     }
 }

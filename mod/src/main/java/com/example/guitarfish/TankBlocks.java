@@ -69,19 +69,24 @@ class TankBlocks {
         }
         GLASS = BLOCKS.register("tank_glass", () -> new TankGlassBlock(BlockBehaviour.Properties.of()
                 .strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
-        ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(GLASS));
+        ITEMS.add(GuitarfishMod.ITEMS.register("tank_glass",
+                () -> new AtopWaterItem(GLASS.get(), new Item.Properties())));
         THIN_GLASS = BLOCKS.register("thin_glass", () -> new ThinGlassBlock(BlockBehaviour.Properties.of()
                 .strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
-        ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(THIN_GLASS));
+        ITEMS.add(GuitarfishMod.ITEMS.register("thin_glass",
+                () -> new AtopWaterItem(THIN_GLASS.get(), new Item.Properties())));
         FRAMED_GLASS = BLOCKS.register("framed_glass", () -> new FramedGlassBlock(BlockBehaviour.Properties.of()
                 .strength(0.3F).sound(SoundType.GLASS).noOcclusion(), false));
-        ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(FRAMED_GLASS));
+        ITEMS.add(GuitarfishMod.ITEMS.register("framed_glass",
+                () -> new AtopWaterItem(FRAMED_GLASS.get(), new Item.Properties())));
         HALF_FRAMED_GLASS = BLOCKS.register("half_framed_glass", () -> new FramedGlassBlock(BlockBehaviour.Properties.of()
                 .strength(0.3F).sound(SoundType.GLASS).noOcclusion(), true));
-        ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(HALF_FRAMED_GLASS));
+        ITEMS.add(GuitarfishMod.ITEMS.register("half_framed_glass",
+                () -> new AtopWaterItem(HALF_FRAMED_GLASS.get(), new Item.Properties())));
         HALF_THIN_GLASS = BLOCKS.register("half_thin_glass", () -> new HalfThinGlassBlock(BlockBehaviour.Properties.of()
                 .strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
-        ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(HALF_THIN_GLASS));
+        ITEMS.add(GuitarfishMod.ITEMS.register("half_thin_glass",
+                () -> new AtopWaterItem(HALF_THIN_GLASS.get(), new Item.Properties())));
         FACADE = BLOCKS.register("facade", () -> new FacadeBlock(BlockBehaviour.Properties.of()
                 .strength(0.5F).sound(SoundType.WOOD).noOcclusion()));
         ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(FACADE));
@@ -104,7 +109,7 @@ class TankBlocks {
         TABS.register("tank", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.guitarfish.tank"))
                 .icon(() -> new ItemStack(GLASS.get()))
-                .displayItems((params, out) -> ITEMS.forEach(item -> out.accept(item.get())))
+                .displayItems((params, out) -> GuitarfishMod.ITEMS.getEntries().forEach(item -> out.accept(item.get())))
                 .build());
     }
 

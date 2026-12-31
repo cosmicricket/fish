@@ -84,30 +84,12 @@ public class PorcupinefishModel extends HierarchicalModel<Guitarfish> {
         body.addOrReplaceChild("p19",
             CubeListBuilder.create().texOffs(41, 19).addBox(-0.500F, -0.900F, -2.000F, 1.000F, 3.000F, 3.000F, new CubeDeformation(-0.085F, 0.008F, 0.000F)),
             PartPose.offsetAndRotation(0.000F, -2.859F, 6.000F, 0.5934F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p20",
-            CubeListBuilder.create().texOffs(50, 19).addBox(-0.800F, -0.700F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.182F, -0.191F, -0.100F)),
-            PartPose.offsetAndRotation(3.400F, -12.359F, -4.000F, 0.2967F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p21",
-            CubeListBuilder.create().texOffs(59, 19).addBox(-0.800F, -0.700F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.200F, -0.200F, -0.100F)),
-            PartPose.offsetAndRotation(0.300F, -12.359F, -4.000F, 0.2967F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p22",
-            CubeListBuilder.create().texOffs(68, 19).addBox(-0.800F, -0.700F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.197F, -0.199F, -0.100F)),
-            PartPose.offsetAndRotation(-2.800F, -12.359F, -4.000F, 0.2967F, -0.0000F, 0.0000F));
         body.addOrReplaceChild("p23",
             CubeListBuilder.create().texOffs(77, 19).addBox(-0.300F, -0.800F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.194F, -0.197F, -0.100F)),
             PartPose.offsetAndRotation(6.000F, -5.359F, -4.000F, 0.0000F, 0.2443F, 0.0000F));
         body.addOrReplaceChild("p24",
             CubeListBuilder.create().texOffs(86, 19).addBox(-0.700F, -0.800F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.191F, -0.196F, -0.100F)),
             PartPose.offsetAndRotation(-6.000F, -5.359F, -4.000F, 0.0000F, -0.2443F, 0.0000F));
-        body.addOrReplaceChild("p25",
-            CubeListBuilder.create().texOffs(95, 19).addBox(-0.800F, -0.700F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.188F, -0.194F, -0.100F)),
-            PartPose.offsetAndRotation(3.400F, -12.359F, -0.500F, 0.2967F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p26",
-            CubeListBuilder.create().texOffs(104, 19).addBox(-0.800F, -0.700F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.185F, -0.193F, -0.100F)),
-            PartPose.offsetAndRotation(0.300F, -12.359F, -0.500F, 0.2967F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p27",
-            CubeListBuilder.create().texOffs(113, 19).addBox(-0.800F, -0.700F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.182F, -0.191F, -0.100F)),
-            PartPose.offsetAndRotation(-2.800F, -12.359F, -0.500F, 0.2967F, -0.0000F, 0.0000F));
         body.addOrReplaceChild("p28",
             CubeListBuilder.create().texOffs(122, 19).addBox(-0.300F, -0.800F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.200F, -0.200F, -0.100F)),
             PartPose.offsetAndRotation(6.000F, -5.359F, -0.500F, 0.0000F, 0.2443F, 0.0000F));
@@ -120,15 +102,6 @@ public class PorcupinefishModel extends HierarchicalModel<Guitarfish> {
         body.addOrReplaceChild("p31",
             CubeListBuilder.create().texOffs(149, 19).addBox(-0.700F, -0.800F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.191F, -0.196F, -0.100F)),
             PartPose.offsetAndRotation(-6.000F, -8.859F, -0.500F, 0.0000F, -0.2443F, 0.0000F));
-        body.addOrReplaceChild("p32",
-            CubeListBuilder.create().texOffs(158, 19).addBox(-0.800F, -0.700F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.188F, -0.194F, -0.100F)),
-            PartPose.offsetAndRotation(3.400F, -11.359F, 3.500F, 0.2967F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p33",
-            CubeListBuilder.create().texOffs(167, 19).addBox(-0.800F, -0.700F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.185F, -0.193F, -0.100F)),
-            PartPose.offsetAndRotation(0.300F, -11.359F, 3.500F, 0.2967F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p34",
-            CubeListBuilder.create().texOffs(176, 19).addBox(-0.800F, -0.700F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.182F, -0.191F, -0.100F)),
-            PartPose.offsetAndRotation(-2.800F, -11.359F, 3.500F, 0.2967F, -0.0000F, 0.0000F));
         body.addOrReplaceChild("p35",
             CubeListBuilder.create().texOffs(185, 19).addBox(-0.300F, -0.800F, -0.100F, 1.000F, 1.000F, 3.000F, new CubeDeformation(-0.200F, -0.200F, -0.100F)),
             PartPose.offsetAndRotation(4.500F, -5.359F, 3.500F, 0.0000F, 0.2443F, 0.0000F));

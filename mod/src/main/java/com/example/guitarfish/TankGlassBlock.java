@@ -38,17 +38,19 @@ public class TankGlassBlock extends Block {
         super(properties);
         BlockState state = stateDefinition.any();
         for (BooleanProperty side : SIDES.values()) state = state.setValue(side, false);
-        registerDefaultState(state);
+        registerDefaultState(state.setValue(ThinGlassBlock.TINT, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         PipeBlock.PROPERTY_BY_DIRECTION.values().forEach(builder::add);
+        builder.add(ThinGlassBlock.TINT);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockState state = defaultBlockState();
+        BlockState state = defaultBlockState().setValue(ThinGlassBlock.TINT,
+                WaterDyeItem.tintAt(context.getLevel(), context.getClickedPos()));
         for (Direction d : Direction.values()) {
             BlockState next = context.getLevel().getBlockState(context.getClickedPos().relative(d));
             state = state.setValue(SIDES.get(d), next.is(this));
@@ -97,6 +99,12 @@ public class TankGlassBlock extends Block {
 
     @Override
     protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) { return true; }
+
+    @Override
+    protected boolean skipRendering(BlockState state, BlockState next, Direction side) {
+        int colour = WaterColors.of(state);
+        return colour >= 0 && WaterColors.of(next) == colour;
+    }
 
     // spawn eggs put the animal inside
     @Override

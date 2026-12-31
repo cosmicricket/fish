@@ -71,12 +71,12 @@ class OrangutanFemaleLayer {
         body.addOrReplaceChild("p18",
             CubeListBuilder.create().texOffs(59, 50).addBox(-3.000F, -1.000F, -1.050F, 5.000F, 11.000F, 1.000F, new CubeDeformation(0.012F, 0.006F, -0.050F)),
             PartPose.offsetAndRotation(-3.000F, -19.000F, 7.000F, 0.3840F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p19",
+        head.addOrReplaceChild("p19",
             CubeListBuilder.create().texOffs(72, 50).addBox(-6.500F, -6.500F, -4.500F, 13.000F, 13.000F, 9.000F, new CubeDeformation(0.015F, 0.008F, 0.000F)),
-            PartPose.offsetAndRotation(-0.000F, -27.500F, -9.500F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p20",
+            PartPose.offsetAndRotation(-0.000F, -5.500F, -3.500F, 0.0000F, -0.0000F, 0.0000F));
+        head.addOrReplaceChild("p20",
             CubeListBuilder.create().texOffs(117, 50).addBox(-5.000F, -1.000F, -3.500F, 10.000F, 2.000F, 7.000F, new CubeDeformation(0.018F, 0.009F, 0.000F)),
-            PartPose.offsetAndRotation(-0.000F, -34.000F, -9.500F, 0.0000F, -0.0000F, 0.0000F));
+            PartPose.offsetAndRotation(-0.000F, -12.000F, -3.500F, 0.0000F, -0.0000F, 0.0000F));
         head.addOrReplaceChild("p21",
             CubeListBuilder.create().texOffs(152, 50).addBox(-5.000F, -6.000F, -1.000F, 10.000F, 12.000F, 2.000F, new CubeDeformation(0.000F, 0.000F, -0.200F)),
             PartPose.offsetAndRotation(-0.000F, -4.000F, -8.600F, 0.0000F, -0.0000F, 0.0000F));
