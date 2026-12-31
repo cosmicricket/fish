@@ -151,6 +151,270 @@
     "model": "guitarfish:block/framed_glass_post",
     "y": 270
    }
+  },
+  {
+   "when": {
+    "tint": "1"
+   },
+   "apply": {
+    "model": "guitarfish:block/crystal_beach_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "2"
+   },
+   "apply": {
+    "model": "guitarfish:block/white_sand_lagoon_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "3"
+   },
+   "apply": {
+    "model": "guitarfish:block/caribbean_aqua_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "4"
+   },
+   "apply": {
+    "model": "guitarfish:block/atoll_turquoise_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "5"
+   },
+   "apply": {
+    "model": "guitarfish:block/coral_reef_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "6"
+   },
+   "apply": {
+    "model": "guitarfish:block/great_barrier_blue_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "7"
+   },
+   "apply": {
+    "model": "guitarfish:block/red_sea_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "8"
+   },
+   "apply": {
+    "model": "guitarfish:block/coral_triangle_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "9"
+   },
+   "apply": {
+    "model": "guitarfish:block/open_ocean_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "10"
+   },
+   "apply": {
+    "model": "guitarfish:block/pelagic_blue_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "11"
+   },
+   "apply": {
+    "model": "guitarfish:block/deep_ocean_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "12"
+   },
+   "apply": {
+    "model": "guitarfish:block/twilight_zone_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "13"
+   },
+   "apply": {
+    "model": "guitarfish:block/abyss_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "14"
+   },
+   "apply": {
+    "model": "guitarfish:block/cold_pacific_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "15"
+   },
+   "apply": {
+    "model": "guitarfish:block/kelp_forest_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "16"
+   },
+   "apply": {
+    "model": "guitarfish:block/north_atlantic_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "17"
+   },
+   "apply": {
+    "model": "guitarfish:block/rocky_tide_pool_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "18"
+   },
+   "apply": {
+    "model": "guitarfish:block/arctic_ice_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "19"
+   },
+   "apply": {
+    "model": "guitarfish:block/glacier_melt_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "20"
+   },
+   "apply": {
+    "model": "guitarfish:block/seagrass_bed_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "21"
+   },
+   "apply": {
+    "model": "guitarfish:block/harbour_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "22"
+   },
+   "apply": {
+    "model": "guitarfish:block/mangrove_tea_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "23"
+   },
+   "apply": {
+    "model": "guitarfish:block/estuary_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "24"
+   },
+   "apply": {
+    "model": "guitarfish:block/mountain_stream_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "25"
+   },
+   "apply": {
+    "model": "guitarfish:block/clear_spring_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "26"
+   },
+   "apply": {
+    "model": "guitarfish:block/clear_lake_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "27"
+   },
+   "apply": {
+    "model": "guitarfish:block/pond_green_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "28"
+   },
+   "apply": {
+    "model": "guitarfish:block/amazon_blackwater_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "29"
+   },
+   "apply": {
+    "model": "guitarfish:block/amazon_whitewater_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "30"
+   },
+   "apply": {
+    "model": "guitarfish:block/silty_river_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "31"
+   },
+   "apply": {
+    "model": "guitarfish:block/swamp_olive_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "32"
+   },
+   "apply": {
+    "model": "guitarfish:block/moon_jelly_blue_water"
+   }
+  },
+  {
+   "when": {
+    "tint": "33"
+   },
+   "apply": {
+    "model": "guitarfish:block/night_tank_water"
+   }
   }
  ]
 }
