@@ -163,8 +163,20 @@ class HybridVariants {
         animal.putString("id", "hybrid_aquatic:" + id);
         ItemStack stack = new ItemStack(egg.get());
         stack.set(DataComponents.ENTITY_DATA, CustomData.of(animal));
-        stack.set(DataComponents.ITEM_NAME, Component.literal(name + " Spawn Egg"));
+        stack.set(DataComponents.ITEM_NAME, Component.literal(grouped(id, name) + " Spawn Egg"));
         eggs.add(stack);
+    }
+
+    // "Lobster: American", so that kinds sharing an egg sit together in the list
+    private static String grouped(String id, String name) {
+        StringBuilder group = new StringBuilder();
+        for (String word : (id.equals("cepheidae_jellyfish") ? "jellyfish" : id).split("_")) {
+            if (group.length() > 0) group.append(' ');
+            group.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
+        }
+        String end = " " + group;
+        String variant = !name.equals("Mahi Mahi") && name.endsWith(end) ? name.substring(0, name.length() - end.length()) : name;
+        return group + ": " + variant;
     }
 
     private static void paint(CompoundTag tag, Look look) {

@@ -29,6 +29,7 @@ public class FluidSpreadMixin {
                     if (block instanceof ThinGlassBlock || block instanceof FramedGlassBlock
                             || block instanceof TankGlassBlock || block instanceof GlassFloorBlock) {
                         ci.cancel();
+                        com.example.guitarfish.TankFill.fill(level, pos);
                         return;
                     }
                 }

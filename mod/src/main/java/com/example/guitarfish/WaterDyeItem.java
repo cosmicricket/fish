@@ -56,7 +56,10 @@ public class WaterDyeItem extends BlockItem {
             if (!level.getBlockState(pos).canBeReplaced()) pos = pos.relative(hit.getDirection());
             if (!player.mayUseItemAt(pos, hit.getDirection(), stack)
                     || !level.getBlockState(pos).canBeReplaced()) return InteractionResultHolder.fail(stack);
-            if (!level.isClientSide) paint(level, pos, getBlock());
+            if (!level.isClientSide) {
+                paint(level, pos, getBlock());
+                level.scheduleTick(pos, Fluids.WATER, 5);      // lets it run out to the glass
+            }
         } else {
             if (!wet(level.getBlockState(pos))) pos = pos.relative(hit.getDirection());
             if (!wet(level.getBlockState(pos))) return InteractionResultHolder.pass(stack);
