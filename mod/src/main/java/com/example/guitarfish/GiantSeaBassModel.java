@@ -96,9 +96,6 @@ public class GiantSeaBassModel extends HierarchicalModel<Guitarfish> {
         body.addOrReplaceChild("p23",
             CubeListBuilder.create().texOffs(205, 89).addBox(-4.500F, -1.500F, -4.000F, 9.000F, 3.000F, 8.000F, new CubeDeformation(-0.074F, 0.103F, 0.117F)),
             PartPose.offsetAndRotation(0.000F, -11.332F, -26.911F, -0.4256F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p24",
-            CubeListBuilder.create().texOffs(240, 89).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.341F, 0.104F, 0.122F)),
-            PartPose.offsetAndRotation(-7.367F, -17.689F, -20.960F, 0.0000F, -0.2696F, 0.0000F));
         body.addOrReplaceChild("p25",
             CubeListBuilder.create().texOffs(245, 89).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.338F, 0.106F, 0.122F)),
             PartPose.offsetAndRotation(-7.699F, -17.689F, -19.760F, 0.0000F, -0.2696F, 0.0000F));
@@ -108,9 +105,6 @@ public class GiantSeaBassModel extends HierarchicalModel<Guitarfish> {
         body.addOrReplaceChild("p27",
             CubeListBuilder.create().texOffs(25, 114).addBox(-0.430F, -1.200F, -0.750F, 1.000F, 6.000F, 8.000F, new CubeDeformation(-0.032F, 0.009F, 0.250F)),
             PartPose.offsetAndRotation(-4.680F, -6.689F, -8.500F, -0.2885F, 0.1260F, 0.4005F));
-        body.addOrReplaceChild("p28",
-            CubeListBuilder.create().texOffs(44, 114).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.350F, 0.100F, 0.122F)),
-            PartPose.offsetAndRotation(7.367F, -17.689F, -20.960F, 0.0000F, 0.2696F, 0.0000F));
         body.addOrReplaceChild("p29",
             CubeListBuilder.create().texOffs(49, 114).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.347F, 0.101F, 0.122F)),
             PartPose.offsetAndRotation(7.699F, -17.689F, -19.760F, 0.0000F, 0.2696F, 0.0000F));

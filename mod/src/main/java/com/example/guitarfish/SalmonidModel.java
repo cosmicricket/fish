@@ -14,6 +14,12 @@ public class SalmonidModel extends HierarchicalModel<Guitarfish> {
         this.tail1 = root.getChild("body").getChild("tail1");
     }
 
+    // dorado keeps the head half a pixel lower than the back
+    public SalmonidModel(ModelPart root, boolean stepped) {
+        this(root);
+        if (stepped) root.getChild("body").getChild("head").y = 0.5F;
+    }
+
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
@@ -21,7 +27,7 @@ public class SalmonidModel extends HierarchicalModel<Guitarfish> {
         PartDefinition tail1 = body.addOrReplaceChild("tail1", CubeListBuilder.create(), PartPose.offset(0.000F, 0.000F, 8.000F));
         body.addOrReplaceChild("front", CubeListBuilder.create().texOffs(0, 0).addBox(-1.5F, -2.5F, 0F, 3F, 5F, 8F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0.00000F));
-        body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(22, 0).addBox(-1F, -2F, -3F, 2F, 4F, 3F),
+        body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(22, 0).addBox(-1F, -2.5F, -3F, 2F, 4F, 3F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0.00000F));
         body.addOrReplaceChild("topfront", CubeListBuilder.create().texOffs(2, 1).addBox(0F, 0F, 0F, 0F, 2F, 3F),
             PartPose.offsetAndRotation(0F, -4.5F, 5F, 0F, 0F, 0.00000F));
