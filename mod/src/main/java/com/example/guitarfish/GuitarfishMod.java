@@ -63,7 +63,7 @@ public class GuitarfishMod {
         () -> new DeferredSpawnEggItem(NURSE_SHARK, 0x8E735A, 0x5A4636, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<PortJackson>> PORT_JACKSON = ENTITIES.register("port_jackson_shark",
-        () -> EntityType.Builder.of(PortJackson::new, MobCategory.WATER_AMBIENT).sized(1.0F, 0.6F).build("port_jackson_shark"));
+        () -> EntityType.Builder.of(PortJackson::new, MobCategory.WATER_AMBIENT).sized(0.75F, 0.45F).build("port_jackson_shark"));
     static final DeferredItem<DeferredSpawnEggItem> PORT_JACKSON_EGG = ITEMS.register("port_jackson_shark_spawn_egg",
         () -> new DeferredSpawnEggItem(PORT_JACKSON, 0x9E886E, 0x3E3128, new Item.Properties()));
 

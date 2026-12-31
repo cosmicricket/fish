@@ -4,8 +4,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -30,7 +32,7 @@ class Body {
             case "goliath_grouper" -> new float[] { 2.15F, 2.10F, 0.41F };
             case "bat_ray" -> new float[] { 0.38F, 1.05F, 0.36F };
             case "nurse_shark" -> new float[] { 1.36F, 2.09F, 0.30F };
-            case "port_jackson_shark" -> new float[] { 0.78F, 1.27F, 0.21F };
+            case "port_jackson_shark" -> new float[] { 0.75F, 0.75F, 0.17F };
             case "lumpsucker" -> new float[] { 0.30F, 0.49F, 0.16F };
             case "trumpetfish" -> new float[] { 1.20F, 1.52F, 0.09F };
             case "pipefish" -> new float[] { 0.45F, 0.55F, 0.03F };
@@ -88,7 +90,7 @@ class Body {
             case "kemps_ridley_sea_turtle" -> new float[] { 0.57F, 0.68F, 0.43F };
             case "hawksbill_sea_turtle" -> new float[] { 0.63F, 0.76F, 0.49F };
             case "olive_ridley_sea_turtle" -> new float[] { 0.60F, 0.72F, 0.46F };
-            case "leatherback_sea_turtle" -> new float[] { 0.83F, 1.00F, 0.69F };
+            case "leatherback_sea_turtle" -> new float[] { 1.18F, 1.42F, 0.98F };
             case "baby_sea_turtle" -> new float[] { 0.12F, 0.14F, 0.09F };
             default -> new float[] { 0.3F, 0.3F, 0.2F };
         };
@@ -100,6 +102,12 @@ class Body {
         if (shape.isEmpty()) return false;
         Vec3 in = p.subtract(pos.getX(), pos.getY(), pos.getZ());
         return shape.toAabbs().stream().anyMatch(box -> box.contains(in));
+    }
+
+    // is anything solid between the two points, thin panes included
+    static boolean crosses(Entity e, Vec3 from, Vec3 to) {
+        return e.level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, e))
+                .getType() != HitResult.Type.MISS;
     }
 
     // a point on the body: "along" is toward the nose, "side" is across

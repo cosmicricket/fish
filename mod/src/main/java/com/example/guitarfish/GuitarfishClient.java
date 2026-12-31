@@ -331,7 +331,7 @@ public class GuitarfishClient {
             if (e instanceof ElectricEel) pose.scale(0.419F, 0.419F, 0.419F);
             if (e instanceof Paddlefish) pose.scale(0.92F, 0.92F, 0.92F);
             if (e instanceof NurseShark) pose.scale(1.02F, 1.02F, 1.02F);
-            if (e instanceof PortJackson) pose.scale(0.65F, 0.65F, 0.65F);
+            if (e instanceof PortJackson) pose.scale(0.4F, 0.4F, 0.4F);
             if (e instanceof Lumpsucker) pose.scale(0.75F, 0.75F, 0.75F);
             if (e instanceof Trumpetfish) pose.scale(0.85F, 0.85F, 0.64F);
             if (e instanceof Pipefish) pose.scale(0.42F, 0.42F, 0.42F);

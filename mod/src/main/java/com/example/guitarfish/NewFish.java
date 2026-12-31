@@ -41,7 +41,7 @@ class NewFish {
             new Kind("kemps_ridley_sea_turtle", 0.75F, 0.26F, 0x4C504C, 0xE4DEAC, 0.57F),
             new Kind("hawksbill_sea_turtle", 0.83F, 0.28F, 0x86421C, 0xD8AA6C, 0.63F),
             new Kind("olive_ridley_sea_turtle", 0.79F, 0.27F, 0x727238, 0xB2AE70, 0.60F),
-            new Kind("leatherback_sea_turtle", 1.10F, 0.37F, 0x2C323E, 0xD6DADE, 0.83F),
+            new Kind("leatherback_sea_turtle", 1.56F, 0.53F, 0x2C323E, 0xD6DADE, 1.18F),
             new Kind("baby_sea_turtle", 0.28F, 0.14F, 0x36405A, 0xCECABA, 0.14F)
     };
 
