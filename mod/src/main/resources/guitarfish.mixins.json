@@ -5,9 +5,15 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "BiomeColorsMixin",
-    "BiomeFogMixin"
+    "BiomeFogMixin",
+    "GlassFluidFaceMixin",
+    "CalmTailMixin"
   ],
   "injectors": {
     "defaultRequire": 0
-  }
+  },
+  "mixins": [
+    "FluidSpreadMixin",
+    "CalmSpeedMixin"
+  ]
 }

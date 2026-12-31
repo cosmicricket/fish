@@ -3,7 +3,14 @@ package com.example.guitarfish;
 // Water colour works the way it does for biomes: one colour multiplied onto the ordinary water
 // texture, and a much darker fog colour under the surface. Nothing is adjusted on top.
 public class WaterTints {
-    public static int surface(int colour) { return colour; }
+    public static int surface(int colour) {
+        if (colour == 0xECECEC) return colour;      // clear tank water
+        // the shader washes the colour out, so hand it a richer one; how see-through it is does not change
+        return channel((colour >> 16 & 255) / 255.0D, 1.0D / RICH) << 16
+                | channel((colour >> 8 & 255) / 255.0D, 1.0D / RICH) << 8 | channel((colour & 255) / 255.0D, 1.0D / RICH);
+    }
+
+    private static final double RICH = 1.4D;
 
     // Under the surface Complementary raises the fog colour to about a quarter power, while on top it
     // takes the square root of the water colour. This picks the fog colour that comes out the same hue

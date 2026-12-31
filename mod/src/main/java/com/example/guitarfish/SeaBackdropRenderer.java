@@ -49,23 +49,23 @@ public class SeaBackdropRenderer implements BlockEntityRenderer<SeaBackdropBlock
         float u0 = column / (float) WIDTH;
         float u1 = (column + 1) / (float) WIDTH;
 
-        float cx = 0.5F + look.getStepX() * 0.4375F;
-        float cz = 0.5F + look.getStepZ() * 0.4375F;
-        float lx = cx - right.getStepX() * 0.5F, lz = cz - right.getStepZ() * 0.5F;
-        float rx = cx + right.getStepX() * 0.5F, rz = cz + right.getStepZ() * 0.5F;
+        float cx = 0.5F + look.getStepX() * 0.498F;
+        float cz = 0.5F + look.getStepZ() * 0.498F;
+        float lx = cx - right.getStepX() * 0.502F, lz = cz - right.getStepZ() * 0.502F;
+        float rx = cx + right.getStepX() * 0.502F, rz = cz + right.getStepZ() * 0.502F;
         int light = LightTexture.pack(13, 13);      // the same on every block
         VertexConsumer out = buffers.getBuffer(RenderType.entitySolid(ResourceLocation.fromNamespaceAndPath(
                 GuitarfishMod.ID, "textures/block/" + backdrop.id + ".png")));
         PoseStack.Pose pose = poseStack.last();
         // front, then the back so it never vanishes from behind
-        vertex(out, pose, lx, 0, lz, u0, v1, light, facing);
-        vertex(out, pose, rx, 0, rz, u1, v1, light, facing);
-        vertex(out, pose, rx, 1, rz, u1, v0, light, facing);
-        vertex(out, pose, lx, 1, lz, u0, v0, light, facing);
-        vertex(out, pose, rx, 0, rz, u1, v1, light, look);
-        vertex(out, pose, lx, 0, lz, u0, v1, light, look);
-        vertex(out, pose, lx, 1, lz, u0, v0, light, look);
-        vertex(out, pose, rx, 1, rz, u1, v0, light, look);
+        vertex(out, pose, lx, -0.002F, lz, u0, v1, light, facing);
+        vertex(out, pose, rx, -0.002F, rz, u1, v1, light, facing);
+        vertex(out, pose, rx, 1.002F, rz, u1, v0, light, facing);
+        vertex(out, pose, lx, 1.002F, lz, u0, v0, light, facing);
+        vertex(out, pose, rx, -0.002F, rz, u1, v1, light, look);
+        vertex(out, pose, lx, -0.002F, lz, u0, v1, light, look);
+        vertex(out, pose, lx, 1.002F, lz, u0, v0, light, look);
+        vertex(out, pose, rx, 1.002F, rz, u1, v0, light, look);
     }
 
     // floor takes the deepest colour of the picture, ceiling the surface colour with its light rays
@@ -75,7 +75,7 @@ public class SeaBackdropRenderer implements BlockEntityRenderer<SeaBackdropBlock
         float u0 = column / (float) WIDTH, u1 = (column + 1) / (float) WIDTH;
         boolean floor = facing == Direction.UP;
         float v0 = floor ? 0.97F : 0.0F, v1 = floor ? 1.0F : 0.04F;
-        float y = floor ? 0.0625F : 0.9375F;
+        float y = floor ? 0.002F : 0.998F;
         int light = LightTexture.pack(13, 13);
         VertexConsumer out = buffers.getBuffer(RenderType.entitySolid(ResourceLocation.fromNamespaceAndPath(
                 GuitarfishMod.ID, "textures/block/" + backdrop.id + ".png")));
@@ -115,7 +115,7 @@ public class SeaBackdropRenderer implements BlockEntityRenderer<SeaBackdropBlock
 
     private static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float y, float z, float u, float v,
             int light, Direction normal) {
-        out.addVertex(pose, x, y, z).setColor(255, 255, 255, 255).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
+        out.addVertex(pose, x, y, z).setColor(180, 180, 185, 255).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
                 .setLight(light).setNormal(pose, normal.getStepX(), 0, normal.getStepZ());
     }
 

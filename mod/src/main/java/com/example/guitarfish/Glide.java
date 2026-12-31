@@ -11,7 +11,8 @@ import net.minecraft.world.phys.Vec3;
 // Steady swimming with no pathfinding: speed, turning and depth all change a little at a time,
 // so nothing darts, hops or drops. Each species has its own pace and its own part of the water.
 class Glide {
-    enum Depth { RANGE, SURFACE, UNDER }
+    // SCHOOL keeps with others of its kind, RISE now and then comes up to take something off the top
+    enum Depth { RANGE, SURFACE, UNDER, SCHOOL, RISE }
 
     // speed in blocks a tick, turn in degrees a tick, climb in blocks a tick,
     // low and high as parts of the water column, hover as the chance of stopping to hang
@@ -47,18 +48,19 @@ class Glide {
             case "trumpetfish" -> new Style(0.009F, 0.8F, 0.003F, 0.30F, 0.80F, 0.55F);
             case "whalefish" -> new Style(0.013F, 1.1F, 0.003F, 0.05F, 0.50F, 0.30F);
             case "archerfish" -> new Style(0.020F, 2.5F, 0.004F, 0.0F, 1.0F, 0.20F, Depth.SURFACE);
-            case "sockeye_salmon" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
-            case "male_sockeye_salmon" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
-            case "coho_salmon" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
-            case "chinook_salmon" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
-            case "atlantic_salmon" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
-            case "rainbow_trout" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
-            case "steelhead" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
-            case "cutthroat_trout" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
-            case "lake_trout" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
-            case "arctic_char" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
-            case "grayling" -> new Style(0.022F, 2.0F, 0.007F, 0.15F, 0.75F, 0.15F);
-            case "sea_trout" -> new Style(0.024F, 2.0F, 0.007F, 0.20F, 0.85F, 0.10F);
+            case "sockeye_salmon" -> new Style(0.024F, 2.0F, 0.007F, 0.60F, 0.92F, 0.05F, Depth.SCHOOL);
+            case "male_sockeye_salmon" -> new Style(0.024F, 2.0F, 0.007F, 0.60F, 0.92F, 0.05F, Depth.SCHOOL);
+            case "coho_salmon" -> new Style(0.024F, 2.0F, 0.007F, 0.50F, 0.88F, 0.05F, Depth.SCHOOL);
+            case "chinook_salmon" -> new Style(0.024F, 2.0F, 0.007F, 0.08F, 0.50F, 0.08F);
+            case "atlantic_salmon" -> new Style(0.024F, 2.0F, 0.007F, 0.30F, 0.70F, 0.20F);
+            case "rainbow_trout" -> new Style(0.024F, 2.0F, 0.007F, 0.45F, 0.85F, 0.15F, Depth.RISE);
+            case "steelhead" -> new Style(0.024F, 2.0F, 0.007F, 0.55F, 0.92F, 0.08F);
+            case "cutthroat_trout" -> new Style(0.024F, 2.0F, 0.007F, 0.40F, 0.80F, 0.15F, Depth.RISE);
+            case "lake_trout" -> new Style(0.024F, 2.0F, 0.007F, 0.03F, 0.28F, 0.20F);
+            case "arctic_char" -> new Style(0.024F, 2.0F, 0.007F, 0.10F, 0.50F, 0.15F);
+            case "grayling" -> new Style(0.022F, 2.0F, 0.007F, 0.08F, 0.32F, 0.30F, Depth.RISE);
+            case "sea_trout" -> new Style(0.024F, 2.0F, 0.007F, 0.15F, 0.55F, 0.35F);
+            case "brycon_hilarii" -> new Style(0.032F, 2.0F, 0.008F, 0.20F, 0.80F, 0.05F);
             case "golden_dorado" -> new Style(0.032F, 2.0F, 0.008F, 0.20F, 0.80F, 0.05F);
             case "atlantic_cod" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);
             case "haddock" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);
@@ -87,6 +89,8 @@ class Glide {
     private double climbing;
     private int stuck, escaping;
     private float way;
+    private double leaderY = Double.NaN;
+    private int rising;
 
     Glide(PathfinderMob mob, Style style) {
         this.mob = mob;
@@ -113,7 +117,8 @@ class Glide {
             levelTime = 500 + random.nextInt(700);
             level = Mth.clamp(level + (random.nextFloat() - 0.5F) * 0.5F, style.low, style.high);
         }
-        if (style.depth == Depth.SURFACE && mob.tickCount % 20 == 0) follow();
+        if ((style.depth == Depth.SURFACE || style.depth == Depth.SCHOOL) && mob.tickCount % 20 == 0) follow();
+        if (style.depth == Depth.RISE && rising <= 0 && random.nextInt(900) == 0) rising = 70;
 
         // turn away from walls well before the nose gets there
         float[] body = Body.of(mob);
@@ -167,8 +172,15 @@ class Glide {
             double goal = switch (style.depth) {
                 case SURFACE -> top;
                 case UNDER -> Math.max(bottom, surface - 0.9D - mob.getBbHeight());
-                case RANGE -> bottom + level * Math.max(0.0D, top - bottom);
+                case SCHOOL -> Double.isNaN(leaderY) ? bottom + level * Math.max(0.0D, top - bottom)
+                        : Mth.clamp(leaderY, bottom, Math.max(bottom, top));
+                case RANGE, RISE -> bottom + level * Math.max(0.0D, top - bottom);
             };
+            if (rising > 0) {
+                rising--;
+                goal = top;
+                lift *= 2.0F;
+            }
             rise = Mth.clamp((goal - mob.getY()) * 0.015D, -lift, lift);
         }
         climbing += Mth.clamp(rise - climbing, -0.0004D, 0.0004D);
@@ -252,9 +264,10 @@ class Glide {
                 o -> o.getType() == mob.getType() && o.getId() < mob.getId())) {
             if (leader == null || other.getId() < leader.getId()) leader = other;
         }
+        leaderY = leader == null ? Double.NaN : leader.getY();
         if (leader == null) return;
         double dx = leader.getX() - mob.getX(), dz = leader.getZ() - mob.getZ();
         heading = dx * dx + dz * dz > 2.5D ? (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F : leader.getYRot();
-        level = style.high;
+        if (style.depth == Depth.SURFACE) level = style.high;
     }
 }

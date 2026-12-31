@@ -122,7 +122,7 @@ public class GuitarfishMod {
         () -> new DeferredSpawnEggItem(PADDLEFISH, 0x68727C, 0xCED0CA, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<WelsCatfish>> WELS_CATFISH = ENTITIES.register("wels_catfish",
-        () -> EntityType.Builder.of(WelsCatfish::new, MobCategory.WATER_AMBIENT).sized(1.44F, 1.03F).build("wels_catfish"));
+        () -> EntityType.Builder.of(WelsCatfish::new, MobCategory.WATER_AMBIENT).sized(1.05F, 0.75F).build("wels_catfish"));
     static final DeferredItem<DeferredSpawnEggItem> WELS_CATFISH_EGG = ITEMS.register("wels_catfish_spawn_egg",
         () -> new DeferredSpawnEggItem(WELS_CATFISH, 0x5C6442, 0xBAB68E, new Item.Properties()));
 
@@ -188,6 +188,10 @@ public class GuitarfishMod {
     static final DeferredItem<DeferredSpawnEggItem> BLUE_GLAUCUS_EGG = ITEMS.register("blue_glaucus_spawn_egg",
         () -> new DeferredSpawnEggItem(BLUE_GLAUCUS, 0x3468C4, 0xBED4E4, new Item.Properties()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<SunflowerStar>> SUNFLOWER_STAR = ENTITIES.register("sunflower_star",
+        () -> EntityType.Builder.of(SunflowerStar::new, MobCategory.WATER_AMBIENT).sized(0.95F, 0.2F).build("sunflower_star"));
+    static final DeferredItem<DeferredSpawnEggItem> SUNFLOWER_STAR_EGG = ITEMS.register("sunflower_star_spawn_egg",
+        () -> new DeferredSpawnEggItem(SUNFLOWER_STAR, 0xB6622E, 0x84523E, new Item.Properties()));
     public static final DeferredHolder<EntityType<?>, EntityType<SandDollar>> SAND_DOLLAR = ENTITIES.register("sand_dollar",
         () -> EntityType.Builder.of(SandDollar::new, MobCategory.WATER_AMBIENT).sized(0.6F, 0.15F).build("sand_dollar"));
     static final DeferredItem<DeferredSpawnEggItem> SAND_DOLLAR_EGG = ITEMS.register("sand_dollar_spawn_egg",
@@ -327,8 +331,11 @@ public class GuitarfishMod {
         WildSpawns.init();
         FloatFish.init();
         StayIn.init();
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GlassRefresh::load);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GlassRefresh::tick);
         Resize.register();
         NewFish.register(bus);
+        StunStick.register(bus);
         ENTITIES.register(bus);
         Placards.register(bus);
         TankBlocks.register(bus);
@@ -465,6 +472,7 @@ public class GuitarfishMod {
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(BICHIR.get(), Guitarfish.createAttributes().build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(CHITON.get(), Guitarfish.createAttributes().build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(BLUE_GLAUCUS.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(SUNFLOWER_STAR.get(), Guitarfish.createAttributes().build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(SAND_DOLLAR.get(), Guitarfish.createAttributes().build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(BLEACHED_SAND_DOLLAR.get(), Guitarfish.createAttributes().build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(RED_FROGFISH.get(), Guitarfish.createAttributes().build()));
@@ -492,72 +500,13 @@ public class GuitarfishMod {
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(GOLDEN_GIBBON.get(), ZooAnimal.createAttributes(0.2D).build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(LITTLE_BLUE_PENGUIN.get(), ZooAnimal.createAttributes(0.14D).build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(GIANT_SEA_BASS.get(), Guitarfish.createAttributes().build()));
+        ModTab.register(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(HybridVariants::recolour);
+        bus.addListener(StarfishPack::add);
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
-                e.accept(GUITARFISH_EGG.get());
-                e.accept(BOWMOUTH_EGG.get());
-                e.accept(ALLIGATOR_GAR_EGG.get());
-                e.accept(SAWFISH_EGG.get());
-                e.accept(GOLIATH_GROUPER_EGG.get());
-                e.accept(GIANT_SEA_BASS_EGG.get());
-                e.accept(BAT_RAY_EGG.get());
-                e.accept(ARCHERFISH_EGG.get());
-                e.accept(LITTLE_BLUE_PENGUIN_EGG.get());
-                e.accept(ORANGUTAN_MALE_EGG.get());
-                e.accept(ORANGUTAN_FEMALE_EGG.get());
-                e.accept(ORANGUTAN_BABY_EGG.get());
-                e.accept(CHIMPANZEE_EGG.get());
-                e.accept(CHIMPANZEE_BABY_EGG.get());
-                e.accept(LEMUR_EGG.get());
-                e.accept(GIBBON_EGG.get());
-                e.accept(BLACK_GIBBON_EGG.get());
-                e.accept(BROWN_GIBBON_EGG.get());
-                e.accept(GOLDEN_GIBBON_EGG.get());
-                e.accept(GILA_MONSTER_EGG.get());
-                e.accept(MOSSY_CHITON_EGG.get());
-                e.accept(BLACK_CHITON_EGG.get());
-                e.accept(PURPLE_CHITON_EGG.get());
-                e.accept(BLUE_CHITON_EGG.get());
-                e.accept(GREEN_CHITON_EGG.get());
-                e.accept(PORCUPINEFISH_EGG.get());
-                e.accept(CONGER_EEL_EGG.get());
-                e.accept(ZEBRA_SHARK_EGG.get());
-                e.accept(WOBBEGONG_EGG.get());
-                e.accept(WHITE_FROGFISH_EGG.get());
-                e.accept(YELLOW_FROGFISH_EGG.get());
-                e.accept(RED_FROGFISH_EGG.get());
-                e.accept(BLEACHED_SAND_DOLLAR_EGG.get());
-                e.accept(SAND_DOLLAR_EGG.get());
-                e.accept(BLUE_GLAUCUS_EGG.get());
-                e.accept(CHITON_EGG.get());
-                e.accept(BICHIR_EGG.get());
                 e.accept(Placards.PLACARD_ITEM.get());
                 e.accept(Placards.WIDE_PLACARD_ITEM.get());
-                e.accept(STURGEON_EGG.get());
-                e.accept(WHALEFISH_EGG.get());
-                e.accept(TARPON_EGG.get());
-                e.accept(AMBERJACK_EGG.get());
-                e.accept(COBIA_EGG.get());
-                e.accept(WELS_CATFISH_EGG.get());
-                e.accept(SIPHONOPHORE_EGG.get());
-                e.accept(GIANT_SIPHONOPHORE_EGG.get());
-                e.accept(PYROSOME_EGG.get());
-                e.accept(SALP_EGG.get());
-                e.accept(COLOSSAL_SIPHONOPHORE_EGG.get());
-                e.accept(ELECTRIC_EEL_EGG.get());
-                e.accept(PADDLEFISH_EGG.get());
-                e.accept(NURSE_SHARK_EGG.get());
-                e.accept(PORT_JACKSON_EGG.get());
-                e.accept(HORN_SHARK_EGG.get());
-                e.accept(BELUGA_EGG.get());
-                e.accept(NARWHAL_EGG.get());
-                e.accept(SWELLSHARK_EGG.get());
-                e.accept(BAMBOO_SHARK_EGG.get());
-                e.accept(EPAULETTE_SHARK_EGG.get());
-                e.accept(LUMPSUCKER_EGG.get());
-                e.accept(TRUMPETFISH_EGG.get());
-                e.accept(PIPEFISH_EGG.get());
-                e.accept(COWNOSE_RAY_EGG.get());
             }
         });
     }

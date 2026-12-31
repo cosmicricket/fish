@@ -1,1 +1,1443 @@
-{"multipart": [{"when": {"north": "true"}, "apply": {"model": "guitarfish:block/framed_glass_glass"}}, {"when": {"north": "true", "up": "false"}, "apply": {"model": "guitarfish:block/framed_glass_top"}}, {"when": {"north": "true", "down": "false"}, "apply": {"model": "guitarfish:block/framed_glass_bottom"}}, {"when": {"north": "true", "east": "true"}, "apply": {"model": "guitarfish:block/framed_glass_post"}}, {"when": {"east": "true"}, "apply": {"model": "guitarfish:block/framed_glass_glass", "y": 90}}, {"when": {"east": "true", "up": "false"}, "apply": {"model": "guitarfish:block/framed_glass_top", "y": 90}}, {"when": {"east": "true", "down": "false"}, "apply": {"model": "guitarfish:block/framed_glass_bottom", "y": 90}}, {"when": {"east": "true", "south": "true"}, "apply": {"model": "guitarfish:block/framed_glass_post", "y": 90}}, {"when": {"south": "true"}, "apply": {"model": "guitarfish:block/framed_glass_glass", "y": 180}}, {"when": {"south": "true", "up": "false"}, "apply": {"model": "guitarfish:block/framed_glass_top", "y": 180}}, {"when": {"south": "true", "down": "false"}, "apply": {"model": "guitarfish:block/framed_glass_bottom", "y": 180}}, {"when": {"south": "true", "west": "true"}, "apply": {"model": "guitarfish:block/framed_glass_post", "y": 180}}, {"when": {"west": "true"}, "apply": {"model": "guitarfish:block/framed_glass_glass", "y": 270}}, {"when": {"west": "true", "up": "false"}, "apply": {"model": "guitarfish:block/framed_glass_top", "y": 270}}, {"when": {"west": "true", "down": "false"}, "apply": {"model": "guitarfish:block/framed_glass_bottom", "y": 270}}, {"when": {"west": "true", "north": "true"}, "apply": {"model": "guitarfish:block/framed_glass_post", "y": 270}}, {"when": {"tint": "1"}, "apply": {"model": "guitarfish:block/crystal_beach_water"}}, {"when": {"tint": "2"}, "apply": {"model": "guitarfish:block/white_sand_lagoon_water"}}, {"when": {"tint": "3"}, "apply": {"model": "guitarfish:block/caribbean_aqua_water"}}, {"when": {"tint": "4"}, "apply": {"model": "guitarfish:block/atoll_turquoise_water"}}, {"when": {"tint": "5"}, "apply": {"model": "guitarfish:block/coral_reef_water"}}, {"when": {"tint": "6"}, "apply": {"model": "guitarfish:block/great_barrier_blue_water"}}, {"when": {"tint": "7"}, "apply": {"model": "guitarfish:block/red_sea_water"}}, {"when": {"tint": "8"}, "apply": {"model": "guitarfish:block/coral_triangle_water"}}, {"when": {"tint": "9"}, "apply": {"model": "guitarfish:block/open_ocean_water"}}, {"when": {"tint": "10"}, "apply": {"model": "guitarfish:block/pelagic_blue_water"}}, {"when": {"tint": "11"}, "apply": {"model": "guitarfish:block/deep_ocean_water"}}, {"when": {"tint": "12"}, "apply": {"model": "guitarfish:block/twilight_zone_water"}}, {"when": {"tint": "13"}, "apply": {"model": "guitarfish:block/abyss_water"}}, {"when": {"tint": "14"}, "apply": {"model": "guitarfish:block/cold_pacific_water"}}, {"when": {"tint": "15"}, "apply": {"model": "guitarfish:block/kelp_forest_water"}}, {"when": {"tint": "16"}, "apply": {"model": "guitarfish:block/north_atlantic_water"}}, {"when": {"tint": "17"}, "apply": {"model": "guitarfish:block/rocky_tide_pool_water"}}, {"when": {"tint": "18"}, "apply": {"model": "guitarfish:block/arctic_ice_water"}}, {"when": {"tint": "19"}, "apply": {"model": "guitarfish:block/glacier_melt_water"}}, {"when": {"tint": "20"}, "apply": {"model": "guitarfish:block/seagrass_bed_water"}}, {"when": {"tint": "21"}, "apply": {"model": "guitarfish:block/harbour_water"}}, {"when": {"tint": "22"}, "apply": {"model": "guitarfish:block/mangrove_tea_water"}}, {"when": {"tint": "23"}, "apply": {"model": "guitarfish:block/estuary_water"}}, {"when": {"tint": "24"}, "apply": {"model": "guitarfish:block/mountain_stream_water"}}, {"when": {"tint": "25"}, "apply": {"model": "guitarfish:block/clear_spring_water"}}, {"when": {"tint": "26"}, "apply": {"model": "guitarfish:block/clear_lake_water"}}, {"when": {"tint": "27"}, "apply": {"model": "guitarfish:block/pond_green_water"}}, {"when": {"tint": "28"}, "apply": {"model": "guitarfish:block/amazon_blackwater_water"}}, {"when": {"tint": "29"}, "apply": {"model": "guitarfish:block/amazon_whitewater_water"}}, {"when": {"tint": "30"}, "apply": {"model": "guitarfish:block/silty_river_water"}}, {"when": {"tint": "31"}, "apply": {"model": "guitarfish:block/swamp_olive_water"}}, {"when": {"tint": "32"}, "apply": {"model": "guitarfish:block/moon_jelly_blue_water"}}, {"when": {"tint": "33"}, "apply": {"model": "guitarfish:block/night_tank_water"}}]}
+{
+ "multipart": [
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_glass"
+   }
+  },
+  {
+   "when": {
+    "north": "true",
+    "up": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_top"
+   }
+  },
+  {
+   "when": {
+    "north": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_bottom"
+   }
+  },
+  {
+   "when": {
+    "north": "true",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_post"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_glass",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "true",
+    "up": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_top",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_bottom",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "true",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_post",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_glass",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "true",
+    "up": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_top",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_bottom",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "true",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_post",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_glass",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "true",
+    "up": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_top",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "true",
+    "down": "false"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_bottom",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "true",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/framed_glass_post",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "1",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/crystal_beach_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "1",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/crystal_beach_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "1",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/crystal_beach_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "1",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/crystal_beach_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "2",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/white_sand_lagoon_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "2",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/white_sand_lagoon_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "2",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/white_sand_lagoon_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "2",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/white_sand_lagoon_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "3",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/caribbean_aqua_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "3",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/caribbean_aqua_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "3",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/caribbean_aqua_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "3",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/caribbean_aqua_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "4",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/atoll_turquoise_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "4",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/atoll_turquoise_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "4",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/atoll_turquoise_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "4",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/atoll_turquoise_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "5",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/coral_reef_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "5",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/coral_reef_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "5",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/coral_reef_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "5",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/coral_reef_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "6",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/great_barrier_blue_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "6",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/great_barrier_blue_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "6",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/great_barrier_blue_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "6",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/great_barrier_blue_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "7",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/red_sea_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "7",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/red_sea_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "7",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/red_sea_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "7",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/red_sea_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "8",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/coral_triangle_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "8",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/coral_triangle_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "8",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/coral_triangle_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "8",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/coral_triangle_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "9",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/open_ocean_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "9",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/open_ocean_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "9",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/open_ocean_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "9",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/open_ocean_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "10",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/pelagic_blue_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "10",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/pelagic_blue_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "10",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/pelagic_blue_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "10",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/pelagic_blue_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "11",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/deep_ocean_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "11",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/deep_ocean_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "11",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/deep_ocean_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "11",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/deep_ocean_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "12",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/twilight_zone_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "12",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/twilight_zone_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "12",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/twilight_zone_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "12",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/twilight_zone_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "13",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/abyss_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "13",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/abyss_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "13",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/abyss_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "13",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/abyss_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "14",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/cold_pacific_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "14",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/cold_pacific_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "14",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/cold_pacific_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "14",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/cold_pacific_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "15",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/kelp_forest_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "15",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/kelp_forest_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "15",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/kelp_forest_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "15",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/kelp_forest_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "16",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/north_atlantic_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "16",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/north_atlantic_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "16",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/north_atlantic_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "16",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/north_atlantic_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "17",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/rocky_tide_pool_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "17",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/rocky_tide_pool_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "17",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/rocky_tide_pool_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "17",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/rocky_tide_pool_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "18",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/arctic_ice_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "18",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/arctic_ice_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "18",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/arctic_ice_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "18",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/arctic_ice_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "19",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/glacier_melt_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "19",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/glacier_melt_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "19",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/glacier_melt_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "19",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/glacier_melt_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "20",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/seagrass_bed_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "20",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/seagrass_bed_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "20",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/seagrass_bed_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "20",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/seagrass_bed_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "21",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/harbour_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "21",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/harbour_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "21",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/harbour_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "21",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/harbour_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "22",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/mangrove_tea_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "22",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/mangrove_tea_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "22",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/mangrove_tea_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "22",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/mangrove_tea_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "23",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/estuary_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "23",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/estuary_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "23",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/estuary_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "23",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/estuary_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "24",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/mountain_stream_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "24",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/mountain_stream_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "24",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/mountain_stream_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "24",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/mountain_stream_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "25",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/clear_spring_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "25",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/clear_spring_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "25",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/clear_spring_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "25",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/clear_spring_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "26",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/clear_lake_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "26",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/clear_lake_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "26",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/clear_lake_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "26",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/clear_lake_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "27",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/pond_green_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "27",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/pond_green_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "27",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/pond_green_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "27",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/pond_green_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "28",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/amazon_blackwater_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "28",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/amazon_blackwater_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "28",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/amazon_blackwater_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "28",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/amazon_blackwater_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "29",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/amazon_whitewater_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "29",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/amazon_whitewater_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "29",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/amazon_whitewater_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "29",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/amazon_whitewater_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "30",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/silty_river_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "30",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/silty_river_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "30",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/silty_river_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "30",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/silty_river_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "31",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/swamp_olive_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "31",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/swamp_olive_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "31",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/swamp_olive_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "31",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/swamp_olive_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "32",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/moon_jelly_blue_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "32",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/moon_jelly_blue_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "32",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/moon_jelly_blue_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "32",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/moon_jelly_blue_water_wall",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "tint": "33",
+    "north": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/night_tank_water_wall"
+   }
+  },
+  {
+   "when": {
+    "tint": "33",
+    "east": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/night_tank_water_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "tint": "33",
+    "south": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/night_tank_water_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "tint": "33",
+    "west": "true"
+   },
+   "apply": {
+    "model": "guitarfish:block/night_tank_water_wall",
+    "y": 270
+   }
+  }
+ ]
+}

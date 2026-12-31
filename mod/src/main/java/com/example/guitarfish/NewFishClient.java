@@ -60,6 +60,7 @@ public class NewFishClient {
             case "grayling" -> new GraylingModel(context.bakeLayer(layer("Grayling")));
             case "sea_trout" -> new SalmonidModel(context.bakeLayer(layer("Salmonid")));
             case "golden_dorado" -> new SalmonidModel(context.bakeLayer(layer("Salmonid")), true);
+            case "brycon_hilarii" -> new SalmonidModel(context.bakeLayer(layer("Salmonid")), true);
             case "atlantic_cod" -> new CodFishModel(context.bakeLayer(layer("CodFish")));
             case "haddock" -> new CodFishModel(context.bakeLayer(layer("CodFish")));
             case "pollock" -> new CodFishModel(context.bakeLayer(layer("CodFish")));

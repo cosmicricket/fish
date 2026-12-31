@@ -33,8 +33,9 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
     // on while there is no more glass above, draws the thin top edge
     public static final BooleanProperty RIM = BooleanProperty.create("rim");
 
-    // on while there is no more glass below, draws the bottom edge
-    public static final BooleanProperty BASE = BooleanProperty.create("base");
+    // on where a wall stops or turns, seen from inside the space looking at it: draws the side edge
+    public static final BooleanProperty LEFT = BooleanProperty.create("left");
+    public static final BooleanProperty RIGHT = BooleanProperty.create("right");
 
     // 0 is plain water, anything else is one of the dye colours held behind the glass
     public static final IntegerProperty TINT = IntegerProperty.create("tint", 0, WaterColors.TINT.length);
@@ -43,12 +44,12 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
         super(properties);
         BlockState state = stateDefinition.any().setValue(BlockStateProperties.WATERLOGGED, false);
         for (BooleanProperty side : SIDES.values()) state = state.setValue(side, false);
-        registerDefaultState(state.setValue(RIM, true).setValue(BASE, false).setValue(TINT, 0));
+        registerDefaultState(state.setValue(RIM, true).setValue(LEFT, false).setValue(RIGHT, false).setValue(TINT, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.WATERLOGGED, RIM, BASE, TINT);
+        builder.add(BlockStateProperties.WATERLOGGED, RIM, LEFT, RIGHT, TINT);
         PipeBlock.PROPERTY_BY_DIRECTION.values().forEach(builder::add);
     }
 
@@ -63,8 +64,8 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
         }
         if (Sides.doubled(context, side(context))) return null;
         state = state.setValue(SIDES.get(side(context)), true).setValue(RIM, !(above.getBlock() instanceof ThinGlassBlock));
-        state = state.setValue(BASE, !(context.getLevel().getBlockState(context.getClickedPos().below()).getBlock() instanceof ThinGlassBlock));
-        return turns() ? Sides.corner(state, context.getLevel(), context.getClickedPos()) : state;
+        if (turns()) state = Sides.corner(state, context.getLevel(), context.getClickedPos());
+        return edges(state, context.getLevel(), context.getClickedPos());
     }
 
     protected Direction side(BlockPlaceContext context) { return Sides.pick(context); }
@@ -130,6 +131,39 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
         }
     }
 
+    static BlockState edges(BlockState state, BlockGetter level, BlockPos pos) {
+        boolean left = false, right = false;
+        for (Direction wall : Direction.Plane.HORIZONTAL) {
+            if (!state.getValue(SIDES.get(wall))) continue;
+            left |= ends(state, level, pos, wall, wall.getCounterClockWise());
+            right |= ends(state, level, pos, wall, wall.getClockWise());
+        }
+        return state.setValue(LEFT, left).setValue(RIGHT, right);
+    }
+
+    private static boolean ends(BlockState state, BlockGetter level, BlockPos pos, Direction wall, Direction way) {
+        if (state.getValue(SIDES.get(way))) return false;      // the corner already has its own edge
+        BlockState next = level.getBlockState(pos.relative(way));
+        return !((next.getBlock() instanceof ThinGlassBlock || next.getBlock() instanceof FramedGlassBlock)
+                && next.getValue(SIDES.get(wall)));
+    }
+
+    // brings glass placed before an update up to date
+    static void refresh(ServerLevel level, BlockPos pos) {
+        BlockState old = level.getBlockState(pos);
+        if (!(old.getBlock() instanceof ThinGlassBlock glass)) return;
+        BlockState state = glass.turns() ? Sides.corner(old, level, pos) : old;
+        state = state.setValue(RIM, !(level.getBlockState(pos.above()).getBlock() instanceof ThinGlassBlock));
+        state = edges(state, level, pos);
+        if (state != old) level.setBlock(pos, state, 2 | 16);
+    }
+
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) { return true; }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) { refresh(level, pos); }
+
     protected boolean holdsWater() { return true; }
 
     // whether it closes corners by itself
@@ -150,9 +184,8 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
             BlockPos pos, BlockPos nextPos) {
         if (holdsWater()) level.scheduleTick(pos, this, 2);
         if (turns()) state = Sides.corner(state, level, pos);
-        if (side == Direction.DOWN) state = state.setValue(BASE, !(next.getBlock() instanceof ThinGlassBlock));
         if (side == Direction.UP) state = state.setValue(RIM, !(next.getBlock() instanceof ThinGlassBlock));
-        return state;
+        return edges(state, level, pos);
     }
 
     @Override

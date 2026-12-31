@@ -1,0 +1,44 @@
+package com.example.guitarfish;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.AbstractFish;
+
+// Fish from Tide and Hybrid Aquatic keep their own behaviour, just travelling slower in water.
+public class Calm {
+    // the smallest are slowed the most, since at the same speed they look far busier than a big fish
+    private static final String[] TINY = { "tetra", "danio", "guppy", "neonfish", "tiger_barb", "betta", "shiner",
+            "anchovy", "corydora", "pupfish", "minnow", "seahorse", "damselfish" };
+    private static final String[] BIG = { "tuna", "shark", "marlin", "sailfish", "swordfish", "arapaima", "manta",
+            "sturgeon", "barracuda", "oarfish", "ocean_sunfish", "mahi" };
+    private static final String[] SMALL = { "piranha", "clownfish", "bluegill", "goldfish", "discus", "cichlid",
+            "gourami", "surgeonfish", "herring", "crappie", "perch", "angelfish", "butterflyfish", "darter", "boxfish",
+            "blowfish", "hatchetfish" };
+
+    // how much of each step this kind actually covers
+    public static double pace(Entity entity) {
+        String name = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath();
+        if (named(name, TINY)) return 0.40D;
+        if (named(name, BIG)) return 1.0D;
+        if (named(name, SMALL)) return 0.60D;
+        return 0.75D;
+    }
+
+    private static boolean named(String name, String[] words) {
+        for (String word : words) {
+            if (name.contains(word)) return true;
+        }
+        return false;
+    }
+
+    public static boolean slows(Entity entity) {
+        String mod = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getNamespace();
+        if (!mod.equals("tide") && !mod.equals("hybrid_aquatic")) return false;
+        if (entity instanceof AbstractFish) return true;
+        for (Class<?> c = entity.getClass(); c != null; c = c.getSuperclass()) {
+            String name = c.getSimpleName();
+            if (name.equals("BaseFishEntity") || name.equals("BaseSchoolingFishEntity") || name.equals("BaseSharkEntity")) return true;
+        }
+        return false;
+    }
+}

@@ -45,7 +45,7 @@ class Body {
             case "cownose_ray" -> new float[] { 0.38F, 1.05F, 0.36F };
             case "electric_eel" -> new float[] { 0.61F, 1.57F, 0.09F };
             case "paddlefish" -> new float[] { 1.47F, 1.51F, 0.15F };
-            case "wels_catfish" -> new float[] { 1.56F, 2.65F, 0.52F };
+            case "wels_catfish" -> new float[] { 1.14F, 1.93F, 0.38F };
             case "colossal_siphonophore", "pyrosome" -> new float[] { 0.30F, 0.30F, 0.30F };
             case "salp" -> new float[] { 0.45F, 0.45F, 0.25F };
             case "siphonophore" -> new float[] { 0.30F, 0.30F, 0.30F };
@@ -63,6 +63,7 @@ class Body {
             case "green_chiton" -> new float[] { 0.28F, 0.28F, 0.12F };
             case "chiton" -> new float[] { 0.28F, 0.28F, 0.10F };
             case "blue_glaucus" -> new float[] { 0.19F, 0.23F, 0.10F };
+            case "sunflower_star" -> new float[] { 0.54F, 0.54F, 0.20F };
             case "sand_dollar" -> new float[] { 0.31F, 0.31F, 0.20F };
             case "bleached_sand_dollar" -> new float[] { 0.31F, 0.31F, 0.20F };
             case "red_frogfish" -> new float[] { 0.34F, 0.46F, 0.17F };
@@ -78,14 +79,15 @@ class Body {
             case "coho_salmon" -> new float[] { 0.72F, 0.91F, 0.19F };
             case "chinook_salmon" -> new float[] { 0.82F, 1.05F, 0.22F };
             case "atlantic_salmon" -> new float[] { 0.78F, 1.00F, 0.21F };
-            case "rainbow_trout" -> new float[] { 0.31F, 0.39F, 0.08F };
+            case "rainbow_trout" -> new float[] { 0.35F, 0.44F, 0.09F };
             case "steelhead" -> new float[] { 0.44F, 0.56F, 0.12F };
             case "cutthroat_trout" -> new float[] { 0.15F, 0.20F, 0.04F };
             case "lake_trout" -> new float[] { 0.44F, 0.56F, 0.12F };
             case "arctic_char" -> new float[] { 0.22F, 0.28F, 0.06F };
             case "grayling" -> new float[] { 0.41F, 0.52F, 0.10F };
             case "sea_trout" -> new float[] { 0.66F, 0.84F, 0.17F };
-            case "golden_dorado" -> new float[] { 0.76F, 0.96F, 0.20F };
+            case "brycon_hilarii" -> new float[] { 0.50F, 0.63F, 0.13F };
+            case "golden_dorado" -> new float[] { 0.62F, 0.79F, 0.16F };
             case "atlantic_cod" -> new float[] { 0.52F, 0.79F, 0.21F };
             case "haddock" -> new float[] { 0.41F, 0.62F, 0.17F };
             case "pollock" -> new float[] { 0.47F, 0.70F, 0.19F };

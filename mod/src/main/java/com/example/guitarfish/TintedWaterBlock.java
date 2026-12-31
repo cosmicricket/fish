@@ -50,7 +50,7 @@ public class TintedWaterBlock extends Block {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+    protected RenderShape getRenderShape(BlockState state) { return RenderShape.INVISIBLE; }
 
     @Override
     protected boolean skipRendering(BlockState state, BlockState next, Direction side) { return WaterColors.of(next) == tint || WaterColors.decor(next); }

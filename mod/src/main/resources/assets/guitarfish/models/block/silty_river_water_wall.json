@@ -1,0 +1,1 @@
+{"render_type": "minecraft:translucent", "ambientocclusion": false, "textures": {"t": "guitarfish:block/silty_river_water", "particle": "guitarfish:block/silty_river_water"}, "elements": [{"from": [0, 0, 0.45], "to": [16, 15.98, 0.45], "shade": false, "faces": {"north": {"texture": "#t"}}}]}
