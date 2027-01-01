@@ -62,18 +62,6 @@ public class BowmouthModel extends HierarchicalModel<Bowmouth> {
         body.addOrReplaceChild("p15",
             CubeListBuilder.create().texOffs(134, 13).addBox(-5.000F, -0.500F, -2.000F, 10.000F, 1.000F, 4.000F, new CubeDeformation(0.000F, 0.000F, 0.000F)),
             PartPose.offsetAndRotation(-4.178F, 0.600F, 5.408F, 0.0000F, 0.6500F, 0.0000F));
-        body.addOrReplaceChild("p19",
-            CubeListBuilder.create().texOffs(204, 13).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.350F, 0.000F, 0.000F)),
-            PartPose.offsetAndRotation(5.150F, -1.700F, -9.900F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p20",
-            CubeListBuilder.create().texOffs(209, 13).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.350F, 0.000F, 0.000F)),
-            PartPose.offsetAndRotation(5.150F, -1.700F, -8.900F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p21",
-            CubeListBuilder.create().texOffs(214, 13).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.350F, 0.000F, 0.000F)),
-            PartPose.offsetAndRotation(-5.150F, -1.700F, -9.900F, 0.0000F, -0.0000F, 0.0000F));
-        body.addOrReplaceChild("p22",
-            CubeListBuilder.create().texOffs(219, 13).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.350F, 0.000F, 0.000F)),
-            PartPose.offsetAndRotation(-5.150F, -1.700F, -8.900F, 0.0000F, -0.0000F, 0.0000F));
         tail1.addOrReplaceChild("p9",
             CubeListBuilder.create().texOffs(197, 0).addBox(-3.500F, -2.500F, -3.000F, 7.000F, 5.000F, 6.000F, new CubeDeformation(0.000F, 0.000F, 0.000F)),
             PartPose.offsetAndRotation(0.000F, -1.500F, 3.000F, 0.0000F, -0.0000F, 0.0000F));

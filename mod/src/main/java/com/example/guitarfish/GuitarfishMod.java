@@ -28,7 +28,7 @@ public class GuitarfishMod {
         () -> new DeferredSpawnEggItem(GUITARFISH, 0xA68A5E, 0x645034, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Bowmouth>> BOWMOUTH = ENTITIES.register("bowmouth",
-        () -> EntityType.Builder.of(Bowmouth::new, MobCategory.WATER_AMBIENT).sized(0.72F, 0.45F).build("bowmouth"));
+        () -> EntityType.Builder.of(Bowmouth::new, MobCategory.WATER_AMBIENT).sized(0.61F, 0.38F).build("bowmouth"));
     static final DeferredItem<DeferredSpawnEggItem> BOWMOUTH_EGG = ITEMS.register("bowmouth_spawn_egg",
         () -> new DeferredSpawnEggItem(BOWMOUTH, 0x4E3B31, 0xCCC4BA, new Item.Properties()));
 
@@ -41,6 +41,16 @@ public class GuitarfishMod {
         () -> EntityType.Builder.of(Sawfish::new, MobCategory.WATER_AMBIENT).sized(1.2F, 0.5F).build("sawfish"));
     static final DeferredItem<DeferredSpawnEggItem> SAWFISH_EGG = ITEMS.register("sawfish_spawn_egg",
         () -> new DeferredSpawnEggItem(SAWFISH, 0x80765E, 0xE2D6B0, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Sawfish>> BLUE_SAWFISH = ENTITIES.register("blue_sawfish",
+        () -> EntityType.Builder.<Sawfish>of(Sawfish::new, MobCategory.WATER_AMBIENT).sized(1.2F, 0.5F).build("blue_sawfish"));
+    static final DeferredItem<DeferredSpawnEggItem> BLUE_SAWFISH_EGG = ITEMS.register("blue_sawfish_spawn_egg",
+        () -> new DeferredSpawnEggItem(BLUE_SAWFISH, 0x3E4A5A, 0xE2E0D6, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<Sawfish>> BLUE_SAWFISH = ENTITIES.register("blue_sawfish",
+        () -> EntityType.Builder.<Sawfish>of(Sawfish::new, MobCategory.WATER_AMBIENT).sized(1.2F, 0.5F).build("blue_sawfish"));
+    static final DeferredItem<DeferredSpawnEggItem> BLUE_SAWFISH_EGG = ITEMS.register("blue_sawfish_spawn_egg",
+        () -> new DeferredSpawnEggItem(BLUE_SAWFISH, 0x3E4A5A, 0xE2E0D6, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<GoliathGrouper>> GOLIATH_GROUPER = ENTITIES.register("goliath_grouper",
         () -> EntityType.Builder.of(GoliathGrouper::new, MobCategory.WATER_AMBIENT).sized(1.23F, 0.99F).build("goliath_grouper"));
@@ -60,7 +70,7 @@ public class GuitarfishMod {
     public static final DeferredHolder<EntityType<?>, EntityType<NurseShark>> NURSE_SHARK = ENTITIES.register("nurse_shark",
         () -> EntityType.Builder.of(NurseShark::new, MobCategory.WATER_AMBIENT).sized(0.97F, 0.48F).build("nurse_shark"));
     static final DeferredItem<DeferredSpawnEggItem> NURSE_SHARK_EGG = ITEMS.register("nurse_shark_spawn_egg",
-        () -> new DeferredSpawnEggItem(NURSE_SHARK, 0x8E735A, 0x5A4636, new Item.Properties()));
+        () -> new DeferredSpawnEggItem(NURSE_SHARK, 0x94785A, 0x6C5440, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<PortJackson>> PORT_JACKSON = ENTITIES.register("port_jackson_shark",
         () -> EntityType.Builder.of(PortJackson::new, MobCategory.WATER_AMBIENT).sized(0.6F, 0.35F).build("port_jackson_shark"));
@@ -225,7 +235,27 @@ public class GuitarfishMod {
     public static final DeferredHolder<EntityType<?>, EntityType<ZebraShark>> ZEBRA_SHARK = ENTITIES.register("zebra_shark",
         () -> EntityType.Builder.of(ZebraShark::new, MobCategory.WATER_AMBIENT).sized(0.94F, 0.43F).build("zebra_shark"));
     static final DeferredItem<DeferredSpawnEggItem> ZEBRA_SHARK_EGG = ITEMS.register("zebra_shark_spawn_egg",
-        () -> new DeferredSpawnEggItem(ZEBRA_SHARK, 0xC4AA8E, 0x3A2A22, new Item.Properties()));
+        () -> new DeferredSpawnEggItem(ZEBRA_SHARK, 0xC8AA74, 0x48321E, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<WhitetipReefShark>> WHITETIP_REEF_SHARK = ENTITIES.register("whitetip_reef_shark",
+        () -> EntityType.Builder.of(WhitetipReefShark::new, MobCategory.WATER_AMBIENT).sized(0.94F, 0.45F).build("whitetip_reef_shark"));
+    static final DeferredItem<DeferredSpawnEggItem> WHITETIP_REEF_SHARK_EGG = ITEMS.register("whitetip_reef_shark_spawn_egg",
+        () -> new DeferredSpawnEggItem(WHITETIP_REEF_SHARK, 0x697787, 0xE6E8E4, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SevengillShark>> SEVENGILL_SHARK = ENTITIES.register("sevengill_shark",
+        () -> EntityType.Builder.of(SevengillShark::new, MobCategory.WATER_AMBIENT).sized(1.02F, 0.49F).build("sevengill_shark"));
+    static final DeferredItem<DeferredSpawnEggItem> SEVENGILL_SHARK_EGG = ITEMS.register("sevengill_shark_spawn_egg",
+        () -> new DeferredSpawnEggItem(SEVENGILL_SHARK, 0x848A90, 0xCCCCCA, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SandTigerShark>> SAND_TIGER_SHARK = ENTITIES.register("sand_tiger_shark",
+        () -> EntityType.Builder.of(SandTigerShark::new, MobCategory.WATER_AMBIENT).sized(1.19F, 0.57F).build("sand_tiger_shark"));
+    static final DeferredItem<DeferredSpawnEggItem> SAND_TIGER_SHARK_EGG = ITEMS.register("sand_tiger_shark_spawn_egg",
+        () -> new DeferredSpawnEggItem(SAND_TIGER_SHARK, 0x6A5646, 0xCEC6B8, new Item.Properties()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LemonShark>> LEMON_SHARK = ENTITIES.register("lemon_shark",
+        () -> EntityType.Builder.of(LemonShark::new, MobCategory.WATER_AMBIENT).sized(1.25F, 0.60F).build("lemon_shark"));
+    static final DeferredItem<DeferredSpawnEggItem> LEMON_SHARK_EGG = ITEMS.register("lemon_shark_spawn_egg",
+        () -> new DeferredSpawnEggItem(LEMON_SHARK, 0xB89E60, 0xE2D6AC, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<CongerEel>> CONGER_EEL = ENTITIES.register("conger_eel",
         () -> EntityType.Builder.of(CongerEel::new, MobCategory.WATER_AMBIENT).sized(0.74F, 0.37F).build("conger_eel"));
@@ -358,6 +388,7 @@ public class GuitarfishMod {
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
             RegisterSpawnPlacementsEvent.Operation.REPLACE));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(SAWFISH.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(BLUE_SAWFISH.get(), Guitarfish.createAttributes().build()));
         bus.addListener((RegisterSpawnPlacementsEvent e) -> e.register(SAWFISH.get(), SpawnPlacementTypes.IN_WATER,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
             RegisterSpawnPlacementsEvent.Operation.REPLACE));
@@ -484,6 +515,10 @@ public class GuitarfishMod {
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(WHITE_FROGFISH.get(), Guitarfish.createAttributes().build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(WOBBEGONG.get(), Guitarfish.createAttributes().build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(ZEBRA_SHARK.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(WHITETIP_REEF_SHARK.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(SEVENGILL_SHARK.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(SAND_TIGER_SHARK.get(), Guitarfish.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(LEMON_SHARK.get(), Guitarfish.createAttributes().build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(CONGER_EEL.get(), Guitarfish.createAttributes().build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(PORCUPINEFISH.get(), Guitarfish.createAttributes().build()));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(ORANGUTAN_MALE.get(), ZooAnimal.createAttributes(0.14D).build()));

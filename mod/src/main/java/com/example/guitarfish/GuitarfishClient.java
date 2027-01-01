@@ -106,6 +106,10 @@ public class GuitarfishClient {
     static final ModelLayerLocation WOBBEGONG = layer("wobbegong");
 
     static final ModelLayerLocation ZEBRA_SHARK = layer("zebra_shark");
+    static final ModelLayerLocation WHITETIP_REEF_SHARK = layer("whitetip_reef_shark");
+    static final ModelLayerLocation SEVENGILL_SHARK = layer("sevengill_shark");
+    static final ModelLayerLocation SAND_TIGER_SHARK = layer("sand_tiger_shark");
+    static final ModelLayerLocation LEMON_SHARK = layer("lemon_shark");
 
     static final ModelLayerLocation CONGER_EEL = layer("conger_eel");
 
@@ -130,6 +134,10 @@ public class GuitarfishClient {
         e.registerLayerDefinition(PORCUPINEFISH, PorcupinefishModel::createLayer);
         e.registerLayerDefinition(CONGER_EEL, CongerEelModel::createLayer);
         e.registerLayerDefinition(ZEBRA_SHARK, ZebraSharkModel::createLayer);
+        e.registerLayerDefinition(WHITETIP_REEF_SHARK, WhitetipReefSharkModel::createLayer);
+        e.registerLayerDefinition(SEVENGILL_SHARK, SevengillSharkModel::createLayer);
+        e.registerLayerDefinition(SAND_TIGER_SHARK, SandTigerSharkModel::createLayer);
+        e.registerLayerDefinition(LEMON_SHARK, LemonSharkModel::createLayer);
         e.registerLayerDefinition(WOBBEGONG, WobbegongModel::createLayer);
         e.registerLayerDefinition(RED_FROGFISH, FrogfishModel::createLayer);
         e.registerLayerDefinition(SUNFLOWER_STAR, SunflowerStarModel::createLayer);
@@ -195,6 +203,8 @@ public class GuitarfishClient {
             c -> new FishRenderer<>(c, new AlligatorGarModel(c.bakeLayer(ALLIGATOR_GAR)), 0.5F, "alligator_gar"));
         e.registerEntityRenderer(GuitarfishMod.SAWFISH.get(),
             c -> new FishRenderer<>(c, new SawfishModel(c.bakeLayer(SAWFISH)), 0.7F, "sawfish"));
+        e.registerEntityRenderer(GuitarfishMod.BLUE_SAWFISH.get(),
+            c -> new FishRenderer<>(c, new SawfishModel(c.bakeLayer(SAWFISH)), 0.7F, "blue_sawfish"));
         e.registerEntityRenderer(GuitarfishMod.GOLIATH_GROUPER.get(),
             c -> new FishRenderer<>(c, new GoliathGrouperModel(c.bakeLayer(GOLIATH_GROUPER)), 0.8F, "goliath_grouper"));
         e.registerEntityRenderer(GuitarfishMod.BAT_RAY.get(),
@@ -209,6 +219,14 @@ public class GuitarfishClient {
             c -> new FishRenderer<>(c, new CongerEelModel(c.bakeLayer(CONGER_EEL)), 0.4F, "conger_eel"));
         e.registerEntityRenderer(GuitarfishMod.ZEBRA_SHARK.get(),
             c -> new FishRenderer<>(c, new ZebraSharkModel(c.bakeLayer(ZEBRA_SHARK)), 0.7F, "zebra_shark"));
+        e.registerEntityRenderer(GuitarfishMod.WHITETIP_REEF_SHARK.get(),
+            c -> new FishRenderer<>(c, new WhitetipReefSharkModel(c.bakeLayer(WHITETIP_REEF_SHARK)), 0.7F, "whitetip_reef_shark"));
+        e.registerEntityRenderer(GuitarfishMod.SEVENGILL_SHARK.get(),
+            c -> new FishRenderer<>(c, new SevengillSharkModel(c.bakeLayer(SEVENGILL_SHARK)), 0.76F, "sevengill_shark"));
+        e.registerEntityRenderer(GuitarfishMod.SAND_TIGER_SHARK.get(),
+            c -> new FishRenderer<>(c, new SandTigerSharkModel(c.bakeLayer(SAND_TIGER_SHARK)), 0.88F, "sand_tiger_shark"));
+        e.registerEntityRenderer(GuitarfishMod.LEMON_SHARK.get(),
+            c -> new FishRenderer<>(c, new LemonSharkModel(c.bakeLayer(LEMON_SHARK)), 0.93F, "lemon_shark"));
         e.registerEntityRenderer(GuitarfishMod.WOBBEGONG.get(),
             c -> new FishRenderer<>(c, new WobbegongModel(c.bakeLayer(WOBBEGONG)), 0.6F, "wobbegong"));
         e.registerEntityRenderer(GuitarfishMod.WHITE_FROGFISH.get(),
@@ -336,6 +354,9 @@ public class GuitarfishClient {
 
         @Override
         protected void scale(T e, PoseStack pose, float partial) {
+            if (e instanceof LemonShark) pose.scale(1.333F, 1.333F, 1.333F);
+            if (e instanceof SandTigerShark) pose.scale(1.263F, 1.263F, 1.263F);
+            if (e instanceof SevengillShark) pose.scale(1.081F, 1.081F, 1.081F);
             if (e instanceof Bichir) pose.scale(0.42F, 0.42F, 0.42F);
             if (e instanceof Penguin) pose.scale(1.215F, 1.215F, 1.215F);
             if (e.getType() == GuitarfishMod.MOSSY_CHITON.get() || e.getType() == GuitarfishMod.BLACK_CHITON.get() || e.getType() == GuitarfishMod.PURPLE_CHITON.get() || e.getType() == GuitarfishMod.BLUE_CHITON.get() || e.getType() == GuitarfishMod.GREEN_CHITON.get()) pose.scale(0.5F, 0.5F, 0.5F);
@@ -356,14 +377,15 @@ public class GuitarfishClient {
             if (e instanceof Frogfish) pose.scale(0.79F, 0.79F, 0.79F);
             if (e instanceof GiantSeaBass) pose.scale(0.775F, 0.775F, 0.775F);
             if (e instanceof Wobbegong) pose.scale(0.719F, 0.719F, 0.719F);
-            if (e instanceof ZebraShark) pose.scale(0.725F, 0.725F, 0.725F);
+            if (e instanceof ZebraShark) pose.scale(1.05F, 1.05F, 1.05F);
             if (e instanceof CongerEel) pose.scale(0.389F, 0.389F, 0.389F);
             if (e instanceof Porcupinefish) pose.scale(0.82F, 0.82F, 0.82F);
             if (e instanceof GoliathGrouper) pose.scale(0.904F, 0.904F, 0.904F);
             if (e instanceof AlligatorGar) pose.scale(1.55F, 1.55F, 1.55F);
             if (e instanceof BatRay) pose.scale(0.6F, 0.6F, 0.6F);
             if (e instanceof Archerfish) pose.scale(0.44F, 0.44F, 0.44F);
-            if (e instanceof Bowmouth) pose.scale(0.65F, 0.65F, 0.65F);
+            if (e instanceof Bowmouth && !(e instanceof Sawfish)) pose.scale(0.55F, 0.55F, 0.55F);
+            if (e instanceof Sawfish) pose.scale(0.65F, 0.65F, 0.65F);
             if (e instanceof Sturgeon) pose.scale(0.65F, 0.65F, 0.65F);
             if (e instanceof Whalefish) pose.scale(0.36F, 0.36F, 0.36F);
             if (e instanceof Tarpon) pose.scale(1.046F, 1.046F, 1.046F);
@@ -372,7 +394,7 @@ public class GuitarfishClient {
             if (e instanceof WelsCatfish) pose.scale(0.823F, 0.785F, 0.598F);
             if (e instanceof ElectricEel) pose.scale(0.318F, 0.318F, 0.318F);
             if (e instanceof Paddlefish) pose.scale(0.56F, 0.56F, 0.56F);
-            if (e instanceof NurseShark) pose.scale(0.823F, 0.823F, 0.823F);
+            if (e instanceof NurseShark) pose.scale(1.05F, 1.05F, 1.05F);
             if (e instanceof EpauletteShark) pose.scale(0.653F, 0.653F, 0.653F);
             if (e instanceof BambooShark) pose.scale(0.653F, 0.653F, 0.653F);
             if (e instanceof Swellshark) pose.scale(0.769F, 0.769F, 0.769F);

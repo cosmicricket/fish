@@ -26,9 +26,10 @@ class Body {
     private static float[] normal(Entity e) {
         return switch (BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()) {
             case "guitarfish" -> new float[] { 1.44F, 1.69F, 0.41F };
-            case "bowmouth" -> new float[] { 0.65F, 0.73F, 0.20F };
+            case "bowmouth" -> new float[] { 0.55F, 0.62F, 0.17F };
             case "alligator_gar" -> new float[] { 1.26F, 1.26F, 0.15F };
             case "sawfish" -> new float[] { 2.12F, 1.88F, 0.38F };
+            case "blue_sawfish" -> new float[] { 2.12F, 1.88F, 0.38F };
             case "goliath_grouper" -> new float[] { 1.77F, 1.73F, 0.34F };
             case "bat_ray" -> new float[] { 0.38F, 1.05F, 0.36F };
             case "nurse_shark" -> new float[] { 1.10F, 1.69F, 0.24F };
@@ -71,6 +72,10 @@ class Body {
             case "white_frogfish" -> new float[] { 0.34F, 0.46F, 0.17F };
             case "wobbegong" -> new float[] { 1.16F, 1.23F, 0.28F };
             case "zebra_shark" -> new float[] { 1.27F, 1.53F, 0.19F };
+            case "whitetip_reef_shark" -> new float[] { 0.94F, 1.50F, 0.19F };
+            case "sevengill_shark" -> new float[] { 0.95F, 1.55F, 0.21F };
+            case "sand_tiger_shark" -> new float[] { 1.18F, 1.82F, 0.24F };
+            case "lemon_shark" -> new float[] { 1.08F, 1.92F, 0.25F };
             case "conger_eel" -> new float[] { 1.72F, 2.19F, 0.10F };
             case "porcupinefish" -> new float[] { 0.51F, 1.01F, 0.29F };
             case "giant_sea_bass" -> new float[] { 1.52F, 1.48F, 0.29F };

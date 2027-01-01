@@ -35,6 +35,10 @@ class Glide {
             case "giant_sea_bass" -> new Style(0.018F, 0.8F, 0.005F, 0.10F, 0.55F, 0.35F);
             case "nurse_shark" -> new Style(0.026F, 1.2F, 0.006F, 0.05F, 0.60F, 0.15F);
             case "zebra_shark" -> new Style(0.026F, 1.3F, 0.006F, 0.05F, 0.45F, 0.20F);
+            case "whitetip_reef_shark" -> new Style(0.028F, 1.4F, 0.006F, 0.05F, 0.60F, 0.20F);
+            case "sevengill_shark" -> new Style(0.024F, 1.1F, 0.005F, 0.05F, 0.45F, 0.20F);
+            case "sand_tiger_shark" -> new Style(0.022F, 1.1F, 0.005F, 0.05F, 0.45F, 0.15F);
+            case "lemon_shark" -> new Style(0.028F, 1.3F, 0.006F, 0.05F, 0.55F, 0.20F);
             case "sturgeon" -> new Style(0.025F, 1.0F, 0.006F, 0.08F, 0.40F, 0.10F);
             case "wels_catfish" -> new Style(0.016F, 0.9F, 0.004F, 0.05F, 0.35F, 0.40F);
             case "paddlefish" -> new Style(0.030F, 1.1F, 0.004F, 0.0F, 1.0F, 0.0F, Depth.UNDER);

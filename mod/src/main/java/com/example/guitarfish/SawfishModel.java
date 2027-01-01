@@ -59,15 +59,9 @@ public class SawfishModel extends HierarchicalModel<Bowmouth> {
         body.addOrReplaceChild("p17",
             CubeListBuilder.create().texOffs(41, 42).addBox(-2.000F, -1.000F, -8.000F, 4.000F, 2.000F, 16.000F, new CubeDeformation(-0.100F, -0.030F, -0.049F)),
             PartPose.offsetAndRotation(2.373F, 0.000F, -13.326F, 0.0000F, 0.2251F, 0.0000F));
-        body.addOrReplaceChild("p18",
-            CubeListBuilder.create().texOffs(82, 42).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.250F, -0.020F, -0.000F)),
-            PartPose.offsetAndRotation(-4.649F, -0.500F, -11.900F, -0.0000F, -0.2251F, 0.0000F));
         body.addOrReplaceChild("p19",
             CubeListBuilder.create().texOffs(87, 42).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.250F, -0.020F, -0.000F)),
             PartPose.offsetAndRotation(-4.878F, -0.500F, -10.900F, -0.0000F, -0.2251F, 0.0000F));
-        body.addOrReplaceChild("p20",
-            CubeListBuilder.create().texOffs(92, 42).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.250F, -0.020F, -0.000F)),
-            PartPose.offsetAndRotation(4.649F, -0.500F, -11.900F, 0.0000F, 0.2251F, 0.0000F));
         body.addOrReplaceChild("p21",
             CubeListBuilder.create().texOffs(97, 42).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.250F, -0.020F, -0.000F)),
             PartPose.offsetAndRotation(4.878F, -0.500F, -10.900F, 0.0000F, 0.2251F, 0.0000F));
