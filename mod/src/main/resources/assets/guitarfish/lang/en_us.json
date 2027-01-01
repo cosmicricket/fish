@@ -354,5 +354,9 @@
  "entity.guitarfish.blue_ribbon_eel": "Blue Ribbon Eel",
  "item.guitarfish.blue_ribbon_eel_spawn_egg": "Blue Ribbon Eel Spawn Egg",
  "entity.guitarfish.zebra_moray": "Zebra Moray",
- "item.guitarfish.zebra_moray_spawn_egg": "Zebra Moray Spawn Egg"
+ "item.guitarfish.zebra_moray_spawn_egg": "Zebra Moray Spawn Egg",
+ "block.guitarfish.wave_gentle": "Gentle Ripple Wave Top",
+ "block.guitarfish.wave_swell": "Slow Swell Wave Top",
+ "block.guitarfish.wave_lap": "Sandbar Lap Wave Top",
+ "block.guitarfish.wave_surge": "Surge Wave Top"
 }

@@ -1,0 +1,1 @@
+{"ambientocclusion": false, "textures": {"w": "guitarfish:block/wave_surge_foam", "particle": "guitarfish:block/wave_surge_foam"}, "elements": [{"from": [0, -1.5, 0], "to": [16, -1.5, 16], "shade": false, "faces": {"up": {"uv": [4, 0, 8, 4], "texture": "#w"}, "down": {"uv": [4, 4, 8, 0], "texture": "#w"}}}]}
