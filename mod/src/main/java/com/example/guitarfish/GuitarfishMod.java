@@ -336,6 +336,7 @@ public class GuitarfishMod {
         NewFish.register(bus);
         StunStick.register(bus);
         Tools.register(bus);
+        Nudibranchs.register(bus);
         ENTITIES.register(bus);
         Placards.register(bus);
         TankBlocks.register(bus);

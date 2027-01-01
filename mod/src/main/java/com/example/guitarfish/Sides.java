@@ -37,7 +37,7 @@ class Sides {
         BlockState state = context.getLevel().getBlockState(pos);
         if (!(state.getBlock() instanceof ThinGlassBlock || state.getBlock() instanceof FramedGlassBlock)) return null;
         Direction best = null;
-        double nearest = 0.3D;
+        double nearest = 0.15D;
         for (Direction d : Direction.Plane.HORIZONTAL) {
             if (d.getAxis() == face.getAxis() || !state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d))) continue;
             double away = d.getAxis() == Direction.Axis.X

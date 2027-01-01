@@ -1,5 +1,7 @@
 package com.example.guitarfish;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,6 +15,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 class Buckets {
     // right click inside a tank: fill it up to that height
@@ -22,13 +25,39 @@ class Buckets {
             BlockHitResult hit = block(player);
             if (hit == null) return;
             Level level = player.level();
-            BlockPos at = TankFill.open(level.getBlockState(hit.getBlockPos()))
-                    ? hit.getBlockPos() : hit.getBlockPos().relative(hit.getDirection());
-            int done = TankFill.fillNow(level, at);
-            if (done < 0) {
-                tell(player, "Not closed in at this height");
+            BlockPos clicked = hit.getBlockPos();
+            List<BlockPos> tries = new ArrayList<>();
+            if (TankFill.glass(level.getBlockState(clicked))) {
+                // either side of the pane may be the tank: a step past it, and the side you are on
+                Vec3 spot = hit.getLocation(), out = Vec3.atLowerCornerOf(hit.getDirection().getNormal());
+                tries.add(BlockPos.containing(spot.subtract(out.scale(0.1D))));
+                tries.add(BlockPos.containing(spot.add(out.scale(0.02D))));
+            } else {
+                tries.add(TankFill.open(level.getBlockState(clicked)) ? clicked : clicked.relative(hit.getDirection()));
+            }
+            // the smallest closed space wins, and never the one you are standing in unless you sneak
+            BlockPos at = null;
+            int smallest = Integer.MAX_VALUE;
+            boolean roomOnly = false;
+            for (BlockPos start : tries) {
+                Set<BlockPos> space = TankFill.space(level, start);
+                if (space == null) continue;
+                if (!player.isShiftKeyDown() && (space.contains(player.blockPosition())
+                        || space.contains(BlockPos.containing(player.getEyePosition())))) {
+                    roomOnly = true;
+                    continue;
+                }
+                if (space.size() < smallest) {
+                    smallest = space.size();
+                    at = start;
+                }
+            }
+            if (at == null) {
+                tell(player, roomOnly ? "That would flood where you're standing: check for a gap in the glass"
+                        : "Not closed in at this height");
                 return;
             }
+            int done = TankFill.fillNow(level, at);
             level.playSound(null, at, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 0.8F);
             tell(player, "Filled " + done + " blocks");
         }

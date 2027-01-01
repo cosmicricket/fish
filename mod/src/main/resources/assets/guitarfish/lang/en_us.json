@@ -274,5 +274,13 @@
  "item.guitarfish.euthanizer": "Euthanizer",
  "item.guitarfish.species_scanner": "Species Journal",
  "item.guitarfish.camera": "Keeper Camera",
- "item.guitarfish.glass_builder": "Glass Builder"
+ "item.guitarfish.glass_builder": "Glass Builder",
+ "entity.guitarfish.nudi_leaf_sheep": "Leaf Sheep",
+ "item.guitarfish.nudi_leaf_sheep_spawn_egg": "Sea Slug: Leaf Sheep Spawn Egg",
+ "entity.guitarfish.nudi_annas": "Anna's Chromodoris",
+ "item.guitarfish.nudi_annas_spawn_egg": "Sea Slug: Anna's Chromodoris Spawn Egg",
+ "entity.guitarfish.nudi_varicose": "Varicose Phyllidia",
+ "item.guitarfish.nudi_varicose_spawn_egg": "Sea Slug: Varicose Phyllidia Spawn Egg",
+ "entity.guitarfish.nudi_spanish_dancer": "Spanish Dancer",
+ "item.guitarfish.nudi_spanish_dancer_spawn_egg": "Sea Slug: Spanish Dancer Spawn Egg"
 }

@@ -55,9 +55,7 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
         BlockState state = old.is(this) ? old : defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,
                 context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
         BlockState above = context.getLevel().getBlockState(context.getClickedPos().above());
-        if (Sides.doubled(context, side(context))) return null;
         state = state.setValue(SIDES.get(side(context)), true).setValue(RIM, !(above.getBlock() instanceof ThinGlassBlock));
-        if (turns()) state = Sides.corner(state, context.getLevel(), context.getClickedPos());
         return edges(state, context.getLevel(), context.getClickedPos());
     }
 
@@ -144,8 +142,7 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
     static void refresh(ServerLevel level, BlockPos pos) {
         BlockState old = level.getBlockState(pos);
         if (!(old.getBlock() instanceof ThinGlassBlock glass)) return;
-        BlockState state = glass.turns() ? Sides.corner(old, level, pos) : old;
-        state = state.setValue(RIM, !(level.getBlockState(pos.above()).getBlock() instanceof ThinGlassBlock));
+        BlockState state = old.setValue(RIM, !(level.getBlockState(pos.above()).getBlock() instanceof ThinGlassBlock));
         state = edges(state, level, pos);
         if (state != old) level.setBlock(pos, state, 2 | 16);
     }
@@ -175,7 +172,6 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
     protected BlockState updateShape(BlockState state, Direction side, BlockState next, LevelAccessor level,
             BlockPos pos, BlockPos nextPos) {
         if (holdsWater()) level.scheduleTick(pos, this, 2);
-        if (turns()) state = Sides.corner(state, level, pos);
         if (side == Direction.UP) state = state.setValue(RIM, !(next.getBlock() instanceof ThinGlassBlock));
         return edges(state, level, pos);
     }

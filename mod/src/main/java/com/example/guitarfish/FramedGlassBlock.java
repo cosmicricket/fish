@@ -55,10 +55,9 @@ public class FramedGlassBlock extends HalfTransparentBlock implements SimpleWate
         BlockState old = context.getLevel().getBlockState(pos);
         BlockState state = old.is(this) ? old : defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,
                 context.getLevel().getFluidState(pos).getType() == Fluids.WATER);
-        if (Sides.doubled(context, side(context))) return null;
-        return Sides.corner(state.setValue(SIDES.get(side(context)), true)
+        return state.setValue(SIDES.get(side(context)), true)
                 .setValue(SIDES.get(Direction.UP), context.getLevel().getBlockState(pos.above()).is(this))
-                .setValue(SIDES.get(Direction.DOWN), context.getLevel().getBlockState(pos.below()).is(this)), context.getLevel(), pos);
+                .setValue(SIDES.get(Direction.DOWN), context.getLevel().getBlockState(pos.below()).is(this));
     }
 
     @Override
@@ -114,7 +113,6 @@ public class FramedGlassBlock extends HalfTransparentBlock implements SimpleWate
     protected BlockState updateShape(BlockState state, Direction side, BlockState next, LevelAccessor level,
             BlockPos pos, BlockPos nextPos) {
         if (!half) level.scheduleTick(pos, this, 2);
-        state = Sides.corner(state, level, pos);
         if (side.getAxis() == Direction.Axis.Y) return state.setValue(SIDES.get(side), next.is(this));
         return state;
     }

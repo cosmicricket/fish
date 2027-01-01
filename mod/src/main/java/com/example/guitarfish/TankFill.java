@@ -80,7 +80,7 @@ public class TankFill {
         }
     }
 
-    private static boolean glass(BlockState state) {
+    static boolean glass(BlockState state) {
         return state.getBlock() instanceof ThinGlassBlock && !(state.getBlock() instanceof HalfThinGlassBlock);
     }
 
@@ -134,6 +134,11 @@ public class TankFill {
 
     static Set<BlockPos> water(Level level, BlockPos start) {
         return spread(level, start, Direction.values(), state -> !state.getFluidState().isEmpty());
+    }
+
+    // what fillNow would fill from here; null if it would pour out
+    static Set<BlockPos> space(Level level, BlockPos start) {
+        return open(level.getBlockState(start)) ? spread(level, start, WAYS, TankFill::open) : null;
     }
 
     // fill from here sideways and down; how many spaces took water, or -1 if it would pour out
