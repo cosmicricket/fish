@@ -47,11 +47,6 @@ public class GuitarfishMod {
     static final DeferredItem<DeferredSpawnEggItem> BLUE_SAWFISH_EGG = ITEMS.register("blue_sawfish_spawn_egg",
         () -> new DeferredSpawnEggItem(BLUE_SAWFISH, 0x3E4A5A, 0xE2E0D6, new Item.Properties()));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<Sawfish>> BLUE_SAWFISH = ENTITIES.register("blue_sawfish",
-        () -> EntityType.Builder.<Sawfish>of(Sawfish::new, MobCategory.WATER_AMBIENT).sized(1.2F, 0.5F).build("blue_sawfish"));
-    static final DeferredItem<DeferredSpawnEggItem> BLUE_SAWFISH_EGG = ITEMS.register("blue_sawfish_spawn_egg",
-        () -> new DeferredSpawnEggItem(BLUE_SAWFISH, 0x3E4A5A, 0xE2E0D6, new Item.Properties()));
-
     public static final DeferredHolder<EntityType<?>, EntityType<GoliathGrouper>> GOLIATH_GROUPER = ENTITIES.register("goliath_grouper",
         () -> EntityType.Builder.of(GoliathGrouper::new, MobCategory.WATER_AMBIENT).sized(1.23F, 0.99F).build("goliath_grouper"));
     static final DeferredItem<DeferredSpawnEggItem> GOLIATH_GROUPER_EGG = ITEMS.register("goliath_grouper_spawn_egg",

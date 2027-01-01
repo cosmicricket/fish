@@ -1,6 +1,7 @@
 package com.example.guitarfish.mixin;
 
 import com.example.guitarfish.Calm;
+import com.example.guitarfish.Steady;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.phys.Vec3;
@@ -14,6 +15,10 @@ public class CalmSpeedMixin {
     @ModifyVariable(method = "move", at = @At("HEAD"), argsOnly = true, require = 0)
     private Vec3 guitarfishSlower(Vec3 step, MoverType type, Vec3 original) {
         Entity entity = (Entity) (Object) this;
+        if (type == MoverType.SELF && entity.isInWater()) {
+            Vec3 steady = Steady.step(entity);
+            if (steady != null) return steady;
+        }
         return type == MoverType.SELF && entity.isInWater() && Calm.slows(entity) ? step.scale(Calm.pace(entity)) : step;
     }
 }

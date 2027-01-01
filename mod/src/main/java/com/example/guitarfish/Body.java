@@ -108,7 +108,10 @@ class Body {
             case "olive_ridley_sea_turtle" -> new float[] { 0.60F, 0.72F, 0.46F };
             case "leatherback_sea_turtle" -> new float[] { 1.18F, 1.42F, 0.98F };
             case "baby_sea_turtle" -> new float[] { 0.12F, 0.14F, 0.09F };
-            default -> new float[] { 0.3F, 0.3F, 0.2F };
+            // other mods' fish are measured from their hitbox
+            default -> BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getNamespace().equals("guitarfish")
+                    ? new float[] { 0.3F, 0.3F, 0.2F }
+                    : new float[] { Math.max(0.3F, e.getBbWidth()), Math.max(0.3F, e.getBbWidth()), Math.max(0.2F, e.getBbWidth() * 0.35F) };
         };
     }
 
