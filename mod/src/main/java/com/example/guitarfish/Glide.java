@@ -47,8 +47,8 @@ class Glide {
             case "wels_catfish" -> new Style(0.016F, 0.9F, 0.004F, 0.05F, 0.35F, 0.40F);
             case "paddlefish" -> new Style(0.030F, 1.1F, 0.004F, 0.0F, 1.0F, 0.0F, Depth.UNDER);
             case "bat_ray", "cownose_ray" -> new Style(0.032F, 1.5F, 0.008F, 0.10F, 0.70F, 0.05F);
-            case "electric_eel" -> new Style(0.015F, 1.4F, 0.005F, 0.05F, 0.50F, 0.35F);
-            case "conger_eel" -> new Style(0.017F, 1.3F, 0.005F, 0.02F, 0.35F, 0.35F);
+            case "electric_eel", "blue_ribbon_eel", "zebra_moray" -> new Style(0.016F, 1.4F, 0.005F, 0.03F, 0.65F, 0.0F);
+            case "conger_eel" -> new Style(0.017F, 1.3F, 0.005F, 0.02F, 0.50F, 0.0F);
             case "bichir" -> new Style(0.014F, 2.0F, 0.006F, 0.02F, 0.90F, 0.30F);
             case "lumpsucker" -> new Style(0.008F, 2.0F, 0.003F, 0.05F, 0.45F, 0.50F);
             case "porcupinefish" -> new Style(0.010F, 1.6F, 0.004F, 0.15F, 0.70F, 0.40F);
@@ -101,10 +101,14 @@ class Glide {
     private float way;
     private double leaderY = Double.NaN;
     private int rising;
+    // eels stop only beside something to shelter by
+    private final boolean lurker;
 
     Glide(PathfinderMob mob, Style style) {
         this.mob = mob;
         this.style = style;
+        String name = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getPath();
+        this.lurker = name.endsWith("_eel") || name.equals("zebra_moray");
     }
 
     void tick() {
@@ -115,17 +119,34 @@ class Glide {
         float cruise = style.speed * pacing, swing = style.turn / pacing, lift = style.climb * pacing;
         if (Float.isNaN(heading)) {
             heading = mob.getYRot();
-            level = salmonid() ? midwater() : style.low + random.nextFloat() * (style.high - style.low);
+            level = salmonid() ? midwater() : lurker ? low() : style.low + random.nextFloat() * (style.high - style.low);
         }
         // a new way to wander every so often, and only rarely a new depth
         if (--headingTime <= 0) {
             headingTime = 160 + random.nextInt(240);
             heading = mob.getYRot() + (random.nextFloat() - 0.5F) * 110.0F;
-            if (random.nextFloat() < style.hover) hoverTime = 80 + random.nextInt(160);
+            if (!lurker && random.nextFloat() < style.hover) hoverTime = 80 + random.nextInt(160);
+            if (lurker && random.nextFloat() < 0.8F) {
+                float shelter = coverWay();
+                if (!Float.isNaN(shelter)) {
+                    heading = shelter;
+                    headingTime = 60 + random.nextInt(80);
+                }
+            }
+        }
+        if (lurker && mob.tickCount % 20 == 0) {
+            boolean cover = nearCover();
+            if (hoverTime > 0 && !cover) hoverTime = 0;
+            else if (hoverTime <= 0 && cover && random.nextInt(6) == 0) hoverTime = 200 + random.nextInt(300);
+        }
+        boolean lurking = lurker && hoverTime > 0;
+        if (lurking) {
+            heading = mob.getYRot();
+            headingTime = Math.max(headingTime, 20);
         }
         if (--levelTime <= 0) {
             levelTime = 500 + random.nextInt(700);
-            level = salmonid() ? midwater()
+            level = salmonid() ? midwater() : lurker ? low()
                     : Mth.clamp(level + (random.nextFloat() - 0.5F) * 0.5F, style.low, style.high);
         }
         if ((style.depth == Depth.SURFACE || style.depth == Depth.SCHOOL) && mob.tickCount % 20 == 0) follow();
@@ -142,7 +163,7 @@ class Glide {
             look = 0.32D;
         }
         boolean blocked = !open(heading, look, body);
-        if (blocked || mob.horizontalCollision) {
+        if (!lurking && (blocked || mob.horizontalCollision)) {
             boolean found = false;
             for (int step = 30; step <= 180 && !found; step += 30) {
                 for (int sign : new int[] { side, -side }) {
@@ -176,7 +197,7 @@ class Glide {
         mob.yHeadRot = yaw;
 
         boolean tight = !open(yaw, body[0] + (cramped ? 0.08D : 0.25D * size), body);
-        float speed = hoverTime-- > 0 ? cruise * 0.12F : cruise;
+        float speed = hoverTime-- > 0 ? (lurker ? 0.0F : cruise * 0.12F) : cruise;
         if (tight) speed = 0.0F;
         else if (blocked) speed *= 0.6F;
         if (pinned) speed = -cruise * 0.35F;
@@ -192,7 +213,7 @@ class Glide {
             // how high it wants to be is a share of all the water around it; what is right
             // under and over it only limits how far it can go
             double top = surface - mob.getBbHeight() - 0.08D;
-            double bottom = Math.min(floor + Math.min(0.6D, (surface - floor) * 0.15D), top);
+            double bottom = Math.min(floor + (lurker ? 0.05D : Math.min(0.6D, (surface - floor) * 0.15D)), top);
             double roof = crest - mob.getBbHeight() - 0.08D;
             double base = Math.min(deep + (crest - deep) * 0.04D, roof);
             double share = base + level * Math.max(0.0D, roof - base);
@@ -216,6 +237,7 @@ class Glide {
             }
             rise = Mth.clamp((goal - mob.getY()) * (style.depth == Depth.FLOOR || shallow ? 0.12D : 0.015D), -lift, lift);
         }
+        if (lurking) rise = 0.0D;
         double ease = style.depth == Depth.FLOOR || shallow ? 0.003D : 0.0004D;
         climbing += Mth.clamp(rise - climbing, -ease, ease);
 
@@ -237,6 +259,55 @@ class Glide {
             float w = way * Mth.DEG_TO_RAD;
             mob.setDeltaMovement(new Vec3(-Mth.sin(w) * cruise * 0.6D, climbing, Mth.cos(w) * cruise * 0.6D));
         }
+    }
+
+    // the bed, a wall, rock, kelp or weed within a block; tank glass and water itself do not count
+    private boolean nearCover() {
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 0; dy++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    at.setWithOffset(mob.blockPosition(), dx, dy, dz);
+                    if (shelters(at)) return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    // four times in five close to the bed, otherwise anywhere in its range
+    private float low() {
+        var random = mob.getRandom();
+        float span = random.nextFloat() < 0.8F ? 0.10F : style.high - style.low;
+        return style.low + random.nextFloat() * span;
+    }
+
+    // the way to the nearest thing standing off the bed (a plant, a rock, a block) within ten blocks
+    private float coverWay() {
+        var random = mob.getRandom();
+        double best = Double.MAX_VALUE;
+        float way = Float.NaN;
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < 48; i++) {
+            at.setWithOffset(mob.blockPosition(), random.nextInt(21) - 10, random.nextInt(5) - 3, random.nextInt(21) - 10);
+            double dx = at.getX() + 0.5D - mob.getX(), dz = at.getZ() + 0.5D - mob.getZ();
+            double far = dx * dx + dz * dz;
+            if (far >= best || !shelters(at)) continue;
+            // it has to have water over it or beside it to be any use, not be the bed itself
+            if (!mob.level().getFluidState(at.above()).is(FluidTags.WATER)) continue;
+            if (shelters(at.north()) && shelters(at.south()) && shelters(at.east()) && shelters(at.west())) continue;
+            best = far;
+            way = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+        }
+        return way;
+    }
+
+    private boolean shelters(BlockPos at) {
+        var state = mob.level().getBlockState(at);
+        var block = state.getBlock();
+        return !(state.isAir() || block instanceof net.minecraft.world.level.block.LiquidBlock
+                || block instanceof SunbeamBlock || block instanceof TankGlassBlock
+                || block instanceof ThinGlassBlock || block instanceof HalfThinGlassBlock);
     }
 
     private boolean salmonid() {

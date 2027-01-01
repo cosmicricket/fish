@@ -71,6 +71,7 @@ public class Steady {
         if (name.equals("ocellate_river_ray") || name.contains("flounder")) {
             return new Glide.Style(0.016F, 1.6F, 0.020F, 0.0F, 0.0F, 0.35F, Glide.Depth.FLOOR);
         }
+        if (name.equals("moray_eel")) return new Glide.Style(0.022F, 1.3F, 0.005F, 0.02F, 0.60F, 0.0F);
         if (name.equals("arapaima")) return new Glide.Style(0.016F, 0.8F, 0.004F, 0.35F, 0.90F, 0.35F);
         if (named(name, HEAVY) && !named(name, BOTTOM)) return new Glide.Style(0.018F, 1.0F, 0.004F, 0.10F, 0.80F, 0.30F);
         if (named(name, BOTTOM)) return new Glide.Style(speed * 0.85F, turn, 0.005F, 0.02F, 0.35F, 0.25F);

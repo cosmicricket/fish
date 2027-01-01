@@ -4,5 +4,8 @@
  "item.hybrid_aquatic.gourami_spawn_egg": "Pearl Gourami Spawn Egg",
  "entity.hybrid_aquatic.stonefish": "Red Irish Lord",
  "item.hybrid_aquatic.stonefish": "Red Irish Lord",
- "item.hybrid_aquatic.stonefish_spawn_egg": "Red Irish Lord Spawn Egg"
+ "item.hybrid_aquatic.stonefish_spawn_egg": "Red Irish Lord Spawn Egg",
+ "entity.hybrid_aquatic.moray_eel": "California Moray",
+ "item.hybrid_aquatic.moray_eel": "California Moray",
+ "item.hybrid_aquatic.moray_eel_spawn_egg": "California Moray Spawn Egg"
 }

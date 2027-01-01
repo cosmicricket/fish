@@ -62,7 +62,9 @@ class NewFish {
             new Kind("firefish", 0.30F, 0.25F, 0xFFFFFF, 0xFFFFFF, 1.00F),
             new Kind("royal_gramma", 0.35F, 0.30F, 0xFFFFFF, 0xFFFFFF, 1.00F),
             new Kind("pajama_cardinalfish", 0.30F, 0.30F, 0xFFFFFF, 0xFFFFFF, 1.00F),
-            new Kind("lamprey", 0.40F, 0.22F, 0xFFFFFF, 0xFFFFFF, 1.00F)
+            new Kind("lamprey", 0.40F, 0.22F, 0xFFFFFF, 0xFFFFFF, 1.00F),
+            new Kind("blue_ribbon_eel", 0.58F, 0.30F, 0xFFFFFF, 0xFFFFFF, 1.00F),
+            new Kind("zebra_moray", 0.58F, 0.30F, 0xFFFFFF, 0xFFFFFF, 1.00F)
     };
 
     static final Map<Kind, DeferredHolder<EntityType<?>, EntityType<Swimmer>>> TYPES = new LinkedHashMap<>();
@@ -70,6 +72,7 @@ class NewFish {
     static void register(IEventBus bus) {
         for (Kind kind : KINDS) {
             EntityType.EntityFactory<Swimmer> factory = kind.turtle() ? SwimTurtle::new
+                    : kind.id().equals("blue_ribbon_eel") || kind.id().equals("zebra_moray") ? Eel::new
                     : ReefFish.body(kind.id()) != null ? ReefFish::new : Swimmer::new;
             DeferredHolder<EntityType<?>, EntityType<Swimmer>> type = GuitarfishMod.ENTITIES.register(kind.id(),
                     () -> EntityType.Builder.of(factory, MobCategory.WATER_AMBIENT)

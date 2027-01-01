@@ -53,6 +53,8 @@ public class NewFishClient {
         e.registerLayerDefinition(layer("Lamprey"), ReefFishModel::lamprey);
         e.registerLayerDefinition(layer("Garibaldi"), ReefFishModel::garibaldi);
         e.registerLayerDefinition(layer("NapoleonWrasse"), ReefFishModel::napoleonWrasse);
+        e.registerLayerDefinition(layer("BlueRibbonEel"), BlueRibbonEelModel::createLayer);
+        e.registerLayerDefinition(layer("ZebraMoray"), ZebraMorayModel::createLayer);
         e.registerLayerDefinition(layer("Salmonid"), SalmonidModel::createLayer);
         e.registerLayerDefinition(layer("SpottedGar"), SpottedGarModel::createLayer);
     }
@@ -110,6 +112,8 @@ public class NewFishClient {
             case "lamprey" -> new ReefFishModel(context.bakeLayer(layer("Lamprey")), id);
             case "garibaldi" -> new ReefFishModel(context.bakeLayer(layer("Garibaldi")), id);
             case "napoleon_wrasse" -> new ReefFishModel(context.bakeLayer(layer("NapoleonWrasse")), id);
+            case "blue_ribbon_eel" -> new BlueRibbonEelModel(context.bakeLayer(layer("BlueRibbonEel")));
+            case "zebra_moray" -> new ZebraMorayModel(context.bakeLayer(layer("ZebraMoray")));
             default -> throw new IllegalStateException(id);
         };
     }

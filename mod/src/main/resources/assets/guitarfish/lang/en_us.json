@@ -350,5 +350,9 @@
  "entity.guitarfish.pajama_cardinalfish": "Pajama Cardinalfish",
  "item.guitarfish.pajama_cardinalfish_spawn_egg": "Pajama Cardinalfish Spawn Egg",
  "entity.guitarfish.lamprey": "Lamprey",
- "item.guitarfish.lamprey_spawn_egg": "Lamprey Spawn Egg"
+ "item.guitarfish.lamprey_spawn_egg": "Lamprey Spawn Egg",
+ "entity.guitarfish.blue_ribbon_eel": "Blue Ribbon Eel",
+ "item.guitarfish.blue_ribbon_eel_spawn_egg": "Blue Ribbon Eel Spawn Egg",
+ "entity.guitarfish.zebra_moray": "Zebra Moray",
+ "item.guitarfish.zebra_moray_spawn_egg": "Zebra Moray Spawn Egg"
 }

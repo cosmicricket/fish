@@ -44,7 +44,7 @@ class Body {
             case "trumpetfish" -> new float[] { 0.88F, 1.12F, 0.07F };
             case "pipefish" -> new float[] { 0.45F, 0.55F, 0.03F };
             case "cownose_ray" -> new float[] { 0.38F, 1.05F, 0.36F };
-            case "electric_eel" -> new float[] { 0.61F, 1.57F, 0.09F };
+            case "electric_eel", "blue_ribbon_eel", "zebra_moray" -> new float[] { 1.19F, 1.19F, 0.10F };
             case "paddlefish" -> new float[] { 1.70F, 1.30F, 0.20F };
             case "wels_catfish" -> new float[] { 1.14F, 1.93F, 0.38F };
             case "colossal_siphonophore", "pyrosome" -> new float[] { 0.30F, 0.30F, 0.30F };
@@ -76,7 +76,7 @@ class Body {
             case "sevengill_shark" -> new float[] { 0.95F, 1.55F, 0.21F };
             case "sand_tiger_shark" -> new float[] { 1.18F, 1.82F, 0.24F };
             case "lemon_shark" -> new float[] { 1.08F, 1.92F, 0.25F };
-            case "conger_eel" -> new float[] { 1.72F, 2.19F, 0.10F };
+            case "conger_eel" -> new float[] { 1.63F, 1.63F, 0.10F };
             case "porcupinefish" -> new float[] { 0.51F, 1.01F, 0.29F };
             case "giant_sea_bass" -> new float[] { 1.30F, 1.70F, 0.48F };
             case "sockeye_salmon" -> new float[] { 0.50F, 0.65F, 0.14F };

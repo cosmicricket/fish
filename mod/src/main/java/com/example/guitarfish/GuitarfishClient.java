@@ -378,7 +378,6 @@ public class GuitarfishClient {
             if (e instanceof GiantSeaBass) pose.scale(1.295F, 1.295F, 1.295F);
             if (e instanceof Wobbegong) pose.scale(0.719F, 0.719F, 0.719F);
             if (e instanceof ZebraShark) pose.scale(1.05F, 1.05F, 1.05F);
-            if (e instanceof CongerEel) pose.scale(0.389F, 0.389F, 0.389F);
             if (e instanceof Porcupinefish) pose.scale(0.82F, 0.82F, 0.82F);
             if (e instanceof GoliathGrouper) pose.scale(1.511F, 1.511F, 1.511F);
             if (e instanceof AlligatorGar) pose.scale(1.55F, 1.55F, 1.55F);
@@ -392,7 +391,6 @@ public class GuitarfishClient {
             if (e instanceof Amberjack) pose.scale(1.300F, 1.300F, 1.300F);
             if (e instanceof Cobia) pose.scale(1.217F, 1.217F, 1.217F);
             if (e instanceof WelsCatfish) pose.scale(0.823F, 0.785F, 0.598F);
-            if (e instanceof ElectricEel) pose.scale(0.318F, 0.318F, 0.318F);
             if (e instanceof Paddlefish) pose.scale(0.827F, 0.827F, 0.827F);
             if (e instanceof NurseShark) pose.scale(1.05F, 1.05F, 1.05F);
             if (e instanceof EpauletteShark) pose.scale(0.653F, 0.653F, 0.653F);

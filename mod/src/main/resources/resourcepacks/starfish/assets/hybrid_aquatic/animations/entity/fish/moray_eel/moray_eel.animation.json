@@ -1,0 +1,387 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "misc.idle": {
+   "loop": true,
+   "animation_length": 6,
+   "bones": {
+    "segment_1": {
+     "rotation": [
+      0,
+      "13.6*math.sin(query.anim_time*60-0.0)",
+      0
+     ]
+    },
+    "segment_2": {
+     "rotation": [
+      0,
+      "20.4*math.sin(query.anim_time*60-65.9)-(13.6*math.sin(query.anim_time*60-0.0))",
+      0
+     ]
+    },
+    "segment_3": {
+     "rotation": [
+      0,
+      "26.35*math.sin(query.anim_time*60-131.8)-(20.4*math.sin(query.anim_time*60-65.9))",
+      0
+     ]
+    },
+    "segment_4": {
+     "rotation": [
+      0,
+      "32.3*math.sin(query.anim_time*60-197.7)-(26.35*math.sin(query.anim_time*60-131.8))",
+      0
+     ]
+    },
+    "tail": {
+     "rotation": [
+      0,
+      "37.4*math.sin(query.anim_time*60-263.6)-(32.3*math.sin(query.anim_time*60-197.7))",
+      0
+     ]
+    },
+    "tail_fin": {
+     "rotation": [
+      0,
+      "42.5*math.sin(query.anim_time*60-329.5)-(37.4*math.sin(query.anim_time*60-263.6))",
+      0
+     ]
+    },
+    "head": {
+     "rotation": [
+      0,
+      "-0.6*13.6*math.sin(query.anim_time*60-0.0)",
+      0
+     ]
+    },
+    "mouth": {
+     "rotation": [
+      "12+math.sin(query.anim_time*60)*7",
+      0,
+      0
+     ]
+    },
+    "body": {
+     "scale": [
+      1.2,
+      1.2,
+      1.2
+     ]
+    }
+   }
+  },
+  "misc.eat": {
+   "animation_length": 2,
+   "bones": {
+    "head": {
+     "rotation": [
+      "Math.cos(query.anim_time * 720)*7.5",
+      0,
+      0
+     ]
+    },
+    "mouth": {
+     "rotation": [
+      "5+Math.cos(query.anim_time * 720)*5",
+      0,
+      0
+     ]
+    },
+    "item": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "2.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "left_fin": {
+     "rotation": [
+      0,
+      "Math.sin(query.anim_time * 720)*15",
+      0
+     ]
+    },
+    "right_fin": {
+     "rotation": [
+      0,
+      "Math.sin(query.anim_time * 720)*-15",
+      0
+     ]
+    },
+    "body": {
+     "scale": [
+      1.2,
+      1.2,
+      1.2
+     ]
+    }
+   }
+  },
+  "move.swim": {
+   "loop": true,
+   "animation_length": 3,
+   "bones": {
+    "segment_1": {
+     "rotation": [
+      0,
+      "16*math.sin(query.anim_time*120-0.0)",
+      0
+     ]
+    },
+    "segment_2": {
+     "rotation": [
+      0,
+      "24*math.sin(query.anim_time*120-65.9)-(16*math.sin(query.anim_time*120-0.0))",
+      0
+     ]
+    },
+    "segment_3": {
+     "rotation": [
+      0,
+      "31*math.sin(query.anim_time*120-131.8)-(24*math.sin(query.anim_time*120-65.9))",
+      0
+     ]
+    },
+    "segment_4": {
+     "rotation": [
+      0,
+      "38*math.sin(query.anim_time*120-197.7)-(31*math.sin(query.anim_time*120-131.8))",
+      0
+     ]
+    },
+    "tail": {
+     "rotation": [
+      0,
+      "44*math.sin(query.anim_time*120-263.6)-(38*math.sin(query.anim_time*120-197.7))",
+      0
+     ]
+    },
+    "tail_fin": {
+     "rotation": [
+      0,
+      "50*math.sin(query.anim_time*120-329.5)-(44*math.sin(query.anim_time*120-263.6))",
+      0
+     ]
+    },
+    "head": {
+     "rotation": [
+      0,
+      "-0.6*16*math.sin(query.anim_time*120-0.0)",
+      0
+     ]
+    },
+    "mouth": {
+     "rotation": [
+      "12+math.sin(query.anim_time*120)*7",
+      0,
+      0
+     ]
+    },
+    "body": {
+     "scale": [
+      1.2,
+      1.2,
+      1.2
+     ]
+    }
+   }
+  },
+  "move.run": {
+   "loop": true,
+   "animation_length": 2,
+   "bones": {
+    "segment_1": {
+     "rotation": [
+      0,
+      "16*math.sin(query.anim_time*180-0.0)",
+      0
+     ]
+    },
+    "segment_2": {
+     "rotation": [
+      0,
+      "24*math.sin(query.anim_time*180-65.9)-(16*math.sin(query.anim_time*180-0.0))",
+      0
+     ]
+    },
+    "segment_3": {
+     "rotation": [
+      0,
+      "31*math.sin(query.anim_time*180-131.8)-(24*math.sin(query.anim_time*180-65.9))",
+      0
+     ]
+    },
+    "segment_4": {
+     "rotation": [
+      0,
+      "38*math.sin(query.anim_time*180-197.7)-(31*math.sin(query.anim_time*180-131.8))",
+      0
+     ]
+    },
+    "tail": {
+     "rotation": [
+      0,
+      "44*math.sin(query.anim_time*180-263.6)-(38*math.sin(query.anim_time*180-197.7))",
+      0
+     ]
+    },
+    "tail_fin": {
+     "rotation": [
+      0,
+      "50*math.sin(query.anim_time*180-329.5)-(44*math.sin(query.anim_time*180-263.6))",
+      0
+     ]
+    },
+    "head": {
+     "rotation": [
+      0,
+      "-0.6*16*math.sin(query.anim_time*180-0.0)",
+      0
+     ]
+    },
+    "mouth": {
+     "rotation": [
+      "12+math.sin(query.anim_time*180)*7",
+      0,
+      0
+     ]
+    },
+    "body": {
+     "scale": [
+      1.2,
+      1.2,
+      1.2
+     ]
+    }
+   }
+  },
+  "attack.bite": {
+   "animation_length": 0.5,
+   "bones": {
+    "torso": {
+     "rotation": [
+      "Math.cos(query.anim_time * 720)*7.5",
+      0,
+      0
+     ]
+    },
+    "left_fin": {
+     "rotation": [
+      0,
+      "Math.sin(query.anim_time * 720)*15",
+      0
+     ]
+    },
+    "right_fin": {
+     "rotation": [
+      0,
+      "Math.sin(query.anim_time * 720)*-15",
+      0
+     ]
+    },
+    "tail": {
+     "rotation": [
+      0,
+      "Math.cos(query.anim_time * 720)*10",
+      0
+     ]
+    },
+    "tail_fin": {
+     "rotation": [
+      0,
+      "Math.sin(query.anim_time * 720)*15",
+      0
+     ]
+    },
+    "mouth": {
+     "rotation": [
+      "30+Math.cos(query.anim_time * 720)*30",
+      0,
+      0
+     ]
+    },
+    "lure": {
+     "rotation": [
+      "-37.5-Math.cos(query.anim_time * 720)*60",
+      0,
+      0
+     ]
+    },
+    "body": {
+     "scale": [
+      1.2,
+      1.2,
+      1.2
+     ]
+    }
+   }
+  },
+  "misc.flop": {
+   "loop": true,
+   "bones": {
+    "tail": {
+     "rotation": [
+      -17.5435,
+      3.00044,
+      0.2622
+     ]
+    },
+    "segment_2": {
+     "rotation": [
+      -22.5,
+      0,
+      0
+     ]
+    },
+    "segment_3": {
+     "rotation": [
+      -5.05619,
+      -7.2903,
+      1.3977
+     ]
+    },
+    "head": {
+     "rotation": [
+      0,
+      10,
+      0
+     ]
+    },
+    "torso": {
+     "rotation": [
+      22.5,
+      0,
+      -90
+     ],
+     "position": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "tail_fin": {
+     "rotation": [
+      0,
+      -5,
+      0
+     ]
+    },
+    "body": {
+     "scale": [
+      1.2,
+      1.2,
+      1.2
+     ]
+    }
+   }
+  }
+ },
+ "geckolib_format_version": 2
+}
