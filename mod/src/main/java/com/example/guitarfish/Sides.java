@@ -9,6 +9,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -90,6 +91,37 @@ class Sides {
             }
         }
         return state;
+    }
+
+    // Several panes can share a space, say one from each of two tanks standing close. Breaking takes only
+    // the one being looked at. Gives that side, or null when there is just the one and it breaks as usual.
+    static Direction aimed(BlockState state, BlockPos pos, Player player, Iterable<Direction> panes) {
+        int count = 0;
+        for (Direction d : panes) if (state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d))) count++;
+        if (count < 2 || !(player.pick(player.blockInteractionRange() + 1.0D, 1.0F, false) instanceof BlockHitResult hit)
+                || !hit.getBlockPos().equals(pos)) return null;
+        Vec3 at = hit.getLocation().subtract(pos.getX(), pos.getY(), pos.getZ());
+        Direction best = null;
+        double nearest = 9.0D;
+        for (Direction d : panes) {
+            if (!state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d))) continue;
+            double v = at.get(d.getAxis());
+            double gap = Math.max(0.0D, d.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 0.9375D - v : v - 0.0625D);
+            if (d == hit.getDirection().getOpposite()) gap -= 0.001D;
+            if (gap < nearest) {
+                nearest = gap;
+                best = d;
+            }
+        }
+        return best;
+    }
+
+    // do two pieces of glass have a wall on the same side, so that they actually touch?
+    static boolean shares(BlockState a, BlockState b) {
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            if (a.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)) && b.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d))) return true;
+        }
+        return false;
     }
 
     static VoxelShape slab(Direction d) {

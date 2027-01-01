@@ -2,6 +2,8 @@ package com.example.guitarfish;
 
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.HalfTransparentBlock;
@@ -55,7 +57,8 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
         BlockState state = old.is(this) ? old : defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,
                 context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
         BlockState above = context.getLevel().getBlockState(context.getClickedPos().above());
-        state = state.setValue(SIDES.get(side(context)), true).setValue(RIM, !(above.getBlock() instanceof ThinGlassBlock));
+        state = state.setValue(SIDES.get(side(context)), true);
+        state = state.setValue(RIM, rim(state, above));
         return edges(state, context.getLevel(), context.getClickedPos());
     }
 
@@ -121,6 +124,30 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
         }
     }
 
+    // the top edge shows unless every wall here carries straight on upward
+    static boolean rim(BlockState state, BlockState above) {
+        if (!(above.getBlock() instanceof ThinGlassBlock)) return true;
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            if (state.getValue(SIDES.get(d)) && !above.getValue(SIDES.get(d))) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
+            boolean willHarvest, FluidState fluid) {
+        Direction side = Sides.aimed(state, pos, player, java.util.Arrays.asList(Direction.values()));
+        if (side == null) return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+        BlockState left = state.setValue(SIDES.get(side), false);
+        left = left.setValue(RIM, rim(left, level.getBlockState(pos.above())));
+        level.setBlock(pos, edges(left, level, pos), 3);
+        level.levelEvent(player, 2001, pos, Block.getId(state));
+        if (!level.isClientSide && !player.isCreative() && !(this instanceof VerticalTankGlassBlock)) {
+            popResource(level, pos, new ItemStack(this));
+        }
+        return false;
+    }
+
     static BlockState edges(BlockState state, BlockGetter level, BlockPos pos) {
         boolean left = false, right = false;
         for (Direction wall : Direction.Plane.HORIZONTAL) {
@@ -142,7 +169,7 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
     static void refresh(ServerLevel level, BlockPos pos) {
         BlockState old = level.getBlockState(pos);
         if (!(old.getBlock() instanceof ThinGlassBlock glass)) return;
-        BlockState state = old.setValue(RIM, !(level.getBlockState(pos.above()).getBlock() instanceof ThinGlassBlock));
+        BlockState state = old.setValue(RIM, rim(old, level.getBlockState(pos.above())));
         state = edges(state, level, pos);
         if (state != old) level.setBlock(pos, state, 2 | 16);
     }
@@ -172,7 +199,7 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
     protected BlockState updateShape(BlockState state, Direction side, BlockState next, LevelAccessor level,
             BlockPos pos, BlockPos nextPos) {
         if (holdsWater()) level.scheduleTick(pos, this, 2);
-        if (side == Direction.UP) state = state.setValue(RIM, !(next.getBlock() instanceof ThinGlassBlock));
+        if (side == Direction.UP) state = state.setValue(RIM, rim(state, next));
         return edges(state, level, pos);
     }
 

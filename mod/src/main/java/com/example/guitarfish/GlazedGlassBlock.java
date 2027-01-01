@@ -102,7 +102,8 @@ public class GlazedGlassBlock extends ThinGlassBlock implements EntityBlock {
         if (!level.isClientSide) {
             boolean tank = old.getBlock() instanceof TankGlassBlock;
             BlockState glazed = TankBlocks.GLAZED.get().defaultBlockState()
-                    .setValue(ThinGlassBlock.RIM, !(level.getBlockState(pos.above()).getBlock() instanceof ThinGlassBlock));
+                    .setValue(ThinGlassBlock.RIM, ThinGlassBlock.rim(old.getBlock() instanceof ThinGlassBlock ? old : TankBlocks.THIN_GLASS.get().defaultBlockState(),
+                            level.getBlockState(pos.above())));
             for (Direction d : Direction.values()) {
                 boolean set = old.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d));
                 // tank glass remembers its joined sides, so its walls are the other ones

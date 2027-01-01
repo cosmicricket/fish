@@ -338,6 +338,8 @@ public class GuitarfishMod {
         Tools.register(bus);
         Nudibranchs.register(bus);
         ShoreCrabs.register(bus);
+        MidCrabs.register(bus);
+        Octopuses.register(bus);
         ENTITIES.register(bus);
         Placards.register(bus);
         TankBlocks.register(bus);

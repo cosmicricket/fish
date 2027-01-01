@@ -55,9 +55,27 @@ public class FramedGlassBlock extends HalfTransparentBlock implements SimpleWate
         BlockState old = context.getLevel().getBlockState(pos);
         BlockState state = old.is(this) ? old : defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,
                 context.getLevel().getFluidState(pos).getType() == Fluids.WATER);
-        return state.setValue(SIDES.get(side(context)), true)
-                .setValue(SIDES.get(Direction.UP), context.getLevel().getBlockState(pos.above()).is(this))
-                .setValue(SIDES.get(Direction.DOWN), context.getLevel().getBlockState(pos.below()).is(this));
+        state = state.setValue(SIDES.get(side(context)), true);
+        return joined(state, context.getLevel(), pos);
+    }
+
+    // joined to the glass above or below only where a wall really runs into it
+    private BlockState joined(BlockState state, BlockGetter level, BlockPos pos) {
+        for (Direction d : new Direction[] { Direction.UP, Direction.DOWN }) {
+            BlockState next = level.getBlockState(pos.relative(d));
+            state = state.setValue(SIDES.get(d), next.is(this) && Sides.shares(state, next));
+        }
+        return state;
+    }
+
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
+            boolean willHarvest, FluidState fluid) {
+        Direction side = Sides.aimed(state, pos, player, Direction.Plane.HORIZONTAL);
+        if (side == null) return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+        level.setBlock(pos, joined(state.setValue(SIDES.get(side), false), level, pos), 3);
+        level.levelEvent(player, 2001, pos, Block.getId(state));
+        return false;
     }
 
     @Override
@@ -113,7 +131,7 @@ public class FramedGlassBlock extends HalfTransparentBlock implements SimpleWate
     protected BlockState updateShape(BlockState state, Direction side, BlockState next, LevelAccessor level,
             BlockPos pos, BlockPos nextPos) {
         if (!half) level.scheduleTick(pos, this, 2);
-        if (side.getAxis() == Direction.Axis.Y) return state.setValue(SIDES.get(side), next.is(this));
+        if (side.getAxis() == Direction.Axis.Y) return state.setValue(SIDES.get(side), next.is(this) && Sides.shares(state, next));
         return state;
     }
 

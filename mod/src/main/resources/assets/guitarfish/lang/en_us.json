@@ -294,5 +294,15 @@
  "entity.guitarfish.crab_pygmy_rock": "Pygmy Rock Crab",
  "item.guitarfish.crab_pygmy_rock_spawn_egg": "Crab: Pygmy Rock Spawn Egg",
  "entity.guitarfish.crab_hairy_shore": "Hairy Shore Crab",
- "item.guitarfish.crab_hairy_shore_spawn_egg": "Crab: Hairy Shore Spawn Egg"
+ "item.guitarfish.crab_hairy_shore_spawn_egg": "Crab: Hairy Shore Spawn Egg",
+ "entity.guitarfish.crab_european_green": "European Green Crab",
+ "item.guitarfish.crab_european_green_spawn_egg": "Crab: European Green Spawn Egg",
+ "entity.guitarfish.crab_pacific_rock": "Pacific Rock Crab",
+ "item.guitarfish.crab_pacific_rock_spawn_egg": "Crab: Pacific Rock Spawn Egg",
+ "entity.guitarfish.crab_atlantic_blue": "Atlantic Blue Crab",
+ "item.guitarfish.crab_atlantic_blue_spawn_egg": "Crab: Atlantic Blue Spawn Egg",
+ "entity.guitarfish.crab_stone": "Stone Crab",
+ "item.guitarfish.crab_stone_spawn_egg": "Crab: Stone Spawn Egg",
+ "entity.guitarfish.giant_pacific_octopus": "Giant Pacific Octopus",
+ "item.guitarfish.giant_pacific_octopus_spawn_egg": "Octopus: Giant Pacific Spawn Egg"
 }
