@@ -10,7 +10,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 // The keeper's wheel. It is only drawn on the screen, not opened as a menu, so you carry on
 // walking and looking round while it is up.
 class KitScreen {
-    private static final int RADIUS = 22;
+    private static final int CELL = 17, ACROSS = 4;
+    private static final String[] LABELS = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "-", "=" };
     static boolean open;
     static boolean swallow;               // the number just pressed must not also change the hotbar
     private static int pointed = -1;      // moved with the scroll wheel
@@ -31,7 +32,7 @@ class KitScreen {
 
     static void scroll(double amount) {
         if (amount == 0) return;
-        pointed = Math.floorMod((pointed < 0 ? 0 : pointed) - (int) Math.signum(amount), 10);
+        pointed = Math.floorMod((pointed < 0 ? 0 : pointed) - (int) Math.signum(amount), KitPick.tools().size());
     }
 
     static void pick(int number) {
@@ -45,14 +46,14 @@ class KitScreen {
     static void draw(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         List<Item> tools = KitPick.tools();
-        int cx = g.guiWidth() / 2 - 91 - 34, cy = g.guiHeight() - 48;
-        if (mc.player != null && !mc.player.getOffhandItem().isEmpty()) cx -= 29;
-        cx = Math.max(RADIUS + 10, cx);
+        int rows = (tools.size() + ACROSS - 1) / ACROSS;
+        int left = g.guiWidth() / 2 - 91 - 6 - ACROSS * CELL;
+        if (mc.player != null && !mc.player.getOffhandItem().isEmpty()) left -= 29;
+        left = Math.max(2, left);
+        int top = g.guiHeight() - 16 - rows * CELL;
         for (int number = 0; number < tools.size(); number++) {
-            double turn = (number - 1) * 2 * Math.PI / 9;
-            int x = number == 0 ? cx : cx + (int) Math.round(Math.sin(turn) * RADIUS);
-            int y = number == 0 ? cy : cy - (int) Math.round(Math.cos(turn) * RADIUS);
-            float size = number == pointed ? 0.85F : 0.6F;
+            int x = left + CELL / 2 + (number % ACROSS) * CELL, y = top + CELL / 2 + (number / ACROSS) * CELL;
+            float size = number == pointed ? 0.9F : 0.65F;
             g.pose().pushPose();
             g.pose().translate(x, y, 0.0F);
             g.pose().scale(size, size, 1.0F);
@@ -65,12 +66,12 @@ class KitScreen {
             float small = (float) ((scale - 1.0D) / scale);
             g.pose().translate(x + 2.0F, y + 1.0F, 0.0F);
             g.pose().scale(small, small, 1.0F);
-            g.drawString(mc.font, String.valueOf(number), 0, 0, number == pointed ? 0xFFFFE066 : 0xFFFFFFFF);
+            g.drawString(mc.font, LABELS[number], 0, 0, number == pointed ? 0xFFFFE066 : 0xFFFFFFFF);
             g.pose().popPose();
         }
         if (pointed >= 0) {
             var name = new ItemStack(tools.get(pointed)).getHoverName();
-            g.drawString(mc.font, name, Math.max(2, cx - mc.font.width(name) / 2), cy - RADIUS - 18, 0xFFFFFFFF);
+            g.drawString(mc.font, name, left, top - 11, 0xFFFFFFFF);
         }
     }
 }

@@ -107,11 +107,6 @@ abstract class ToolItem extends Item {
         event.setCancellationResult(InteractionResult.CONSUME);
     }
 
-    // none of these tools ever breaks a block
-    static void noBreaking(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent event) {
-        if (event.getPlayer().getMainHandItem().getItem() instanceof ToolItem) event.setCanceled(true);
-    }
-
     // no block is ever broken with one of these in hand
     static void onBreak(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent event) {
         if (event.getPlayer().getMainHandItem().getItem() instanceof ToolItem) event.setCanceled(true);

@@ -35,17 +35,23 @@ class Unstick {
     }
 
     // Try roughly backwards first, then sweep around until there is open water
-    static void turnAround(PathfinderMob mob) {
+    static void turnAround(net.minecraft.world.entity.Mob mob) {
         mob.getNavigation().stop();
         double start = Math.toRadians(mob.getYRot() + 180 + mob.getRandom().nextInt(90) - 45);
-        for (int i = 0; i < 8; i++) {
-            double angle = start + i * Math.PI / 4;
-            double dx = -Math.sin(angle), dz = Math.cos(angle);
-            Vec3 to = mob.position().add(dx * 4, 0, dz * 4);
-            if (mob.level().getFluidState(BlockPos.containing(to)).is(FluidTags.WATER)
-                    && mob.getNavigation().moveTo(to.x, to.y, to.z, 1.0D)) {
-                mob.setDeltaMovement(mob.getDeltaMovement().add(dx * 0.02D, 0, dz * 0.02D));
-                return;
+        // long way out first, then shorter hops so it also works in a small shallow pool
+        for (double far : new double[] {4.0D, 2.5D, 1.2D}) {
+            for (int i = 0; i < 8; i++) {
+                double angle = start + i * Math.PI / 4;
+                double dx = -Math.sin(angle), dz = Math.cos(angle);
+                Vec3 to = mob.position().add(dx * far, 0, dz * far);
+                BlockPos at = BlockPos.containing(to);
+                if (!mob.level().getFluidState(at).is(FluidTags.WATER)
+                        || !mob.level().getBlockState(at).getCollisionShape(mob.level(), at).isEmpty()) continue;
+                if (mob.getNavigation().moveTo(to.x, to.y, to.z, 1.0D) || far < 2.0D) {
+                    mob.setYRot((float) Math.toDegrees(Math.atan2(-dx, dz)));
+                    mob.setDeltaMovement(mob.getDeltaMovement().add(dx * 0.08D, 0.02D, dz * 0.08D));
+                    return;
+                }
             }
         }
     }

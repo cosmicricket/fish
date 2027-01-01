@@ -24,7 +24,12 @@ class FishFood extends ToolItem {
         if (Math.abs(size - 1.0D) < 0.03D) size = 1.0D;
         scale.setBaseValue(size);
         animal.playSound(SoundEvents.ITEM_PICKUP, 0.6F, by > 1 ? 0.9F : 1.5F);
-        tell(player, animal.getName().getString() + " size " + String.format("%.2f", size) + "x");
+        // to chat, so the number can be looked up again and copied onto the next animal
+        long clicks = Math.round(Math.log(size) / Math.log(1.1D));
+        String from = clicks == 0 ? "normal size"
+                : Math.abs(clicks) + (Math.abs(clicks) == 1 ? " click " : " clicks ") + (clicks > 0 ? "bigger" : "smaller");
+        player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
+                animal.getName().getString() + ": " + String.format("%.2f", size) + "x (" + from + ")"));
     }
 
     @Override

@@ -51,6 +51,8 @@ public class KitButton {
             int key = event.getKey();
             if (key == KEY) KitScreen.toggle();
             else if (KitScreen.open && key >= 48 && key <= 57) KitScreen.pick(key - 48);
+            else if (KitScreen.open && key == 45) KitScreen.pick(10);          // -
+            else if (KitScreen.open && key == 61) KitScreen.pick(11);          // =
         }
 
         @SubscribeEvent

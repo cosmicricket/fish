@@ -25,7 +25,8 @@ public record KitPick(int index) implements CustomPacketPayload {
 
     // in the order of their numbers on the wheel
     private static final String[] ORDER = { "species_scanner", "stun_stick", "reinforced_net", "keeper_bell", "pen_leash",
-            "fish_food", "head_counter", "big_water_bucket", "big_empty_bucket", "euthanizer" };
+            "fish_food", "head_counter", "big_water_bucket", "big_empty_bucket", "euthanizer",
+            "camera", "glass_builder" };
 
     static List<Item> tools() {
         List<Item> all = new ArrayList<>();

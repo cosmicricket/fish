@@ -22,19 +22,19 @@ class Peace {
         }
     }
 
-    private static boolean calm(Entity e) { return e instanceof Mob && e.getPersistentData().getBoolean(KEY); }
+    private static boolean calmed(Entity e) { return e instanceof Mob && e.getPersistentData().getBoolean(KEY); }
 
     static void target(LivingChangeTargetEvent event) {
         LivingEntity prey = event.getNewAboutToBeSetTarget();
-        if (prey != null && (calm(event.getEntity()) || calm(prey))) event.setCanceled(true);
+        if (prey != null && (calmed(event.getEntity()) || calmed(prey))) event.setCanceled(true);
     }
 
     static void damage(LivingIncomingDamageEvent event) {
-        if (calm(event.getSource().getEntity())) event.setCanceled(true);
+        if (calmed(event.getSource().getEntity())) event.setCanceled(true);
     }
 
     static void tick(EntityTickEvent.Post event) {
-        if (event.getEntity() instanceof Mob mob && !mob.level().isClientSide && mob.getTarget() != null && calm(mob)) {
+        if (event.getEntity() instanceof Mob mob && !mob.level().isClientSide && mob.getTarget() != null && calmed(mob)) {
             mob.setTarget(null);
         }
     }

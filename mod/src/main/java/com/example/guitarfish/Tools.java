@@ -25,8 +25,9 @@ class Tools {
         add("fish_food", FishFood::new);
         add("keeper_bell", KeeperBell::new);
         add("euthanizer", Euthanizer::new);
-        add("species_scanner", SpeciesScanner::new);       // last: the middle of the wheel, key 0
-        add("euthanizer", Euthanizer::new);
+        add("species_scanner", SpeciesScanner::new);       // key 0
+        add("camera", CameraItem::new);
+        add("glass_builder", GlassBuilder::new);
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) ALL.forEach(item -> e.accept(item.get()));
         });
@@ -45,7 +46,8 @@ class Tools {
         NeoForge.EVENT_BUS.addListener(Peace::tick);
         NeoForge.EVENT_BUS.addListener(Pour::bucket);
         NeoForge.EVENT_BUS.addListener(KeeperBell::despawn);
-        NeoForge.EVENT_BUS.addListener(ToolItem::noBreaking);
+        NeoForge.EVENT_BUS.addListener(SteerClear::tick);
         NeoForge.EVENT_BUS.addListener(NetItem::protect);
+        NeoForge.EVENT_BUS.addListener(GlassBuilder::switched);
     }
 }
