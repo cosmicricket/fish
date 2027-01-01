@@ -46,7 +46,7 @@ public class ReefFish extends Swimmer {
     // the model's own bookkeeping for blending and banking
     float swimming, blendedAt, roll, rollBefore;
 
-    public ReefFish(EntityType<? extends ReefFish> type, Level level) {
+    public ReefFish(EntityType<? extends Swimmer> type, Level level) {
         super(type, level);
         this.moveControl = new SmoothSwimmingMoveControl(this, 85, 5, 0.02F, 0.1F, false);
         this.lookControl = new SmoothSwimmingLookControl(this, 10);
@@ -68,8 +68,6 @@ public class ReefFish extends Swimmer {
 
     static AttributeSupplier.Builder attributes(String id) {
         boolean parrot = "parrotfish".equals(body(id));
-        boolean sturdy = parrot || "squirrelfish".equals(body(id));
-        boolean wary = parrot || "stonefish".equals(body(id));
         boolean sturdy = parrot || "squirrelfish".equals(body(id));
         boolean wary = parrot || "stonefish".equals(body(id)) || "hagfish".equals(body(id));
         return Guitarfish.createAttributes()
