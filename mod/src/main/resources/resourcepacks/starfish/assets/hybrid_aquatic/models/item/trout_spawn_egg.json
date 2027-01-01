@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/trout_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71064
+   },
+   "model": "guitarfish:item/egg/bull_trout"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71065
+   },
+   "model": "guitarfish:item/egg/redband_trout"
+  }
+ ]
+}

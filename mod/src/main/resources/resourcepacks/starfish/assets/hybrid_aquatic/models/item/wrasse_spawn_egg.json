@@ -1,0 +1,14 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/wrasse_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71068
+   },
+   "model": "guitarfish:item/egg/california_sheepshead_wrasse"
+  }
+ ]
+}

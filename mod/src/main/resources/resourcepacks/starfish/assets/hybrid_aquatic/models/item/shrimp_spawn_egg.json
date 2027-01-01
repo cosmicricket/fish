@@ -1,0 +1,68 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/shrimp_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71091
+   },
+   "model": "guitarfish:item/egg/vent_shrimp"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71092
+   },
+   "model": "guitarfish:item/egg/blue_bolt_shrimp"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71093
+   },
+   "model": "guitarfish:item/egg/coonstripe_shrimp"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71094
+   },
+   "model": "guitarfish:item/egg/broken_back_shrimp"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71095
+   },
+   "model": "guitarfish:item/egg/rockpool_prawn"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71096
+   },
+   "model": "guitarfish:item/egg/skunk_cleaner_shrimp"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71097
+   },
+   "model": "guitarfish:item/egg/deep_scarlet_prawn"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71098
+   },
+   "model": "guitarfish:item/egg/cherry_shrimp"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71099
+   },
+   "model": "guitarfish:item/egg/ghost_shrimp"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71100
+   },
+   "model": "guitarfish:item/egg/sand_shrimp"
+  }
+ ]
+}

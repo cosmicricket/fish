@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/sea_urchin_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71009
+   },
+   "model": "guitarfish:item/egg/small_sea_urchin"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71010
+   },
+   "model": "guitarfish:item/egg/large_sea_urchin"
+  }
+ ]
+}

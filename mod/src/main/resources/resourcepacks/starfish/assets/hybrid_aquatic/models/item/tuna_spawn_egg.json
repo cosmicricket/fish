@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/tuna_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71066
+   },
+   "model": "guitarfish:item/egg/yellowfin_tuna"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71067
+   },
+   "model": "guitarfish:item/egg/bluefin_tuna"
+  }
+ ]
+}

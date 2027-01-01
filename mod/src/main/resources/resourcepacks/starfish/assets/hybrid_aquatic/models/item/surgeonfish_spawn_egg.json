@@ -1,0 +1,50 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/surgeonfish_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71050
+   },
+   "model": "guitarfish:item/egg/blue_tang_surgeonfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71051
+   },
+   "model": "guitarfish:item/egg/powder_blue_tang_surgeonfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71052
+   },
+   "model": "guitarfish:item/egg/yellow_tang_surgeonfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71053
+   },
+   "model": "guitarfish:item/egg/lined_surgeonfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71054
+   },
+   "model": "guitarfish:item/egg/orangeshoulder_surgeonfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71055
+   },
+   "model": "guitarfish:item/egg/sohal_surgeonfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71056
+   },
+   "model": "guitarfish:item/egg/unicornfish_surgeonfish"
+  }
+ ]
+}

@@ -23,6 +23,7 @@ public class NewFishClient {
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions e) {
         e.registerLayerDefinition(layer("BabySeaTurtle"), BabySeaTurtleModel::createLayer);
+        e.registerLayerDefinition(layer("BlackDiamondRay"), BlackDiamondRayModel::createLayer);
         e.registerLayerDefinition(layer("CodFish"), CodFishModel::createLayer);
         e.registerLayerDefinition(layer("DogfacePuffer"), DogfacePufferModel::createLayer);
         e.registerLayerDefinition(layer("Fugu"), FuguModel::createLayer);
@@ -64,6 +65,7 @@ public class NewFishClient {
             case "atlantic_cod" -> new CodFishModel(context.bakeLayer(layer("CodFish")));
             case "haddock" -> new CodFishModel(context.bakeLayer(layer("CodFish")));
             case "pollock" -> new CodFishModel(context.bakeLayer(layer("CodFish")));
+            case "black_diamond_ray" -> new BlackDiamondRayModel(context.bakeLayer(layer("BlackDiamondRay")));
             case "goliath_tigerfish" -> new GoliathTigerfishModel(context.bakeLayer(layer("GoliathTigerfish")));
             case "longnose_gar" -> new LongnoseGarModel(context.bakeLayer(layer("LongnoseGar")));
             case "spotted_gar" -> new SpottedGarModel(context.bakeLayer(layer("SpottedGar")));

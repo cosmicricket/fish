@@ -1,0 +1,56 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/clownfish_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71016
+   },
+   "model": "guitarfish:item/egg/ocellaris_clownfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71017
+   },
+   "model": "guitarfish:item/egg/clarkii_clownfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71018
+   },
+   "model": "guitarfish:item/egg/tomato_clownfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71019
+   },
+   "model": "guitarfish:item/egg/pink_skunk_clownfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71020
+   },
+   "model": "guitarfish:item/egg/orange_skunk_clownfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71021
+   },
+   "model": "guitarfish:item/egg/cinnamon_clownfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71022
+   },
+   "model": "guitarfish:item/egg/percula_clownfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71023
+   },
+   "model": "guitarfish:item/egg/whiteband_clownfish"
+  }
+ ]
+}

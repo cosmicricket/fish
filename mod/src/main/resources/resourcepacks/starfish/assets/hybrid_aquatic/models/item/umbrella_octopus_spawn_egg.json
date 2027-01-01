@@ -1,0 +1,44 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/umbrella_octopus_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71114
+   },
+   "model": "guitarfish:item/egg/algae_octopus"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71115
+   },
+   "model": "guitarfish:item/egg/atlantic_pygmy_octopus"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71116
+   },
+   "model": "guitarfish:item/egg/flapjack_octopus"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71117
+   },
+   "model": "guitarfish:item/egg/dumbo_octopus"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71118
+   },
+   "model": "guitarfish:item/egg/mimic_octopus"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71119
+   },
+   "model": "guitarfish:item/egg/star_sucker_pygmy_octopus"
+  }
+ ]
+}

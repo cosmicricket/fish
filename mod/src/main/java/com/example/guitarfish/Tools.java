@@ -42,6 +42,7 @@ class Tools {
         NeoForge.EVENT_BUS.addListener(PenLeash::hold);
         NeoForge.EVENT_BUS.addListener(ToolItem::onBreak);
         NeoForge.EVENT_BUS.addListener(Steady::join);
+        NeoForge.EVENT_BUS.addListener(SmallCory::join);
         NeoForge.EVENT_BUS.addListener(Steady::leave);
         NeoForge.EVENT_BUS.addListener(Steady::tick);
         NeoForge.EVENT_BUS.addListener(Peace::target);

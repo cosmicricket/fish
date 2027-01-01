@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/boxfish_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71011
+   },
+   "model": "guitarfish:item/egg/longhorn_cowfish_boxfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71012
+   },
+   "model": "guitarfish:item/egg/whitespotted_boxfish"
+  }
+ ]
+}

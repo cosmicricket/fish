@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.CustomModelData;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
 // A spawn egg for each Hybrid Aquatic variant, and natural colours for their starfish.
@@ -131,6 +132,9 @@ class HybridVariants {
     // their thirteen decorator crab skins, repainted, in the order their code picks them
     private static final String[] DECORATORS = { "Sponge Cap Decorator Crab", "Orange Sponge Decorator Crab", "Coralline Algae Decorator Crab", "Sea Fan Decorator Crab", "Hydroid Decorator Crab", "Mossy Debris Decorator Crab", "Graceful Decorator Crab", "Barnacle Rubble Decorator Crab", "Anemone Carrier Decorator Crab", "Plumose Anemone Decorator Crab", "Strawberry Anemone Decorator Crab", "Zoanthid Decorator Crab", "Staghorn Coral Decorator Crab" };
 
+    // their six umbrella octopus colours repainted as small octopuses, in the order their code picks them
+    private static final String[] SMALL_OCTOPUSES = { "Algae Octopus", "Atlantic Pygmy Octopus", "Flapjack Octopus", "Dumbo Octopus", "Mimic Octopus", "Star-sucker Pygmy Octopus" };
+
     static List<ItemStack> eggs() {
         List<ItemStack> eggs = new ArrayList<>();
         for (String[] row : ALL) {
@@ -154,6 +158,11 @@ class HybridVariants {
             tagSkin(animal, i);
             add(eggs, "decorator_crab", DECORATORS[i], animal);
         }
+        for (int i = 0; i < SMALL_OCTOPUSES.length; i++) {
+            CompoundTag animal = new CompoundTag();
+            tagSkin(animal, i);
+            add(eggs, "umbrella_octopus", SMALL_OCTOPUSES[i], animal);
+        }
         for (Look look : STARS) {
             CompoundTag animal = new CompoundTag();
             paint(animal, look);
@@ -169,6 +178,7 @@ class HybridVariants {
         if (!id.getNamespace().equals("hybrid_aquatic")) return plain;
         if (id.getPath().equals("shrimp")) return SHRIMP[skin(animal.getUUID().getLeastSignificantBits(), SHRIMP.length)];
         if (id.getPath().equals("decorator_crab")) return DECORATORS[skin(animal.getUUID().getLeastSignificantBits(), DECORATORS.length)];
+        if (id.getPath().equals("umbrella_octopus")) return SMALL_OCTOPUSES[skin(animal.getUUID().getLeastSignificantBits(), SMALL_OCTOPUSES.length)];
         CompoundTag tag = animal.saveWithoutId(new CompoundTag());
         String type = tag.getString("Type");
         if (type.isEmpty()) return plain;
@@ -214,6 +224,8 @@ class HybridVariants {
         animal.putString("id", "hybrid_aquatic:" + id);
         ItemStack stack = new ItemStack(egg.get());
         stack.set(DataComponents.ENTITY_DATA, CustomData.of(animal));
+        Integer look = EggLooks.NUMBERS.get(name);
+        if (look != null) stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(look));
         stack.set(DataComponents.ITEM_NAME, Component.literal(grouped(id, name) + " Spawn Egg"));
         eggs.add(stack);
     }
@@ -227,6 +239,7 @@ class HybridVariants {
         }
         String end = " " + group;
         String variant = !name.equals("Mahi Mahi") && name.endsWith(end) ? name.substring(0, name.length() - end.length()) : name;
+        if (id.equals("umbrella_octopus")) return "Small Octopus: " + name.replace(" Octopus", "");
         return group + ": " + variant;
     }
 
@@ -243,9 +256,10 @@ class HybridVariants {
         if (event.getLevel().isClientSide()) return;
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(star.getType());
         if (!id.getNamespace().equals("hybrid_aquatic")) return;
-        if (id.getPath().equals("lobster") || id.getPath().equals("shrimp") || id.getPath().equals("decorator_crab")) {
+        if (id.getPath().equals("lobster") || id.getPath().equals("shrimp") || id.getPath().equals("decorator_crab") || id.getPath().equals("umbrella_octopus")) {
             // Hybrid Aquatic picks the skin from the UUID: two clawless lobsters, ten shrimp, thirteen decorators
-            int skins = id.getPath().equals("shrimp") ? SHRIMP.length : id.getPath().equals("lobster") ? 2 : DECORATORS.length;
+            int skins = id.getPath().equals("shrimp") ? SHRIMP.length : id.getPath().equals("lobster") ? 2
+                    : id.getPath().equals("umbrella_octopus") ? SMALL_OCTOPUSES.length : DECORATORS.length;
             for (int want = 0; want < skins; want++) {
                 if (!star.getTags().contains("guitarfish_skin_" + want)) continue;
                 while (skin(star.getUUID().getLeastSignificantBits(), skins) != want) star.setUUID(UUID.randomUUID());

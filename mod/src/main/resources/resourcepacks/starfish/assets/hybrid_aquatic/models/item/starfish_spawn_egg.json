@@ -1,0 +1,80 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/starfish_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71120
+   },
+   "model": "guitarfish:item/egg/purple_ochre_starfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71121
+   },
+   "model": "guitarfish:item/egg/rust_ochre_starfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71122
+   },
+   "model": "guitarfish:item/egg/royal_starfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71123
+   },
+   "model": "guitarfish:item/egg/chocolate_chip_starfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71124
+   },
+   "model": "guitarfish:item/egg/blue_linckia_starfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71125
+   },
+   "model": "guitarfish:item/egg/leather_starfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71126
+   },
+   "model": "guitarfish:item/egg/violet_starfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71127
+   },
+   "model": "guitarfish:item/egg/bat_starfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71128
+   },
+   "model": "guitarfish:item/egg/giant_spined_starfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71129
+   },
+   "model": "guitarfish:item/egg/purple_brittlestar_starfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71130
+   },
+   "model": "guitarfish:item/egg/red_brittlestar_starfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71131
+   },
+   "model": "guitarfish:item/egg/orange_brittlestar_starfish"
+  }
+ ]
+}

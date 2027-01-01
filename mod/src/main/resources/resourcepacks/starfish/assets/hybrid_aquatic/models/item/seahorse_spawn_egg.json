@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/seahorse_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71044
+   },
+   "model": "guitarfish:item/egg/common_seahorse"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71045
+   },
+   "model": "guitarfish:item/egg/pygmy_seahorse"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71046
+   },
+   "model": "guitarfish:item/egg/thorny_seahorse"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71047
+   },
+   "model": "guitarfish:item/egg/big_belly_seahorse"
+  }
+ ]
+}

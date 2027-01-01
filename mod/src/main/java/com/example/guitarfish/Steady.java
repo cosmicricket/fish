@@ -46,6 +46,11 @@ public class Steady {
         boolean fishy = name.contains("shark") || name.contains("fish") && !name.contains("star") && !name.contains("cray") && !name.contains("craw")
                 && !name.contains("jelly") && !name.contains("cuttle");
         if (mod.equals("guitarfish") || named(name, LEAVE) && !fishy) return false;
+        if (mod.equals("koopascritters") && name.equals("ocellate_river_ray")) return true;
+        // Hybrid Aquatic's schoolers keep their own schooling, only slowed by Calm
+        for (Class<?> c = entity.getClass(); c != null; c = c.getSuperclass()) {
+            if (c.getSimpleName().equals("BaseSchoolingFishEntity")) return false;
+        }
         // Tide's tuna already moves the way it should
         if (mod.equals("tide") && name.contains("tuna")) return false;
         // most of Tide's fish are built on its own base class, not on vanilla's fish
@@ -63,6 +68,9 @@ public class Steady {
         boolean big = width >= 0.9F || name.contains("shark") || name.contains("tuna") || name.contains("marlin");
         float speed = big ? 0.028F : width < 0.45F ? 0.018F : 0.022F;
         float turn = big ? 1.3F : 2.0F;
+        if (name.equals("ocellate_river_ray") || name.contains("flounder")) {
+            return new Glide.Style(0.016F, 1.6F, 0.020F, 0.0F, 0.0F, 0.35F, Glide.Depth.FLOOR);
+        }
         if (name.equals("arapaima")) return new Glide.Style(0.016F, 0.8F, 0.004F, 0.35F, 0.90F, 0.35F);
         if (named(name, HEAVY) && !named(name, BOTTOM)) return new Glide.Style(0.018F, 1.0F, 0.004F, 0.10F, 0.80F, 0.30F);
         if (named(name, BOTTOM)) return new Glide.Style(speed * 0.85F, turn, 0.005F, 0.02F, 0.35F, 0.25F);

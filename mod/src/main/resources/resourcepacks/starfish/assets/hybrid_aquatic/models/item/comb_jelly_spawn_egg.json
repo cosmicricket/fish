@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/comb_jelly_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71071
+   },
+   "model": "guitarfish:item/egg/sea_walnut_comb_jelly"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71072
+   },
+   "model": "guitarfish:item/egg/bloodybelly_comb_jelly"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/ocean_sunfish_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71032
+   },
+   "model": "guitarfish:item/egg/common_ocean_sunfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71033
+   },
+   "model": "guitarfish:item/egg/hoodwinker_ocean_sunfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71034
+   },
+   "model": "guitarfish:item/egg/sharptail_ocean_sunfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71035
+   },
+   "model": "guitarfish:item/egg/giant_ocean_sunfish"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/tetra_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71057
+   },
+   "model": "guitarfish:item/egg/neon_tetra"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71058
+   },
+   "model": "guitarfish:item/egg/black_neon_tetra"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71059
+   },
+   "model": "guitarfish:item/egg/green_neon_tetra"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71060
+   },
+   "model": "guitarfish:item/egg/cardinal_tetra"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71061
+   },
+   "model": "guitarfish:item/egg/rummynose_tetra"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71062
+   },
+   "model": "guitarfish:item/egg/ember_tetra"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71063
+   },
+   "model": "guitarfish:item/egg/blind_cave_tetra"
+  }
+ ]
+}

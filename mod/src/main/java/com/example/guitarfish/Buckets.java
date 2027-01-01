@@ -35,26 +35,23 @@ class Buckets {
             } else {
                 tries.add(TankFill.open(level.getBlockState(clicked)) ? clicked : clicked.relative(hit.getDirection()));
             }
-            // the smallest closed space wins, and never the one you are standing in unless you sneak
+            // the smallest closed space wins, preferring one you are not standing in
             BlockPos at = null;
             int smallest = Integer.MAX_VALUE;
-            boolean roomOnly = false;
+            boolean inside = true;
             for (BlockPos start : tries) {
                 Set<BlockPos> space = TankFill.space(level, start);
                 if (space == null) continue;
-                if (!player.isShiftKeyDown() && (space.contains(player.blockPosition())
-                        || space.contains(BlockPos.containing(player.getEyePosition())))) {
-                    roomOnly = true;
-                    continue;
-                }
-                if (space.size() < smallest) {
+                boolean here = space.contains(player.blockPosition())
+                        || space.contains(BlockPos.containing(player.getEyePosition()));
+                if (at == null || inside && !here || inside == here && space.size() < smallest) {
+                    inside = here;
                     smallest = space.size();
                     at = start;
                 }
             }
             if (at == null) {
-                tell(player, roomOnly ? "That would flood where you're standing: check for a gap in the glass"
-                        : "Not closed in at this height");
+                tell(player, "Not closed in at this height");
                 return;
             }
             int done = TankFill.fillNow(level, at);

@@ -1,0 +1,26 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/carp_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71013
+   },
+   "model": "guitarfish:item/egg/common_carp"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71014
+   },
+   "model": "guitarfish:item/egg/prussian_carp"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71015
+   },
+   "model": "guitarfish:item/egg/koi_carp"
+  }
+ ]
+}

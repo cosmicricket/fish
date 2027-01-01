@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/lobster_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71087
+   },
+   "model": "guitarfish:item/egg/american_lobster"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71088
+   },
+   "model": "guitarfish:item/egg/california_spiny_lobster"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71089
+   },
+   "model": "guitarfish:item/egg/hawaiian_spiny_lobster"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71090
+   },
+   "model": "guitarfish:item/egg/hawaiian_regal_slipper_lobster"
+  }
+ ]
+}

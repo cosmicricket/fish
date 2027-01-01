@@ -1,0 +1,26 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/rockfish_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71038
+   },
+   "model": "guitarfish:item/egg/vermilion_rockfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71039
+   },
+   "model": "guitarfish:item/egg/copper_rockfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71040
+   },
+   "model": "guitarfish:item/egg/yelloweye_rockfish"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/sea_nettle_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71073
+   },
+   "model": "guitarfish:item/egg/pacific_sea_nettle"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71074
+   },
+   "model": "guitarfish:item/egg/compass_sea_nettle"
+  }
+ ]
+}

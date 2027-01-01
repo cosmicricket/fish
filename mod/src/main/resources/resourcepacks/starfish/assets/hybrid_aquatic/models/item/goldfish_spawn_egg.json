@@ -1,0 +1,44 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/goldfish_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71024
+   },
+   "model": "guitarfish:item/egg/fantail_goldfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71025
+   },
+   "model": "guitarfish:item/egg/ryukin_goldfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71026
+   },
+   "model": "guitarfish:item/egg/telescope_goldfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71027
+   },
+   "model": "guitarfish:item/egg/bubble_eye_goldfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71028
+   },
+   "model": "guitarfish:item/egg/common_goldfish"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71029
+   },
+   "model": "guitarfish:item/egg/shubunkin_goldfish"
+  }
+ ]
+}

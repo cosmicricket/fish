@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/mahi_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71030
+   },
+   "model": "guitarfish:item/egg/mahi_mahi"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71031
+   },
+   "model": "guitarfish:item/egg/pompano_mahi"
+  }
+ ]
+}

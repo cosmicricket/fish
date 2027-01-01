@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/sea_slug_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71007
+   },
+   "model": "guitarfish:item/egg/spotted_sea_hare_sea_slug"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71008
+   },
+   "model": "guitarfish:item/egg/nudibranch_sea_slug"
+  }
+ ]
+}

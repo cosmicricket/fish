@@ -33,7 +33,7 @@ class NewFish {
             new Kind("atlantic_cod", 0.38F, 0.43F, 0x6C5A32, 0xC4BA98, 1.40F),
             new Kind("haddock", 0.30F, 0.34F, 0x52545E, 0xC8CACC, 1.10F),
             new Kind("pollock", 0.34F, 0.38F, 0x2E3A32, 0x88908A, 1.25F),
-            new Kind("goliath_tigerfish", 0.48F, 0.72F, 0x96A29C, 0xDE5822, 1.15F),
+            new Kind("goliath_tigerfish", 0.48F, 0.72F, 0x96A29C, 0xDE5822, 1.05F),
             new Kind("longnose_gar", 0.30F, 0.38F, 0x90803E, 0x362C18, 1.07F),
             new Kind("spotted_gar", 0.30F, 0.28F, 0x6A4A32, 0x281C14, 0.80F),
             new Kind("dogface_puffer", 0.74F, 0.55F, 0xD6C8B8, 0xC48A48, 0.71F),
@@ -44,7 +44,8 @@ class NewFish {
             new Kind("hawksbill_sea_turtle", 0.83F, 0.28F, 0x86421C, 0xD8AA6C, 0.63F),
             new Kind("olive_ridley_sea_turtle", 0.79F, 0.27F, 0x727238, 0xB2AE70, 0.60F),
             new Kind("leatherback_sea_turtle", 1.56F, 0.53F, 0x2C323E, 0xD6DADE, 1.18F),
-            new Kind("baby_sea_turtle", 0.28F, 0.14F, 0x36405A, 0xCECABA, 0.14F)
+            new Kind("baby_sea_turtle", 0.28F, 0.14F, 0x36405A, 0xCECABA, 0.14F),
+            new Kind("black_diamond_ray", 0.70F, 0.20F, 0x1D1C20, 0xECEAE0, 1.00F)
     };
 
     static final Map<Kind, DeferredHolder<EntityType<?>, EntityType<Swimmer>>> TYPES = new LinkedHashMap<>();

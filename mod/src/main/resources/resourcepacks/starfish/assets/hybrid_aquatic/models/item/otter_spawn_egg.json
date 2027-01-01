@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/otter_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71085
+   },
+   "model": "guitarfish:item/egg/river_otter"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71086
+   },
+   "model": "guitarfish:item/egg/sea_otter"
+  }
+ ]
+}

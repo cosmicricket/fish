@@ -1,0 +1,44 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/orca_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71079
+   },
+   "model": "guitarfish:item/egg/black_orca"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71080
+   },
+   "model": "guitarfish:item/egg/gray_orca"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71081
+   },
+   "model": "guitarfish:item/egg/navy_orca"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71082
+   },
+   "model": "guitarfish:item/egg/purple_orca"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71083
+   },
+   "model": "guitarfish:item/egg/tan_orca"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71084
+   },
+   "model": "guitarfish:item/egg/brown_orca"
+  }
+ ]
+}

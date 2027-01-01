@@ -1,0 +1,26 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/seadragon_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71041
+   },
+   "model": "guitarfish:item/egg/leafy_seadragon"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71042
+   },
+   "model": "guitarfish:item/egg/weedy_seadragon"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71043
+   },
+   "model": "guitarfish:item/egg/ruby_seadragon"
+  }
+ ]
+}

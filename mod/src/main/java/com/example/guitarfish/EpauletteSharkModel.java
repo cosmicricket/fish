@@ -7,13 +7,17 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
 
 public class EpauletteSharkModel extends HierarchicalModel<Guitarfish> {
-    private final ModelPart root, tail1, tail2, tail3;
+    private final ModelPart root, tail1, tail2, tail3, frontLeft, frontRight, backLeft, backRight;
 
     public EpauletteSharkModel(ModelPart root) {
         this.root = root;
         this.tail1 = root.getChild("body").getChild("tail1");
         this.tail2 = tail1.getChild("tail2");
         this.tail3 = tail2.getChild("tail3");
+        this.frontLeft = root.getChild("body").getChild("p7");
+        this.frontRight = root.getChild("body").getChild("p10");
+        this.backLeft = tail1.getChild("p8");
+        this.backRight = tail1.getChild("p11");
     }
 
     public static LayerDefinition createLayer() {
@@ -77,8 +81,27 @@ public class EpauletteSharkModel extends HierarchicalModel<Guitarfish> {
     @Override
     public ModelPart root() { return root; }
 
+    // a fin sweeps back along the ground, then lifts as it swings forward
+    private static void step(ModelPart fin, float phase, float push, float side) {
+        fin.yRot += Mth.sin(phase) * 0.7F * push * side;
+        fin.zRot -= Math.max(0.0F, Mth.cos(phase)) * 0.45F * push * side;
+    }
+
     @Override
     public void setupAnim(Guitarfish e, float swing, float amount, float age, float yaw, float pitch) {
+        root.getAllParts().forEach(ModelPart::resetPose);
+        if (!e.isInWater()) {
+            // walking: opposite corners step together while the body swings side to side
+            float stride = swing * 1.6F, push = Math.min(1.0F, amount * 3.0F);
+            step(frontLeft, stride, push, 1.0F);
+            step(backRight, stride, push, -1.0F);
+            step(frontRight, stride + Mth.PI, push, -1.0F);
+            step(backLeft, stride + Mth.PI, push, 1.0F);
+            tail1.yRot = Mth.sin(stride) * 0.22F * push;
+            tail2.yRot = Mth.sin(stride - 0.9F) * 0.25F * push;
+            tail3.yRot = Mth.sin(stride - 1.8F) * 0.28F * push;
+            return;
+        }
         float speed = 0.15F;
         float power = 0.7F;
         tail1.yRot = Mth.sin(age * speed) * 0.1F * power;

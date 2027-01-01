@@ -1,0 +1,26 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/octopus_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71002
+   },
+   "model": "guitarfish:item/egg/common_octopus"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71003
+   },
+   "model": "guitarfish:item/egg/coconut_octopus"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71004
+   },
+   "model": "guitarfish:item/egg/blue_ringed_octopus"
+  }
+ ]
+}

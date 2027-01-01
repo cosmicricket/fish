@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/dugong_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71075
+   },
+   "model": "guitarfish:item/egg/plain_dugong"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71076
+   },
+   "model": "guitarfish:item/egg/mossy_dugong"
+  }
+ ]
+}

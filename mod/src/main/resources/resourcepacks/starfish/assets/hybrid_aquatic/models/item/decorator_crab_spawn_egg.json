@@ -1,0 +1,86 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/decorator_crab_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71101
+   },
+   "model": "guitarfish:item/egg/sponge_cap_decorator_crab"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71102
+   },
+   "model": "guitarfish:item/egg/orange_sponge_decorator_crab"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71103
+   },
+   "model": "guitarfish:item/egg/coralline_algae_decorator_crab"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71104
+   },
+   "model": "guitarfish:item/egg/sea_fan_decorator_crab"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71105
+   },
+   "model": "guitarfish:item/egg/hydroid_decorator_crab"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71106
+   },
+   "model": "guitarfish:item/egg/mossy_debris_decorator_crab"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71107
+   },
+   "model": "guitarfish:item/egg/graceful_decorator_crab"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71108
+   },
+   "model": "guitarfish:item/egg/barnacle_rubble_decorator_crab"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71109
+   },
+   "model": "guitarfish:item/egg/anemone_carrier_decorator_crab"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71110
+   },
+   "model": "guitarfish:item/egg/plumose_anemone_decorator_crab"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71111
+   },
+   "model": "guitarfish:item/egg/strawberry_anemone_decorator_crab"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71112
+   },
+   "model": "guitarfish:item/egg/zoanthid_decorator_crab"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71113
+   },
+   "model": "guitarfish:item/egg/staghorn_coral_decorator_crab"
+  }
+ ]
+}

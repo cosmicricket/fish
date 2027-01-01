@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "hybrid_aquatic:item/manatee_spawn_egg"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 71077
+   },
+   "model": "guitarfish:item/egg/plain_manatee"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71078
+   },
+   "model": "guitarfish:item/egg/mossy_manatee"
+  }
+ ]
+}
