@@ -95,7 +95,7 @@ class HybridVariants {
         { "surgeonfish", "unicornfish", "Unicornfish Surgeonfish" },
         { "tetra", "neon_tetra", "Neon Tetra" },
         { "tetra", "black_neon_tetra", "Black Neon Tetra" },
-        { "tetra", "green_neon_tetra", "Green Neon Tetra" },
+        { "tetra", "green_neon_tetra", "Serpae Tetra" },
         { "tetra", "cardinal_tetra", "Cardinal Tetra" },
         { "tetra", "rummynose_tetra", "Rummynose Tetra" },
         { "tetra", "ember_tetra", "Ember Tetra" },

@@ -37,6 +37,22 @@ public class NewFishClient {
         e.registerLayerDefinition(layer("LongnoseGar"), LongnoseGarModel::createLayer);
         e.registerLayerDefinition(layer("MaleSockeye"), MaleSockeyeModel::createLayer);
         e.registerLayerDefinition(layer("OliveRidleySeaTurtle"), OliveRidleySeaTurtleModel::createLayer);
+        e.registerLayerDefinition(layer("EmperorAngelfish"), ReefFishModel::emperorAngelfish);
+        e.registerLayerDefinition(layer("CopperbandButterflyfish"), ReefFishModel::copperbandButterflyfish);
+        e.registerLayerDefinition(layer("FoxfaceRabbitfish"), ReefFishModel::foxfaceRabbitfish);
+        e.registerLayerDefinition(layer("SailfinTang"), ReefFishModel::sailfinTang);
+        e.registerLayerDefinition(layer("MoorishIdol"), ReefFishModel::moorishIdol);
+        e.registerLayerDefinition(layer("BlueGreenChromis"), ReefFishModel::blueGreenChromis);
+        e.registerLayerDefinition(layer("BlueChromis"), ReefFishModel::blueChromis);
+        e.registerLayerDefinition(layer("PinkAnthias"), ReefFishModel::pinkAnthias);
+        e.registerLayerDefinition(layer("TidepoolSculpin"), ReefFishModel::tidepoolSculpin);
+        e.registerLayerDefinition(layer("BanggaiCardinalfish"), ReefFishModel::banggaiCardinalfish);
+        e.registerLayerDefinition(layer("Firefish"), ReefFishModel::firefish);
+        e.registerLayerDefinition(layer("RoyalGramma"), ReefFishModel::royalGramma);
+        e.registerLayerDefinition(layer("PajamaCardinalfish"), ReefFishModel::pajamaCardinalfish);
+        e.registerLayerDefinition(layer("Lamprey"), ReefFishModel::lamprey);
+        e.registerLayerDefinition(layer("Garibaldi"), ReefFishModel::garibaldi);
+        e.registerLayerDefinition(layer("NapoleonWrasse"), ReefFishModel::napoleonWrasse);
         e.registerLayerDefinition(layer("Salmonid"), SalmonidModel::createLayer);
         e.registerLayerDefinition(layer("SpottedGar"), SpottedGarModel::createLayer);
     }
@@ -78,6 +94,22 @@ public class NewFishClient {
             case "olive_ridley_sea_turtle" -> new OliveRidleySeaTurtleModel(context.bakeLayer(layer("OliveRidleySeaTurtle")));
             case "leatherback_sea_turtle" -> new LeatherbackSeaTurtleModel(context.bakeLayer(layer("LeatherbackSeaTurtle")));
             case "baby_sea_turtle" -> new BabySeaTurtleModel(context.bakeLayer(layer("BabySeaTurtle")));
+            case "emperor_angelfish" -> new ReefFishModel(context.bakeLayer(layer("EmperorAngelfish")), id);
+            case "copperband_butterflyfish" -> new ReefFishModel(context.bakeLayer(layer("CopperbandButterflyfish")), id);
+            case "foxface_rabbitfish" -> new ReefFishModel(context.bakeLayer(layer("FoxfaceRabbitfish")), id);
+            case "sailfin_tang" -> new ReefFishModel(context.bakeLayer(layer("SailfinTang")), id);
+            case "moorish_idol" -> new ReefFishModel(context.bakeLayer(layer("MoorishIdol")), id);
+            case "blue_green_chromis" -> new ReefFishModel(context.bakeLayer(layer("BlueGreenChromis")), id);
+            case "blue_chromis" -> new ReefFishModel(context.bakeLayer(layer("BlueChromis")), id);
+            case "pink_anthias" -> new ReefFishModel(context.bakeLayer(layer("PinkAnthias")), id);
+            case "tidepool_sculpin" -> new ReefFishModel(context.bakeLayer(layer("TidepoolSculpin")), id);
+            case "banggai_cardinalfish" -> new ReefFishModel(context.bakeLayer(layer("BanggaiCardinalfish")), id);
+            case "firefish" -> new ReefFishModel(context.bakeLayer(layer("Firefish")), id);
+            case "royal_gramma" -> new ReefFishModel(context.bakeLayer(layer("RoyalGramma")), id);
+            case "pajama_cardinalfish" -> new ReefFishModel(context.bakeLayer(layer("PajamaCardinalfish")), id);
+            case "lamprey" -> new ReefFishModel(context.bakeLayer(layer("Lamprey")), id);
+            case "garibaldi" -> new ReefFishModel(context.bakeLayer(layer("Garibaldi")), id);
+            case "napoleon_wrasse" -> new ReefFishModel(context.bakeLayer(layer("NapoleonWrasse")), id);
             default -> throw new IllegalStateException(id);
         };
     }
@@ -104,7 +136,7 @@ public class NewFishClient {
         @Override
         protected void setupRotations(Swimmer e, PoseStack pose, float bob, float yaw, float partial, float scale) {
             super.setupRotations(e, pose, bob, yaw, partial, scale);
-            if (!e.isInWater() && !kind.turtle()) pose.mulPose(Axis.ZP.rotationDegrees(4F * (float) Math.sin(bob * 0.2F)));
+            if (!e.isInWater() && !kind.turtle() && ReefFish.body(kind.id()) == null) pose.mulPose(Axis.ZP.rotationDegrees(4F * (float) Math.sin(bob * 0.2F)));
         }
     }
 }

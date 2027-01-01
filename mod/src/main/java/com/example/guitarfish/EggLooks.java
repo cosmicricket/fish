@@ -63,7 +63,7 @@ class EggLooks {
             Map.entry("Unicornfish Surgeonfish", 71056),
             Map.entry("Neon Tetra", 71057),
             Map.entry("Black Neon Tetra", 71058),
-            Map.entry("Green Neon Tetra", 71059),
+            Map.entry("Serpae Tetra", 71059),
             Map.entry("Cardinal Tetra", 71060),
             Map.entry("Rummynose Tetra", 71061),
             Map.entry("Ember Tetra", 71062),

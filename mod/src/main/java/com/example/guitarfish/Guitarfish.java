@@ -63,6 +63,9 @@ public class Guitarfish extends AbstractFish {
         goalSelector.addGoal(1, new FloorCruiseGoal(this));
     }
 
+    // true for kinds that run on goals and controls of their own
+    protected boolean plain() { return false; }
+
     // the guitarfish hugs the floor, as do the kinds that override this
     protected boolean staysOnBottom() { return getClass() == Guitarfish.class; }
 
@@ -80,7 +83,7 @@ public class Guitarfish extends AbstractFish {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (level().isClientSide) return;
+        if (level().isClientSide || plain()) return;
         if (glide != null) {
             if (isInWater()) {
                 if (level().getBlockState(blockPosition()).getBlock() instanceof TankGlassBlock) {

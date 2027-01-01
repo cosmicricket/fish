@@ -24,7 +24,7 @@ class KeeperBell extends ToolItem {
                 .withStyle(net.minecraft.ChatFormatting.GREEN));
     }
 
-    // right click: freeze and protect everything in view; right click again to let them all go
+    // right click: freeze and protect everything within 32 blocks; right click again to let them all go
     @Override
     void right(ServerPlayer player, ItemStack stack) {
         var around = player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(48.0D));
@@ -34,13 +34,10 @@ class KeeperBell extends ToolItem {
             tell(player, "Unfroze " + held.size());
             return;
         }
-        var eye = player.getEyePosition();
-        var look = player.getViewVector(1.0F);
         int count = 0;
+        // every animal around, in view or not, behind glass or not
         for (Mob mob : around) {
-            var to = mob.getBoundingBox().getCenter().subtract(eye);
-            // in front of you, within reach, and not hidden behind a wall or glass
-            if (!mob.isAlive() || to.length() > RANGE || to.normalize().dot(look) < 0.6D || !player.hasLineOfSight(mob)) continue;
+            if (!mob.isAlive() || mob.distanceToSqr(player) > RANGE * RANGE) continue;
             mob.getPersistentData().putBoolean(StunStick.HELD, mob.isInvulnerable());
             mob.setInvulnerable(true);
             StunStick.freeze(mob);
@@ -55,5 +52,5 @@ class KeeperBell extends ToolItem {
     }
 
     @Override
-    String help() { return "Left click: protect everything within 20 blocks for good. Right click: freeze what you see, again to unfreeze."; }
+    String help() { return "Left click: protect everything within 20 blocks for good. Right click: freeze everything within 32 blocks, again to unfreeze."; }
 }

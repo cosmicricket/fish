@@ -18,6 +18,8 @@ public class Calm {
     // how much of each step this kind actually covers
     public static double pace(Entity entity) {
         String name = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath();
+        // the reef fish go at the pace of the Hybrid Aquatic fish they are built on
+        if (entity instanceof ReefFish) return "parrotfish".equals(ReefFish.body(name)) ? 0.75D : 0.60D;
         if (named(name, TINY)) return 0.40D;
         if (named(name, BIG)) return 1.0D;
         if (named(name, SMALL)) return 0.60D;
@@ -32,6 +34,7 @@ public class Calm {
     }
 
     public static boolean slows(Entity entity) {
+        if (entity instanceof ReefFish) return true;
         String mod = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getNamespace();
         if (!mod.equals("tide") && !mod.equals("hybrid_aquatic")) return false;
         if (entity instanceof AbstractFish) return true;

@@ -13,6 +13,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class CalmTailMixin {
     @Inject(method = "getBob", at = @At("RETURN"), cancellable = true, require = 0)
     private void guitarfishSlower(LivingEntity entity, float partialTick, CallbackInfoReturnable<Float> cir) {
+        // a frozen animal holds its pose: tails and fins run off this clock
+        if (entity instanceof net.minecraft.world.entity.Mob mob && mob.isNoAi()) {
+            cir.setReturnValue(0.0F);
+            return;
+        }
         if (entity.isInWater()
                 && BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getNamespace().equals("tide")) {
             cir.setReturnValue(cir.getReturnValueF() * 0.65F);

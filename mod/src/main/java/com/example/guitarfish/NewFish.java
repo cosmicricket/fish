@@ -45,14 +45,32 @@ class NewFish {
             new Kind("olive_ridley_sea_turtle", 0.79F, 0.27F, 0x727238, 0xB2AE70, 0.60F),
             new Kind("leatherback_sea_turtle", 1.56F, 0.53F, 0x2C323E, 0xD6DADE, 1.18F),
             new Kind("baby_sea_turtle", 0.28F, 0.14F, 0x36405A, 0xCECABA, 0.14F),
-            new Kind("black_diamond_ray", 0.70F, 0.20F, 0x1D1C20, 0xECEAE0, 1.00F)
+            new Kind("black_diamond_ray", 0.70F, 0.20F, 0x1D1C20, 0xECEAE0, 1.00F),
+            // reef fish on Hybrid Aquatic body shapes, with their own egg pictures (white = no tint)
+            new Kind("emperor_angelfish", 0.40F, 0.35F, 0xFFFFFF, 0xFFFFFF, 1.00F),
+            new Kind("copperband_butterflyfish", 0.34F, 0.30F, 0xFFFFFF, 0xFFFFFF, 0.85F),
+            new Kind("foxface_rabbitfish", 0.36F, 0.32F, 0xFFFFFF, 0xFFFFFF, 0.90F),
+            new Kind("sailfin_tang", 0.40F, 0.35F, 0xFFFFFF, 0xFFFFFF, 1.00F),
+            new Kind("moorish_idol", 0.38F, 0.33F, 0xFFFFFF, 0xFFFFFF, 0.95F),
+            new Kind("garibaldi", 0.41F, 0.41F, 0xFFFFFF, 0xFFFFFF, 1.35F),
+            new Kind("napoleon_wrasse", 0.90F, 0.72F, 0xFFFFFF, 0xFFFFFF, 1.80F),
+            new Kind("blue_green_chromis", 0.30F, 0.25F, 0xFFFFFF, 0xFFFFFF, 1.10F),
+            new Kind("blue_chromis", 0.30F, 0.25F, 0xFFFFFF, 0xFFFFFF, 1.10F),
+            new Kind("pink_anthias", 0.32F, 0.27F, 0xFFFFFF, 0xFFFFFF, 1.15F),
+            new Kind("tidepool_sculpin", 0.35F, 0.22F, 0xFFFFFF, 0xFFFFFF, 0.70F),
+            new Kind("banggai_cardinalfish", 0.30F, 0.30F, 0xFFFFFF, 0xFFFFFF, 1.00F),
+            new Kind("firefish", 0.30F, 0.25F, 0xFFFFFF, 0xFFFFFF, 1.00F),
+            new Kind("royal_gramma", 0.35F, 0.30F, 0xFFFFFF, 0xFFFFFF, 1.00F),
+            new Kind("pajama_cardinalfish", 0.30F, 0.30F, 0xFFFFFF, 0xFFFFFF, 1.00F),
+            new Kind("lamprey", 0.40F, 0.22F, 0xFFFFFF, 0xFFFFFF, 1.00F)
     };
 
     static final Map<Kind, DeferredHolder<EntityType<?>, EntityType<Swimmer>>> TYPES = new LinkedHashMap<>();
 
     static void register(IEventBus bus) {
         for (Kind kind : KINDS) {
-            EntityType.EntityFactory<Swimmer> factory = kind.turtle() ? SwimTurtle::new : Swimmer::new;
+            EntityType.EntityFactory<Swimmer> factory = kind.turtle() ? SwimTurtle::new
+                    : ReefFish.body(kind.id()) != null ? ReefFish::new : Swimmer::new;
             DeferredHolder<EntityType<?>, EntityType<Swimmer>> type = GuitarfishMod.ENTITIES.register(kind.id(),
                     () -> EntityType.Builder.of(factory, MobCategory.WATER_AMBIENT)
                             .sized(kind.width(), kind.height()).build(kind.id()));
@@ -61,6 +79,7 @@ class NewFish {
             TYPES.put(kind, type);
         }
         bus.addListener((EntityAttributeCreationEvent e) ->
-                TYPES.values().forEach(type -> e.put(type.get(), Guitarfish.createAttributes().build())));
+                TYPES.forEach((kind, type) -> e.put(type.get(), (ReefFish.body(kind.id()) != null
+                        ? ReefFish.attributes(kind.id()) : Guitarfish.createAttributes()).build())));
     }
 }
