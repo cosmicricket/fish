@@ -11,6 +11,6 @@ import net.neoforged.neoforge.event.AddPackFindersEvent;
 class StarfishPack {
     static void add(AddPackFindersEvent event) {
         event.addPackFinders(ResourceLocation.fromNamespaceAndPath(GuitarfishMod.ID, "resourcepacks/starfish"),
-                PackType.CLIENT_RESOURCES, Component.literal("Natural Starfish and Lobsters"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+                PackType.CLIENT_RESOURCES, Component.literal("Natural Starfish and Crustaceans"), PackSource.BUILT_IN, true, Pack.Position.TOP);
     }
 }

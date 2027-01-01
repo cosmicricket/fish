@@ -1,0 +1,51 @@
+package com.example.guitarfish;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+
+@EventBusSubscriber(modid = "guitarfish", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+public class ShoreCrabClient {
+    private static final ModelLayerLocation LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("guitarfish", "shore_crab"), "main");
+
+    @SubscribeEvent
+    public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(LAYER, ShoreCrabModel::createLayer);
+    }
+
+    @SubscribeEvent
+    public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        for (var kind : ShoreCrabs.ALL) {
+            event.registerEntityRenderer(kind.type().get(), context -> new Renderer(context, kind.id()));
+        }
+    }
+
+    private static class Renderer extends MobRenderer<ShoreCrab, ShoreCrabModel> {
+        private final ResourceLocation skin;
+
+        Renderer(EntityRendererProvider.Context context, String id) {
+            super(context, new ShoreCrabModel(context.bakeLayer(LAYER)), 0.2F);
+            skin = ResourceLocation.fromNamespaceAndPath("guitarfish", "textures/entity/" + id + ".png");
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(ShoreCrab animal) { return skin; }
+
+        // a mix of sizes, as theirs have, from three quarters to one and a quarter
+        @Override
+        protected void scale(ShoreCrab animal, PoseStack pose, float partial) {
+            float size = 1.0F + (Math.floorMod(animal.getUUID().getLeastSignificantBits(), 11L) - 5L) * 0.05F;
+            pose.scale(size, size, size);
+        }
+
+        @Override
+        protected float getFlipDegrees(ShoreCrab animal) { return 0.0F; }
+    }
+}

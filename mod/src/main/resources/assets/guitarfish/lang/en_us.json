@@ -282,5 +282,17 @@
  "entity.guitarfish.nudi_varicose": "Varicose Phyllidia",
  "item.guitarfish.nudi_varicose_spawn_egg": "Sea Slug: Varicose Phyllidia Spawn Egg",
  "entity.guitarfish.nudi_spanish_dancer": "Spanish Dancer",
- "item.guitarfish.nudi_spanish_dancer_spawn_egg": "Sea Slug: Spanish Dancer Spawn Egg"
+ "item.guitarfish.nudi_spanish_dancer_spawn_egg": "Sea Slug: Spanish Dancer Spawn Egg",
+ "entity.guitarfish.crab_striped_shore": "Striped Shore Crab",
+ "item.guitarfish.crab_striped_shore_spawn_egg": "Crab: Striped Shore Spawn Egg",
+ "entity.guitarfish.crab_green_shore": "Green Shore Crab",
+ "item.guitarfish.crab_green_shore_spawn_egg": "Crab: Green Shore Spawn Egg",
+ "entity.guitarfish.crab_purple_shore": "Purple Shore Crab",
+ "item.guitarfish.crab_purple_shore_spawn_egg": "Crab: Purple Shore Spawn Egg",
+ "entity.guitarfish.crab_red_rock": "Red Rock Crab",
+ "item.guitarfish.crab_red_rock_spawn_egg": "Crab: Red Rock Spawn Egg",
+ "entity.guitarfish.crab_pygmy_rock": "Pygmy Rock Crab",
+ "item.guitarfish.crab_pygmy_rock_spawn_egg": "Crab: Pygmy Rock Spawn Egg",
+ "entity.guitarfish.crab_hairy_shore": "Hairy Shore Crab",
+ "item.guitarfish.crab_hairy_shore_spawn_egg": "Crab: Hairy Shore Spawn Egg"
 }

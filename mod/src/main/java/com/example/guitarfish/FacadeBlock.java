@@ -3,6 +3,7 @@ package com.example.guitarfish;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -13,6 +14,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.RenderShape;
@@ -85,6 +87,9 @@ public class FacadeBlock extends Block implements EntityBlock, SimpleWaterlogged
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
+        if (stack.getItem() instanceof BlockItem own && own.getBlock() == this && !player.isShiftKeyDown()) {
+            return extend(stack, state, level, pos, player, hit);
+        }
         // sneak to place things next to a facade instead of changing its look
         if (!(stack.getItem() instanceof BlockItem item) || item.getBlock() == this || player.isShiftKeyDown()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -99,6 +104,65 @@ public class FacadeBlock extends Block implements EntityBlock, SimpleWaterlogged
             facade.setLook(side, look);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    // facade on facade carries the plate on: toward whichever edge you clicked nearest
+    private ItemInteractionResult extend(ItemStack stack, BlockState state, Level level, BlockPos pos,
+            Player player, BlockHitResult hit) {
+        Direction side = clicked(state, pos, hit);
+        if (side == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        Direction toward = hit.getDirection();
+        if (toward.getAxis() == side.getAxis()) {
+            Vec3 at = hit.getLocation().subtract(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D);
+            double best = -1.0D;
+            for (Direction d : Direction.values()) {
+                if (d.getAxis() == side.getAxis()) continue;
+                double reach = at.get(d.getAxis()) * d.getAxisDirection().getStep();
+                if (reach > best) {
+                    toward = d;
+                    best = reach;
+                }
+            }
+        }
+        // skip past plates already there, so a tall wall can be built from the bottom
+        BlockPos target = pos.relative(toward);
+        for (int i = 0; i < 32 && level.getBlockState(target).is(this) && has(level.getBlockState(target), side); i++) {
+            target = target.relative(toward);
+        }
+        BlockState there = level.getBlockState(target);
+        if (level.isOutsideBuildHeight(target) || !(there.is(this) ? !has(there, side) : there.canBeReplaced())) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (!level.isClientSide) {
+            BlockState placed = there.is(this) ? there : defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,
+                    level.getFluidState(target).getType() == Fluids.WATER);
+            level.setBlock(target, placed.setValue(SIDES.get(side), true), 3);
+            level.playSound(null, target, getSoundType(placed, level, target, player).getPlaceSound(), SoundSource.BLOCKS, 1.0F, 0.9F);
+            if (!player.isCreative()) stack.shrink(1);
+        }
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    // with more than one plate in the space, breaking takes only the one you are looking at
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
+            boolean willHarvest, FluidState fluid) {
+        int plates = 0;
+        for (Direction d : Direction.values()) if (has(state, d)) plates++;
+        if (plates > 1 && player.pick(player.blockInteractionRange() + 1.0D, 1.0F, false) instanceof BlockHitResult hit
+                && hit.getBlockPos().equals(pos)) {
+            Direction side = clicked(state, pos, hit);
+            if (side != null) {
+                if (level.getBlockEntity(pos) instanceof FacadeBlockEntity facade) {
+                    facade.setLook(side, Blocks.AIR.defaultBlockState());
+                }
+                level.setBlock(pos, state.setValue(SIDES.get(side), false), 3);
+                level.levelEvent(player, 2001, pos, Block.getId(state));
+                if (!level.isClientSide && !player.isCreative()) popResource(level, pos, new ItemStack(this));
+                return false;
+            }
+        }
+        return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
     }
 
     @Override

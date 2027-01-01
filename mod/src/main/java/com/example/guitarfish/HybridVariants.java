@@ -126,6 +126,9 @@ class HybridVariants {
         { "otter", "sea", "Sea Otter" }
     };
 
+    // Hybrid Aquatic's ten shrimp colours, repainted, in the order their code picks them
+    private static final String[] SHRIMP = { "Vent Shrimp", "Blue Bolt Shrimp", "Coonstripe Shrimp", "Broken-back Shrimp", "Rockpool Prawn", "Skunk Cleaner Shrimp", "Deep Scarlet Prawn", "Cherry Shrimp", "Ghost Shrimp", "Sand Shrimp" };
+
     static List<ItemStack> eggs() {
         List<ItemStack> eggs = new ArrayList<>();
         for (String[] row : ALL) {
@@ -138,6 +141,11 @@ class HybridVariants {
         lobster(eggs, "California Spiny Lobster", "clawless", 1);
         lobster(eggs, "Hawaiian Spiny Lobster", "clawless", 0);
         lobster(eggs, "Hawaiian Regal Slipper Lobster", "regal_slipper", -1);
+        for (int i = 0; i < SHRIMP.length; i++) {
+            CompoundTag animal = new CompoundTag();
+            tagSkin(animal, i);
+            add(eggs, "shrimp", SHRIMP[i], animal);
+        }
         for (Look look : STARS) {
             CompoundTag animal = new CompoundTag();
             paint(animal, look);
@@ -151,6 +159,7 @@ class HybridVariants {
         String plain = animal.getType().getDescription().getString();
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(animal.getType());
         if (!id.getNamespace().equals("hybrid_aquatic")) return plain;
+        if (id.getPath().equals("shrimp")) return SHRIMP[skin(animal.getUUID().getLeastSignificantBits(), SHRIMP.length)];
         CompoundTag tag = animal.saveWithoutId(new CompoundTag());
         String type = tag.getString("Type");
         if (type.isEmpty()) return plain;
@@ -180,12 +189,14 @@ class HybridVariants {
     private static void lobster(List<ItemStack> eggs, String name, String type, int skin) {
         CompoundTag animal = new CompoundTag();
         animal.putString("Type", type);
-        if (skin >= 0) {
-            ListTag tags = new ListTag();
-            tags.add(StringTag.valueOf("guitarfish_skin_" + skin));
-            animal.put("Tags", tags);
-        }
+        if (skin >= 0) tagSkin(animal, skin);
         add(eggs, "lobster", name, animal);
+    }
+
+    private static void tagSkin(CompoundTag animal, int skin) {
+        ListTag tags = new ListTag();
+        tags.add(StringTag.valueOf("guitarfish_skin_" + skin));
+        animal.put("Tags", tags);
     }
 
     private static void add(List<ItemStack> eggs, String id, String name, CompoundTag animal) {
@@ -223,11 +234,12 @@ class HybridVariants {
         if (event.getLevel().isClientSide()) return;
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(star.getType());
         if (!id.getNamespace().equals("hybrid_aquatic")) return;
-        if (id.getPath().equals("lobster")) {
-            // Hybrid Aquatic picks between its two clawless skins from the UUID
-            for (int want = 0; want < 2; want++) {
+        if (id.getPath().equals("lobster") || id.getPath().equals("shrimp")) {
+            // Hybrid Aquatic picks the skin from the UUID: two clawless lobsters, ten shrimp
+            int skins = id.getPath().equals("shrimp") ? SHRIMP.length : 2;
+            for (int want = 0; want < skins; want++) {
                 if (!star.getTags().contains("guitarfish_skin_" + want)) continue;
-                while (skin(star.getUUID().getLeastSignificantBits(), 2) != want) star.setUUID(UUID.randomUUID());
+                while (skin(star.getUUID().getLeastSignificantBits(), skins) != want) star.setUUID(UUID.randomUUID());
             }
             return;
         }
@@ -258,7 +270,7 @@ class HybridVariants {
         while (skin(star.getUUID().getLeastSignificantBits(), skins) != look.skin()) star.setUUID(UUID.randomUUID());
     }
 
-    // the first nextInt(n) of Kotlin's Random(seed), for n of 2 or 3
+    // the first nextInt(n) of Kotlin's Random(seed), for n of 2, 3 or 10
     private static int skin(long seed, int n) {
         int x = (int) seed, y = (int) (seed >> 32), z = 0, w = 0, v = ~x, addend = (x << 10) ^ (y >>> 4);
         for (int i = 0; ; i++) {
