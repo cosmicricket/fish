@@ -1,0 +1,14 @@
+{
+ "entity.tide.pike": "Northern Pike",
+ "item.tide.pike": "Northern Pike",
+ "item.tide.pike_bucket": "Northern Pike Bucket",
+ "item.tide.pike_spawn_egg": "Northern Pike Spawn Egg",
+ "entity.tide.darkness_eater": "Jau",
+ "item.tide.darkness_eater": "Jau",
+ "item.tide.darkness_eater_bucket": "Jau Bucket",
+ "item.tide.darkness_eater_spawn_egg": "Jau Spawn Egg",
+ "entity.tide.crystal_shrimp": "Krill",
+ "item.tide.crystal_shrimp": "Krill",
+ "item.tide.crystal_shrimp_bucket": "Krill Bucket",
+ "item.tide.crystal_shrimp_spawn_egg": "Krill Spawn Egg"
+}
