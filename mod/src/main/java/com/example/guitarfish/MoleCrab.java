@@ -80,6 +80,18 @@ public class MoleCrab extends WaterAnimal {
                     getX(), getY() + 0.05D, getZ(), 3, 0.08D, 0.02D, 0.08D, 0.02D);
         }
         // someone walking right up to it sends it under at once
+        // under a surge it backs into the sand as each wave arrives and comes up once it has gone by
+        if (SurgePush.find(level(), blockPosition()) != null) {
+            float t = (level().getGameTime() % SurgePush.PERIOD) / (float) SurgePush.PERIOD;
+            float late = (getId() % 5) * 0.02F;           // so they do not all move as one
+            boolean want = t > 0.04F + late && t < 0.58F + late;
+            if (want != isBuried() && (!want || onGround())) {
+                getNavigation().stop();
+                entityData.set(BURIED, want);
+            }
+            if (isBuried()) setDeltaMovement(0.0D, Math.min(0.0D, getDeltaMovement().y), 0.0D);
+            return;
+        }
         Player near = level.getNearestPlayer(this, 2.0D);
         boolean scared = near != null && !near.isSpectator();
         if (isBuried()) {

@@ -306,7 +306,7 @@ class Glide {
         var state = mob.level().getBlockState(at);
         var block = state.getBlock();
         return !(state.isAir() || block instanceof net.minecraft.world.level.block.LiquidBlock
-                || block instanceof SunbeamBlock || block instanceof TankGlassBlock
+                || block instanceof SunbeamBlock || block instanceof WaveTopBlock || block instanceof TankGlassBlock
                 || block instanceof ThinGlassBlock || block instanceof HalfThinGlassBlock);
     }
 

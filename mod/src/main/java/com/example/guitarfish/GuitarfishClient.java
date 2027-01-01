@@ -51,6 +51,7 @@ public class GuitarfishClient {
             TintedWaterBlock.realTint = java.util.Arrays.stream(net.minecraft.client.renderer.BiomeColors.class.getDeclaredMethods())
                     .anyMatch(method -> method.getName().contains("guitarfishTint"));
             TankBlocks.WATERS.forEach(water -> ItemBlockRenderTypes.setRenderLayer(water.get(), RenderType.translucent()));
+            TankBlocks.WAVES.forEach(wave -> ItemBlockRenderTypes.setRenderLayer(wave.get(), RenderType.translucent()));
             ItemBlockRenderTypes.setRenderLayer(TankBlocks.THIN_GLASS.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(TankBlocks.HALF_THIN_GLASS.get(), RenderType.translucent());
         });

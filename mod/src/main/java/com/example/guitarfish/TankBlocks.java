@@ -48,6 +48,8 @@ class TankBlocks {
     static DeferredHolder<BlockEntityType<?>, BlockEntityType<SunbeamBlockEntity>> SUNBEAM_ENTITY;
     static final String[] BACKDROPS = {"sea_backdrop_crystal_beach", "sea_backdrop_lagoon", "sea_backdrop_reef_blue", "sea_backdrop_open_ocean", "sea_backdrop_deep_ocean", "sea_backdrop_cold_pacific", "sea_backdrop_kelp_forest", "sea_backdrop_mangrove"};
 
+    static final List<DeferredBlock<? extends WaveTopBlock>> WAVES = new ArrayList<>();
+
     static {
         for (int i = 0; i < WaterColors.IDS.length; i++) {
             int light = WaterColors.LIGHT[i];
@@ -106,6 +108,18 @@ class TankBlocks {
         ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(SUNBEAM));
         SUNBEAM_ENTITY = BLOCK_ENTITIES.register("sunbeam",
                 () -> BlockEntityType.Builder.of(SunbeamBlockEntity::new, SUNBEAM.get()).build(null));
+        for (String style : new String[] {"gentle", "swell", "lap"}) {
+            DeferredBlock<WaveTopBlock> wave = BLOCKS.register("wave_" + style, () -> new WaveTopBlock(
+                    BlockBehaviour.Properties.of().instabreak().noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));
+            WAVES.add(wave);
+            ITEMS.add(GuitarfishMod.ITEMS.register("wave_" + style,
+                    () -> new net.minecraft.world.item.PlaceOnWaterBlockItem(wave.get(), new Item.Properties())));
+        }
+        DeferredBlock<SurgeTopBlock> surge = BLOCKS.register("wave_surge", () -> new SurgeTopBlock(
+                BlockBehaviour.Properties.of().instabreak().noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));
+        WAVES.add(surge);
+        ITEMS.add(GuitarfishMod.ITEMS.register("wave_surge",
+                () -> new net.minecraft.world.item.PlaceOnWaterBlockItem(surge.get(), new Item.Properties())));
         TABS.register("tank", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.guitarfish.tank"))
                 .icon(() -> new ItemStack(THIN_GLASS.get()))
