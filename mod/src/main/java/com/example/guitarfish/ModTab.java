@@ -23,6 +23,7 @@ class ModTab {
                 .icon(() -> new ItemStack(GuitarfishMod.GUITARFISH_EGG.get()))
                 .displayItems((parameters, output) -> {
                     output.accept(StunStick.ITEM.get());
+                    Tools.ALL.forEach(item -> output.accept(item.get()));
                     List<ItemStack> eggs = new ArrayList<>(HybridVariants.eggs());
                     GuitarfishMod.ITEMS.getEntries().forEach(entry -> {
                         if (entry.get() instanceof SpawnEggItem) eggs.add(new ItemStack(entry.get()));

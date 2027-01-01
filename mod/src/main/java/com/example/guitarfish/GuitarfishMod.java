@@ -333,9 +333,9 @@ public class GuitarfishMod {
         StayIn.init();
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GlassRefresh::load);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(GlassRefresh::tick);
-        Resize.register();
         NewFish.register(bus);
         StunStick.register(bus);
+        Tools.register(bus);
         ENTITIES.register(bus);
         Placards.register(bus);
         TankBlocks.register(bus);

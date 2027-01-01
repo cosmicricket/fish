@@ -7,7 +7,9 @@
     "BiomeColorsMixin",
     "BiomeFogMixin",
     "GlassFluidFaceMixin",
-    "CalmTailMixin"
+    "CalmTailMixin",
+    "FlashEntityMixin",
+    "FlashOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 0

@@ -263,5 +263,14 @@
   "entity.guitarfish.grayling": "Grayling",
   "item.guitarfish.grayling_spawn_egg": "Grayling Spawn Egg",
   "block.guitarfish.vertical_tank_glass": "Vertical Tank Glass",
-  "block.guitarfish.glass_floor": "Glass Floor"
+  "block.guitarfish.glass_floor": "Glass Floor",
+  "item.guitarfish.big_water_bucket": "Big Water Bucket",
+  "item.guitarfish.big_empty_bucket": "Big Empty Bucket",
+  "item.guitarfish.reinforced_net": "Reinforced Net",
+  "item.guitarfish.head_counter": "Head Counter",
+  "item.guitarfish.pen_leash": "Pen Leash",
+  "item.guitarfish.fish_food": "Animal Feed",
+  "item.guitarfish.keeper_bell": "Keeper Bell",
+  "item.guitarfish.euthanizer": "Euthanizer",
+  "item.guitarfish.species_scanner": "Species Journal"
 }

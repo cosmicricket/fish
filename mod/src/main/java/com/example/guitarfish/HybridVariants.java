@@ -146,6 +146,37 @@ class HybridVariants {
         return eggs;
     }
 
+    // the most exact name there is for an animal: the variant where Hybrid Aquatic has one
+    static String species(Entity animal) {
+        String plain = animal.getType().getDescription().getString();
+        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(animal.getType());
+        if (!id.getNamespace().equals("hybrid_aquatic")) return plain;
+        CompoundTag tag = animal.saveWithoutId(new CompoundTag());
+        String type = tag.getString("Type");
+        if (type.isEmpty()) return plain;
+        if (id.getPath().equals("starfish")) {
+            for (Look look : STARS) {
+                if (look.type().equals(type) && tag.getInt("Overlay") == look.overlay()
+                        && tag.getInt("Starfish_Color") == look.body()) return look.name();
+            }
+        }
+        if (id.getPath().equals("lobster")) {
+            if (type.equals("clawed")) return "American Lobster";
+            if (type.equals("regal_slipper")) return "Hawaiian Regal Slipper Lobster";
+            if (type.equals("clawless")) {
+                return skin(animal.getUUID().getLeastSignificantBits(), 2) == 1 ? "California Spiny Lobster" : "Hawaiian Spiny Lobster";
+            }
+        }
+        for (String[] row : ALL) {
+            if (row[0].equals(id.getPath()) && row[1].equals(type)) return row[2];
+        }
+        StringBuilder words = new StringBuilder();
+        for (String word : type.split("_")) {
+            if (!word.isEmpty()) words.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1)).append(' ');
+        }
+        return words.toString().endsWith(plain + " ") ? words.toString().trim() : words + plain;
+    }
+
     private static void lobster(List<ItemStack> eggs, String name, String type, int skin) {
         CompoundTag animal = new CompoundTag();
         animal.putString("Type", type);

@@ -52,16 +52,21 @@ public class WaterDyeItem extends BlockItem {
         BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
         if (hit.getType() != HitResult.Type.BLOCK) return InteractionResultHolder.pass(stack);
         BlockPos pos = hit.getBlockPos();
+        boolean atGlass = Pour.glass(level.getBlockState(pos));
         if (player.isShiftKeyDown()) {
-            if (!level.getBlockState(pos).canBeReplaced()) pos = pos.relative(hit.getDirection());
+            if (atGlass) pos = Pour.front(hit);
+            else if (!level.getBlockState(pos).canBeReplaced()) pos = pos.relative(hit.getDirection());
+            BlockState there = level.getBlockState(pos);
             if (!player.mayUseItemAt(pos, hit.getDirection(), stack)
-                    || !level.getBlockState(pos).canBeReplaced()) return InteractionResultHolder.fail(stack);
+                    || !Pour.takes(there)) return InteractionResultHolder.fail(stack);
             if (!level.isClientSide) {
-                paint(level, pos, getBlock());
+                if (Pour.glass(there)) level.setBlock(pos, there.setValue(BlockStateProperties.WATERLOGGED, true), 3);
+                else paint(level, pos, getBlock());
                 level.scheduleTick(pos, Fluids.WATER, 5);      // lets it run out to the glass
             }
         } else {
-            if (!wet(level.getBlockState(pos))) pos = pos.relative(hit.getDirection());
+            if (atGlass) pos = Pour.front(hit);
+            else if (!wet(level.getBlockState(pos))) pos = pos.relative(hit.getDirection());
             if (!wet(level.getBlockState(pos))) return InteractionResultHolder.pass(stack);
             if (!level.isClientSide) fill(level, pos, getBlock());
         }

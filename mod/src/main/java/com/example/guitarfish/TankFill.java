@@ -51,7 +51,7 @@ public class TankFill {
                     break;
                 }
                 BlockState there = level.getBlockState(next);
-                if (WaterDyeItem.pane(state, d) || WaterDyeItem.pane(there, d.getOpposite()) || !open(there)) continue;
+                if (WaterDyeItem.pane(state, d) || WaterDyeItem.pane(there, d.getOpposite()) || !roomy(there)) continue;
                 seen.add(next);
                 queue.add(next);
             }
@@ -85,7 +85,7 @@ public class TankFill {
     }
 
     // somewhere water can be
-    private static boolean open(BlockState state) {
+    private static boolean roomy(BlockState state) {
         return state.isAir() || glass(state) || !state.getFluidState().isEmpty();
     }
 
@@ -93,5 +93,82 @@ public class TankFill {
     private static boolean needsWater(BlockState state) {
         if (glass(state)) return !state.getValue(BlockStateProperties.WATERLOGGED);
         return state.isAir() || (state.is(Blocks.WATER) && !state.getFluidState().isSource());
+    }
+
+    // for the big buckets and the head counter
+
+    static boolean open(BlockState state) {
+        return state.isAir() || glass(state) || !state.getFluidState().isEmpty() || state.canBeReplaced()
+                || state.getBlock() instanceof FacadeBlock;
+    }
+
+    static boolean blocked(BlockState from, BlockState to, Direction d) {
+        return WaterDyeItem.pane(from, d) || WaterDyeItem.pane(to, d.getOpposite())
+                || (from.getBlock() instanceof FacadeBlock && FacadeBlock.has(from, d))
+                || (to.getBlock() instanceof FacadeBlock && FacadeBlock.has(to, d.getOpposite()));
+    }
+
+    // every space reachable from the start; null if it is bigger than the limit
+    static Set<BlockPos> spread(Level level, BlockPos start, Direction[] ways, java.util.function.Predicate<BlockState> into) {
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        Set<BlockPos> seen = new HashSet<>();
+        queue.add(start.immutable());
+        seen.add(start.immutable());
+        while (!queue.isEmpty()) {
+            BlockPos pos = queue.poll();
+            BlockState state = level.getBlockState(pos);
+            for (Direction d : ways) {
+                BlockPos next = pos.relative(d);
+                if (seen.contains(next)) continue;
+                if (level.isOutsideBuildHeight(next)) continue;
+                if (!level.isLoaded(next)) return null;
+                BlockState there = level.getBlockState(next);
+                if (!into.test(there) || blocked(state, there, d)) continue;
+                seen.add(next);
+                queue.add(next);
+            }
+            if (seen.size() > LIMIT) return null;
+        }
+        return seen;
+    }
+
+    static Set<BlockPos> water(Level level, BlockPos start) {
+        return spread(level, start, Direction.values(), state -> !state.getFluidState().isEmpty());
+    }
+
+    // fill from here sideways and down; how many spaces took water, or -1 if it would pour out
+    static int fillNow(Level level, BlockPos start) {
+        BlockState first = level.getBlockState(start);
+        if (!open(first)) return -1;
+        Set<BlockPos> space = spread(level, start, WAYS, TankFill::open);
+        if (space == null) return -1;
+        BlockState water = first.getBlock() instanceof TintedWaterBlock ? first : Blocks.WATER.defaultBlockState();
+        int done = 0;
+        busy = true;
+        try {
+            java.util.List<BlockPos> order = new ArrayList<>(space);
+            order.sort((a, b) -> Integer.compare(b.getY(), a.getY()));        // top first, for the surface look
+            for (BlockPos pos : order) {
+                BlockState state = level.getBlockState(pos);
+                if (state.hasProperty(BlockStateProperties.WATERLOGGED)) {
+                    if (state.getBlock() instanceof HalfThinGlassBlock || state.getValue(BlockStateProperties.WATERLOGGED)) continue;
+                    level.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, true), 2 | 16);
+                } else if (state.isAir() || state.canBeReplaced()) {
+                    if (state.getFluidState().isSource()) continue;
+                    BlockState put = water;
+                    if (put.getBlock() instanceof TintedWaterBlock) {
+                        put = put.setValue(TintedWaterBlock.SURFACE,
+                                !level.getFluidState(pos.above()).getType().isSame(Fluids.WATER));
+                    }
+                    level.setBlock(pos, put, 2 | 16);
+                } else {
+                    continue;
+                }
+                done++;
+            }
+        } finally {
+            busy = false;
+        }
+        return done;
     }
 }
