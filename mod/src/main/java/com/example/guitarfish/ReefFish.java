@@ -58,7 +58,7 @@ public class ReefFish extends Swimmer {
             case "emperor_angelfish", "copperband_butterflyfish", "foxface_rabbitfish", "sailfin_tang", "moorish_idol" -> "surgeonfish";
             case "garibaldi" -> "squirrelfish";
             case "blue_green_chromis", "blue_chromis", "pink_anthias", "banggai_cardinalfish", "firefish", "pajama_cardinalfish" -> "tetra";
-            case "tidepool_sculpin" -> "stonefish";
+            case "tidepool_sculpin", "cabezon", "flying_gurnard" -> "stonefish";
             case "royal_gramma" -> "pupfish";
             case "lamprey" -> "hagfish";
             case "napoleon_wrasse" -> "parrotfish";

@@ -45,6 +45,7 @@ class NewFish {
             new Kind("olive_ridley_sea_turtle", 0.79F, 0.27F, 0x727238, 0xB2AE70, 0.60F),
             new Kind("leatherback_sea_turtle", 1.56F, 0.53F, 0x2C323E, 0xD6DADE, 1.18F),
             new Kind("baby_sea_turtle", 0.28F, 0.14F, 0x36405A, 0xCECABA, 0.14F),
+            new Kind("thornback_ray", 0.70F, 0.20F, 0xFFFFFF, 0xFFFFFF, 1.20F),
             new Kind("black_diamond_ray", 0.70F, 0.20F, 0x1D1C20, 0xECEAE0, 1.00F),
             // reef fish on Hybrid Aquatic body shapes, with their own egg pictures (white = no tint)
             new Kind("emperor_angelfish", 0.40F, 0.35F, 0xFFFFFF, 0xFFFFFF, 1.00F),
@@ -57,6 +58,8 @@ class NewFish {
             new Kind("blue_green_chromis", 0.30F, 0.25F, 0xFFFFFF, 0xFFFFFF, 1.10F),
             new Kind("blue_chromis", 0.30F, 0.25F, 0xFFFFFF, 0xFFFFFF, 1.10F),
             new Kind("pink_anthias", 0.32F, 0.27F, 0xFFFFFF, 0xFFFFFF, 1.15F),
+            new Kind("cabezon", 0.60F, 0.40F, 0xFFFFFF, 0xFFFFFF, 1.50F),
+            new Kind("flying_gurnard", 0.55F, 0.35F, 0xFFFFFF, 0xFFFFFF, 1.30F),
             new Kind("tidepool_sculpin", 0.35F, 0.22F, 0xFFFFFF, 0xFFFFFF, 0.70F),
             new Kind("banggai_cardinalfish", 0.30F, 0.30F, 0xFFFFFF, 0xFFFFFF, 1.00F),
             new Kind("firefish", 0.30F, 0.25F, 0xFFFFFF, 0xFFFFFF, 1.00F),

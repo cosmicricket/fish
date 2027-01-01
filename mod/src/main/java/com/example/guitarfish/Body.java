@@ -104,6 +104,8 @@ class Body {
             case "blue_green_chromis" -> new float[] { 0.21F, 0.27F, 0.06F };
             case "blue_chromis" -> new float[] { 0.21F, 0.27F, 0.06F };
             case "pink_anthias" -> new float[] { 0.22F, 0.29F, 0.06F };
+            case "cabezon" -> new float[] { 0.43F, 0.61F, 0.66F };
+            case "flying_gurnard" -> new float[] { 0.45F, 0.70F, 0.90F };
             case "tidepool_sculpin" -> new float[] { 0.20F, 0.28F, 0.26F };
             case "banggai_cardinalfish" -> new float[] { 0.19F, 0.31F, 0.06F };
             case "firefish" -> new float[] { 0.19F, 0.31F, 0.06F };
@@ -112,6 +114,7 @@ class Body {
             case "lamprey" -> new float[] { 0.56F, 0.62F, 0.12F };
             case "garibaldi" -> new float[] { 0.38F, 0.36F, 0.16F };
             case "napoleon_wrasse" -> new float[] { 1.07F, 0.90F, 0.33F };
+            case "thornback_ray" -> new float[] { 0.52F, 1.05F, 0.60F };
             case "black_diamond_ray" -> new float[] { 0.45F, 0.80F, 0.35F };
             case "goliath_tigerfish" -> new float[] { 0.98F, 1.12F, 0.22F };
             case "longnose_gar" -> new float[] { 1.00F, 1.00F, 0.11F };

@@ -20,6 +20,8 @@ class Nudibranchs {
     static final Kind VARICOSE = kind("nudi_varicose", 0x9EBAC6, 0x36363F);
     static final Kind SPANISH_DANCER = kind("nudi_spanish_dancer", 0xB43C48, 0xFAE2DE);
 
+    static final Kind SEA_BUNNY = kind("nudi_sea_bunny", 0xF4F1EE, 0x46283E);
+
     private static Kind kind(String id, int main, int spots) {
         var type = GuitarfishMod.ENTITIES.register(id, () -> EntityType.Builder.<Nudibranch>of(Nudibranch::new, MobCategory.WATER_AMBIENT)
                 .sized(0.5F, 0.3F).clientTrackingRange(4).build(id));

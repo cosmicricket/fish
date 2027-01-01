@@ -358,5 +358,13 @@
  "block.guitarfish.wave_gentle": "Gentle Ripple Wave Top",
  "block.guitarfish.wave_swell": "Slow Swell Wave Top",
  "block.guitarfish.wave_lap": "Sandbar Lap Wave Top",
- "block.guitarfish.wave_surge": "Surge Wave Top"
+ "block.guitarfish.wave_surge": "Surge Wave Top",
+ "entity.guitarfish.cabezon": "Cabezon",
+ "item.guitarfish.cabezon_spawn_egg": "Cabezon Spawn Egg",
+ "entity.guitarfish.nudi_sea_bunny": "Sea Slug: Sea Bunny",
+ "item.guitarfish.nudi_sea_bunny_spawn_egg": "Sea Slug: Sea Bunny Spawn Egg",
+ "entity.guitarfish.flying_gurnard": "Flying Gurnard",
+ "item.guitarfish.flying_gurnard_spawn_egg": "Flying Gurnard Spawn Egg",
+ "entity.guitarfish.thornback_ray": "Thornback Ray",
+ "item.guitarfish.thornback_ray_spawn_egg": "Thornback Ray Spawn Egg"
 }

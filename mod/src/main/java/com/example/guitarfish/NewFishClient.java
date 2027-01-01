@@ -45,6 +45,9 @@ public class NewFishClient {
         e.registerLayerDefinition(layer("BlueGreenChromis"), ReefFishModel::blueGreenChromis);
         e.registerLayerDefinition(layer("BlueChromis"), ReefFishModel::blueChromis);
         e.registerLayerDefinition(layer("PinkAnthias"), ReefFishModel::pinkAnthias);
+        e.registerLayerDefinition(layer("ThornbackRay"), ThornbackRayModel::createLayer);
+        e.registerLayerDefinition(layer("Cabezon"), ReefFishModel::cabezon);
+        e.registerLayerDefinition(layer("FlyingGurnard"), ReefFishModel::flyingGurnard);
         e.registerLayerDefinition(layer("TidepoolSculpin"), ReefFishModel::tidepoolSculpin);
         e.registerLayerDefinition(layer("BanggaiCardinalfish"), ReefFishModel::banggaiCardinalfish);
         e.registerLayerDefinition(layer("Firefish"), ReefFishModel::firefish);
@@ -83,6 +86,7 @@ public class NewFishClient {
             case "atlantic_cod" -> new CodFishModel(context.bakeLayer(layer("CodFish")));
             case "haddock" -> new CodFishModel(context.bakeLayer(layer("CodFish")));
             case "pollock" -> new CodFishModel(context.bakeLayer(layer("CodFish")));
+            case "thornback_ray" -> new ThornbackRayModel(context.bakeLayer(layer("ThornbackRay")));
             case "black_diamond_ray" -> new BlackDiamondRayModel(context.bakeLayer(layer("BlackDiamondRay")));
             case "goliath_tigerfish" -> new GoliathTigerfishModel(context.bakeLayer(layer("GoliathTigerfish")));
             case "longnose_gar" -> new LongnoseGarModel(context.bakeLayer(layer("LongnoseGar")));
@@ -104,6 +108,8 @@ public class NewFishClient {
             case "blue_green_chromis" -> new ReefFishModel(context.bakeLayer(layer("BlueGreenChromis")), id);
             case "blue_chromis" -> new ReefFishModel(context.bakeLayer(layer("BlueChromis")), id);
             case "pink_anthias" -> new ReefFishModel(context.bakeLayer(layer("PinkAnthias")), id);
+            case "cabezon" -> new ReefFishModel(context.bakeLayer(layer("Cabezon")), id);
+            case "flying_gurnard" -> new ReefFishModel(context.bakeLayer(layer("FlyingGurnard")), id);
             case "tidepool_sculpin" -> new ReefFishModel(context.bakeLayer(layer("TidepoolSculpin")), id);
             case "banggai_cardinalfish" -> new ReefFishModel(context.bakeLayer(layer("BanggaiCardinalfish")), id);
             case "firefish" -> new ReefFishModel(context.bakeLayer(layer("Firefish")), id);

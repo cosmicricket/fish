@@ -25,6 +25,7 @@ class Glide {
     // null for the floor cruisers, crawlers and drifters, which move their own way
     static Style of(EntityType<?> type) {
         return switch (BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath()) {
+            case "thornback_ray" -> new Style(0.016F, 1.6F, 0.020F, 0.0F, 0.0F, 0.35F, Depth.FLOOR);
             case "black_diamond_ray" -> new Style(0.016F, 1.6F, 0.020F, 0.0F, 0.0F, 0.35F, Depth.FLOOR);
             case "bowmouth" -> new Style(0.020F, 1.2F, 0.020F, 0.0F, 0.0F, 0.30F, Depth.FLOOR);
             case "horn_shark", "port_jackson_shark" -> new Style(0.014F, 1.4F, 0.020F, 0.0F, 0.0F, 0.40F, Depth.FLOOR);
