@@ -37,7 +37,7 @@ public class MoleCrabClient {
 
         @Override
         protected void scale(MoleCrab animal, PoseStack pose, float partial) {
-            pose.scale(1.0F, 1.0F, 1.0F);
+            pose.scale(1.35F, 1.35F, 1.35F);
         }
     }
 }

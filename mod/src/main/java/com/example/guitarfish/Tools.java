@@ -45,6 +45,7 @@ class Tools {
         NeoForge.EVENT_BUS.addListener(SmallCory::join);
         NeoForge.EVENT_BUS.addListener(Steady::leave);
         NeoForge.EVENT_BUS.addListener(Steady::tick);
+        NeoForge.EVENT_BUS.addListener(Drown::tick);
         NeoForge.EVENT_BUS.addListener(Peace::target);
         NeoForge.EVENT_BUS.addListener(Peace::damage);
         NeoForge.EVENT_BUS.addListener(Peace::tick);

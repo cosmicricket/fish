@@ -19,7 +19,7 @@ class SmallCory {
         AttributeInstance scale = living.getAttribute(Attributes.SCALE);
         // on top of whatever size it has been given, and only once
         if (scale != null) {
-            scale.addOrReplacePermanentModifier(new AttributeModifier(ID, type.getPath().equals("pleco") ? -0.35D : -0.4D, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            scale.addOrReplacePermanentModifier(new AttributeModifier(ID, type.getPath().equals("pleco") ? -0.35D : -0.25D, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
     }
 }

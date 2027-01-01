@@ -48,18 +48,38 @@ public class ReefFish extends Swimmer {
 
     public ReefFish(EntityType<? extends Swimmer> type, Level level) {
         super(type, level);
-        this.moveControl = new SmoothSwimmingMoveControl(this, 85, 5, 0.02F, 0.1F, false);
+        if ("blenny".equals(body())) this.moveControl = new net.minecraft.world.entity.ai.control.MoveControl(this);
+        else if (!"corydora".equals(body())) this.moveControl = new SmoothSwimmingMoveControl(this, 85, 5, 0.02F, 0.1F, false);
         this.lookControl = new SmoothSwimmingLookControl(this, 10);
     }
 
     // which of Hybrid Aquatic's fish each one is built on
     static String body(String id) {
         return switch (id) {
-            case "emperor_angelfish", "copperband_butterflyfish", "foxface_rabbitfish", "sailfin_tang", "moorish_idol" -> "surgeonfish";
+            case "striped_bass" -> "seabass";
+            case "kelp_bass" -> "seabass";
+            case "barred_sand_bass" -> "seabass";
+            case "gopher_rockfish" -> "rockfish";
+            case "vermilion_rockfish" -> "rockfish";
+            case "copper_rockfish" -> "rockfish";
+            case "rockpool_blenny" -> "blenny";
+            case "bay_blenny" -> "blenny";
+            case "rockweed_gunnel" -> "blenny";
+            case "yellow_watchman_goby" -> "blenny";
+            case "catalina_goby" -> "blenny";
+            case "barred_surfperch" -> "surgeonfish";
+            case "shiner_perch" -> "surgeonfish";
+            case "striped_seaperch" -> "surgeonfish";
+            case "black_perch" -> "surgeonfish";
+            case "opaleye" -> "surgeonfish";
+            case "senorita" -> "needlefish";
+            case "cleaner_wrasse" -> "needlefish";
+            case "emperor_angelfish", "copperband_butterflyfish", "foxface_rabbitfish", "sailfin_tang", "moorish_idol", "lookdown" -> "surgeonfish";
             case "garibaldi" -> "squirrelfish";
-            case "blue_green_chromis", "blue_chromis", "pink_anthias", "banggai_cardinalfish", "firefish", "pajama_cardinalfish" -> "tetra";
+            case "blue_green_chromis", "blue_chromis", "pink_anthias", "banggai_cardinalfish", "firefish", "pajama_cardinalfish", "striped_eel_catfish" -> "tetra";
             case "tidepool_sculpin", "cabezon", "flying_gurnard" -> "stonefish";
             case "royal_gramma" -> "pupfish";
+            case "cory_panda", "cory_black_venezuela", "cory_gold_stripe", "cory_albino_pearl", "cory_blue_steel", "cory_champagne", "cory_blue", "cory_orange_laser", "cory_sterbai", "yellowfin_goatfish", "red_mullet", "red_sea_goatfish" -> "corydora";
             case "lamprey" -> "hagfish";
             case "napoleon_wrasse" -> "parrotfish";
             default -> null;
@@ -83,14 +103,15 @@ public class ReefFish extends Swimmer {
     @Override
     protected void registerGoals() {
         String kind = body();
-        boolean school = "surgeonfish".equals(kind) || "squirrelfish".equals(kind) || "tetra".equals(kind) || "pupfish".equals(kind);
+        if ("blenny".equals(kind)) return;
+        boolean school = "surgeonfish".equals(kind) || "squirrelfish".equals(kind) || "tetra".equals(kind) || "pupfish".equals(kind) || "corydora".equals(kind) || "needlefish".equals(kind);
         if (school) goalSelector.addGoal(0, new FollowLeader(this));
         goalSelector.addGoal(1, new TemptGoal(this, 1.1D, Ingredient.of(Items.BREAD), false));
         goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Player.class, p -> p.isInWater(), 16.0F, 1.5D, 1.5D,
                 EntitySelector.NO_CREATIVE_OR_SPECTATOR::test));
         if ("stonefish".equals(kind)) goalSelector.addGoal(0, new Sit(this));
         else if (!"squirrelfish".equals(kind) && !"tetra".equals(kind) && !"pupfish".equals(kind)) if ("stonefish".equals(kind)) goalSelector.addGoal(0, new Sit(this));
-        else if (!"squirrelfish".equals(kind) && !"tetra".equals(kind)) goalSelector.addGoal(3, new Graze(this));
+        else if (!"squirrelfish".equals(kind) && !"tetra".equals(kind) && !"seabass".equals(kind) && !"rockfish".equals(kind) && !"needlefish".equals(kind)) goalSelector.addGoal(3, new Graze(this));
         goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1.0D, 10));
         if (school) {
             goalSelector.addGoal(3, new StayInWater(this));
@@ -112,6 +133,7 @@ public class ReefFish extends Swimmer {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (isEffectiveAi() && isInWater() && "blenny".equals(body())) hop();
         rollBefore = roll;
         if (!isNoAi()) {
             float target = -Mth.clamp((getYRot() - yRotO) * 0.1F, -0.45F, 0.45F);
@@ -119,9 +141,91 @@ public class ReefFish extends Swimmer {
         }
     }
 
+    // Gobies, blennies and gunnels sit on the bed and move in short forward hops from one bit of cover
+    // to the next, never striking out into open water
+    private int hopping, hopLength, pausing = 20, hopsLeft;
+
+    private void hop() {
+        var random = getRandom();
+        if (hopping > 0) {
+            hopping--;
+            if (horizontalCollision) hopping = 0;
+            float r = getYRot() * Mth.DEG_TO_RAD;
+            double rise = hopping > hopLength / 2 ? 0.035D : -0.03D;
+            setDeltaMovement(-Mth.sin(r) * 0.08D, rise, Mth.cos(r) * 0.08D);
+            return;
+        }
+        Vec3 v = getDeltaMovement();
+        setDeltaMovement(v.x * 0.5D, -0.03D, v.z * 0.5D);
+        Player near = level().getNearestPlayer(this, 2.5D);
+        boolean startled = near != null && near.isInWater() && !near.isCreative() && !near.isSpectator();
+        if (pausing > 0 && !(startled && pausing > 5)) {
+            pausing--;
+            return;
+        }
+        float way = hopWay();
+        if (Float.isNaN(way)) {
+            pausing = 20;
+            return;
+        }
+        setYRot(way);
+        yBodyRot = way;
+        yHeadRot = way;
+        hopLength = 5 + random.nextInt(5);
+        hopping = hopLength;
+        if (hopsLeft > 0) {
+            hopsLeft--;
+            pausing = 3 + random.nextInt(6);
+        } else {
+            hopsLeft = random.nextInt(3);
+            pausing = 30 + random.nextInt(100);
+        }
+    }
+
+    // a hop that lands beside cover if there is one, otherwise one toward the nearest cover
+    private float hopWay() {
+        var random = getRandom();
+        float start = random.nextFloat() * 360.0F, any = Float.NaN;
+        for (int i = 0; i < 12; i++) {
+            float way = start + i * 30.0F;
+            double dx = -Mth.sin(way * Mth.DEG_TO_RAD), dz = Mth.cos(way * Mth.DEG_TO_RAD);
+            BlockPos land = BlockPos.containing(getX() + dx * 0.7D, getY() + 0.1D, getZ() + dz * 0.7D);
+            if (!level().getFluidState(land).is(FluidTags.WATER)) continue;
+            if (besideCover(land)) return way;
+            any = way;
+        }
+        double best = Double.MAX_VALUE;
+        float toward = Float.NaN;
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < 64; i++) {
+            at.setWithOffset(blockPosition(), random.nextInt(17) - 8, random.nextInt(4) - 2, random.nextInt(17) - 8);
+            double dx = at.getX() + 0.5D - getX(), dz = at.getZ() + 0.5D - getZ(), far = dx * dx + dz * dz;
+            if (far >= best || !level().getFluidState(at).is(FluidTags.WATER) || !besideCover(at)) continue;
+            best = far;
+            toward = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+        }
+        return Float.isNaN(toward) ? any : toward;
+    }
+
+    // a rock, plant or block standing off the bed right next to this spot; tank glass does not count
+    private boolean besideCover(BlockPos spot) {
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                at.setWithOffset(spot, dx, 0, dz);
+                var state = level().getBlockState(at);
+                var block = state.getBlock();
+                if (!(state.isAir() || block instanceof net.minecraft.world.level.block.LiquidBlock
+                        || block instanceof SunbeamBlock || block instanceof WaveTopBlock || block instanceof TankGlassBlock
+                        || block instanceof ThinGlassBlock || block instanceof HalfThinGlassBlock)) return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public void travel(Vec3 input) {
-        if (isEffectiveAi() && isInWater()) {
+        if (isEffectiveAi() && isInWater() && !"corydora".equals(body())) {
             moveRelative(getSpeed(), input);
             move(MoverType.SELF, getDeltaMovement());
             setDeltaMovement(getDeltaMovement().scale(0.9D));

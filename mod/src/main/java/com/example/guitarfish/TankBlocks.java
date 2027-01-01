@@ -48,6 +48,9 @@ class TankBlocks {
     static DeferredHolder<BlockEntityType<?>, BlockEntityType<SunbeamBlockEntity>> SUNBEAM_ENTITY;
     static final String[] BACKDROPS = {"sea_backdrop_crystal_beach", "sea_backdrop_lagoon", "sea_backdrop_reef_blue", "sea_backdrop_open_ocean", "sea_backdrop_deep_ocean", "sea_backdrop_cold_pacific", "sea_backdrop_kelp_forest", "sea_backdrop_mangrove"};
 
+    static DeferredBlock<MusselBlock> MUSSELS;
+    static DeferredHolder<BlockEntityType<?>, BlockEntityType<MusselBlockEntity>> MUSSEL_ENTITY;
+
     static final List<DeferredBlock<? extends WaveTopBlock>> WAVES = new ArrayList<>();
 
     static {
@@ -108,6 +111,11 @@ class TankBlocks {
         ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(SUNBEAM));
         SUNBEAM_ENTITY = BLOCK_ENTITIES.register("sunbeam",
                 () -> BlockEntityType.Builder.of(SunbeamBlockEntity::new, SUNBEAM.get()).build(null));
+        MUSSELS = BLOCKS.register("mussels", () -> new MusselBlock(BlockBehaviour.Properties.of()
+                .strength(0.4F).sound(SoundType.STONE).noOcclusion().pushReaction(PushReaction.DESTROY)));
+        ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(MUSSELS));
+        MUSSEL_ENTITY = BLOCK_ENTITIES.register("mussels",
+                () -> BlockEntityType.Builder.of(MusselBlockEntity::new, MUSSELS.get()).build(null));
         for (String style : new String[] {"gentle", "swell", "lap"}) {
             DeferredBlock<WaveTopBlock> wave = BLOCKS.register("wave_" + style, () -> new WaveTopBlock(
                     BlockBehaviour.Properties.of().instabreak().noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));

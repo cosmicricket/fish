@@ -28,7 +28,9 @@ class ShoreCrabModel extends HierarchicalModel<ShoreCrab> {
         right_leg_3 = root.getChild("crustacean").getChild("body").getChild("right_leg_3");
     }
 
-    static LayerDefinition createLayer() {
+    static LayerDefinition createLayer() { return LayerDefinition.create(mesh(), 16, 16); }
+
+    static MeshDefinition mesh() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition crustacean = mesh.getRoot().addOrReplaceChild("crustacean", CubeListBuilder.create(),
                 PartPose.offset(0F, 23.5F, 0.25F));
@@ -64,7 +66,7 @@ class ShoreCrabModel extends HierarchicalModel<ShoreCrab> {
                 PartPose.offsetAndRotation(1F, -0.25F, 0.5F, 0F * DEG, -22.5F * DEG, 22.5F * DEG));
         PartDefinition right_leg_3 = body.addOrReplaceChild("right_leg_3", CubeListBuilder.create().mirror().texOffs(0, 5).addBox(-3F, -1.0F, -0.5F, 3F, 1F, 1F).mirror(false),
                 PartPose.offsetAndRotation(-1F, -0.25F, 0.5F, 0F * DEG, 22.5F * DEG, -22.5F * DEG));
-        return LayerDefinition.create(mesh, 16, 16);
+        return mesh;
     }
 
     @Override

@@ -25,6 +25,12 @@ class Glide {
     // null for the floor cruisers, crawlers and drifters, which move their own way
     static Style of(EntityType<?> type) {
         return switch (BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath()) {
+            case "starry_flounder", "sand_flounder", "peacock_flounder", "summer_flounder", "pacific_halibut" -> new Style(0.012F, 1.6F, 0.020F, 0.0F, 0.0F, 0.65F, Depth.FLOOR);
+            // corydoras and goatfish potter along with their bellies on the bed
+            case "cory_panda", "cory_black_venezuela", "cory_gold_stripe", "cory_albino_pearl", "cory_blue_steel", "cory_champagne", "cory_blue", "cory_orange_laser", "cory_sterbai", "yellowfin_goatfish", "red_mullet", "red_sea_goatfish" -> new Style(0.018F, 2.4F, 0.030F, 0.0F, 0.0F, 0.50F, Depth.FLOOR);
+            case "classic_angelfish", "leopoldi_angelfish" -> new Style(0.012F, 1.8F, 0.005F, 0.15F, 0.75F, 0.25F, Depth.SCHOOL);
+            case "spotted_porcupinefish", "mbu_puffer" -> new Style(0.010F, 1.6F, 0.004F, 0.15F, 0.70F, 0.40F);
+            case "ornate_boxfish" -> new Style(0.008F, 2.0F, 0.003F, 0.05F, 0.60F, 0.50F);
             case "thornback_ray" -> new Style(0.016F, 1.6F, 0.020F, 0.0F, 0.0F, 0.35F, Depth.FLOOR);
             case "black_diamond_ray" -> new Style(0.016F, 1.6F, 0.020F, 0.0F, 0.0F, 0.35F, Depth.FLOOR);
             case "bowmouth" -> new Style(0.020F, 1.2F, 0.020F, 0.0F, 0.0F, 0.30F, Depth.FLOOR);
@@ -48,7 +54,7 @@ class Glide {
             case "wels_catfish" -> new Style(0.016F, 0.9F, 0.004F, 0.05F, 0.35F, 0.40F);
             case "paddlefish" -> new Style(0.030F, 1.1F, 0.004F, 0.0F, 1.0F, 0.0F, Depth.UNDER);
             case "bat_ray", "cownose_ray" -> new Style(0.032F, 1.5F, 0.008F, 0.10F, 0.70F, 0.05F);
-            case "electric_eel", "blue_ribbon_eel", "zebra_moray" -> new Style(0.016F, 1.4F, 0.005F, 0.03F, 0.65F, 0.0F);
+            case "electric_eel", "blue_ribbon_eel", "zebra_moray", "wolf_eel" -> new Style(0.016F, 1.4F, 0.005F, 0.03F, 0.65F, 0.0F);
             case "conger_eel" -> new Style(0.017F, 1.3F, 0.005F, 0.02F, 0.50F, 0.0F);
             case "bichir" -> new Style(0.014F, 2.0F, 0.006F, 0.02F, 0.90F, 0.30F);
             case "lumpsucker" -> new Style(0.008F, 2.0F, 0.003F, 0.05F, 0.45F, 0.50F);
@@ -72,6 +78,8 @@ class Glide {
             case "brycon_hilarii" -> new Style(0.032F, 2.0F, 0.008F, 0.20F, 0.80F, 0.05F);
             case "golden_dorado" -> new Style(0.032F, 2.0F, 0.008F, 0.20F, 0.80F, 0.05F);
             case "atlantic_cod" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);
+            case "lingcod" -> new Style(0.018F, 1.6F, 0.005F, 0.02F, 0.30F, 0.60F);
+            case "blue_lingcod" -> new Style(0.018F, 1.6F, 0.005F, 0.02F, 0.30F, 0.60F);
             case "haddock" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);
             case "pollock" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);
             case "goliath_tigerfish" -> new Style(0.030F, 1.8F, 0.008F, 0.15F, 0.80F, 0.10F);

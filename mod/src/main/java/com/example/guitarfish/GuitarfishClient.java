@@ -157,6 +157,8 @@ public class GuitarfishClient {
         e.registerLayerDefinition(layer("lemur"), LemurLayer::create);
         e.registerLayerDefinition(layer("gibbon"), GibbonLayer::create);
         e.registerLayerDefinition(layer("gila_monster"), GilaMonsterLayer::create);
+        e.registerLayerDefinition(layer("tide_snail"), TideSnailModel::createLayer);
+        e.registerLayerDefinition(layer("green_abalone"), GreenAbaloneModel::createLayer);
         e.registerLayerDefinition(layer("mossy_chiton"), MossyChitonLayer::create);
         e.registerLayerDefinition(layer("black_chiton"), BlackChitonLayer::create);
         e.registerLayerDefinition(layer("purple_chiton"), PurpleChitonLayer::create);
@@ -192,6 +194,7 @@ public class GuitarfishClient {
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerBlockEntityRenderer(ExhibitSigns.ENTITY.get(), net.minecraft.client.renderer.blockentity.SignRenderer::new);
+        e.registerBlockEntityRenderer(TankBlocks.MUSSEL_ENTITY.get(), context -> new MusselRenderer());
         e.registerBlockEntityRenderer(TankBlocks.SUNBEAM_ENTITY.get(), context -> new SunbeamRenderer());
         e.registerEntityRenderer(StunStick.BOLT.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         e.registerBlockEntityRenderer(TankBlocks.BACKDROP_ENTITY.get(), context -> new SeaBackdropRenderer());
@@ -238,8 +241,12 @@ public class GuitarfishClient {
             c -> new FishRenderer<>(c, new FrogfishModel(c.bakeLayer(RED_FROGFISH)), 0.2F, "red_frogfish"));
         e.registerEntityRenderer(GuitarfishMod.SUNFLOWER_STAR.get(),
             c -> new FishRenderer<>(c, new SunflowerStarModel(c.bakeLayer(SUNFLOWER_STAR)), 0.5F, "sunflower_star"));
-        e.registerEntityRenderer(GuitarfishMod.BLEACHED_SAND_DOLLAR.get(),
-            c -> new FishRenderer<>(c, new SandDollarModel(c.bakeLayer(SAND_DOLLAR)), 0.12F, "bleached_sand_dollar"));
+        e.registerEntityRenderer(GuitarfishMod.TAN_SAND_DOLLAR.get(),
+            c -> new FishRenderer<>(c, new SandDollarModel(c.bakeLayer(SAND_DOLLAR)), 0.12F, "tan_sand_dollar"));
+        e.registerEntityRenderer(GuitarfishMod.BROWN_SAND_DOLLAR.get(),
+            c -> new FishRenderer<>(c, new SandDollarModel(c.bakeLayer(SAND_DOLLAR)), 0.12F, "brown_sand_dollar"));
+        e.registerEntityRenderer(GuitarfishMod.GREEN_SAND_DOLLAR.get(),
+            c -> new FishRenderer<>(c, new SandDollarModel(c.bakeLayer(SAND_DOLLAR)), 0.12F, "green_sand_dollar"));
         e.registerEntityRenderer(GuitarfishMod.SAND_DOLLAR.get(),
             c -> new FishRenderer<>(c, new SandDollarModel(c.bakeLayer(SAND_DOLLAR)), 0.12F, "sand_dollar"));
         e.registerEntityRenderer(GuitarfishMod.BLUE_GLAUCUS.get(),
@@ -262,6 +269,12 @@ public class GuitarfishClient {
             c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("gibbon")), false), 0.3F, "gibbon"));
         e.registerEntityRenderer(GuitarfishMod.GILA_MONSTER.get(),
             c -> new FishRenderer<>(c, new ZooModel(c.bakeLayer(layer("gila_monster")), true), 0.3F, "gila_monster"));
+        e.registerEntityRenderer(GuitarfishMod.GREEN_ABALONE.get(),
+            c -> new FishRenderer<>(c, new GreenAbaloneModel(c.bakeLayer(layer("green_abalone"))), 0.18F, "green_abalone"));
+        e.registerEntityRenderer(GuitarfishMod.CHECKERED_PERIWINKLE.get(),
+            c -> new FishRenderer<>(c, new TideSnailModel(c.bakeLayer(layer("tide_snail"))), 0.08F, "checkered_periwinkle"));
+        e.registerEntityRenderer(GuitarfishMod.PURPLE_OLIVE_SNAIL.get(),
+            c -> new FishRenderer<>(c, new TideSnailModel(c.bakeLayer(layer("tide_snail"))), 0.08F, "purple_olive_snail"));
         e.registerEntityRenderer(GuitarfishMod.MOSSY_CHITON.get(),
             c -> new FishRenderer<>(c, new ChitonShellModel(c.bakeLayer(layer("mossy_chiton"))), 0.12F, "mossy_chiton"));
         e.registerEntityRenderer(GuitarfishMod.BLACK_CHITON.get(),
@@ -360,8 +373,8 @@ public class GuitarfishClient {
             if (e instanceof SevengillShark) pose.scale(1.081F, 1.081F, 1.081F);
             if (e instanceof Bichir) pose.scale(0.42F, 0.42F, 0.42F);
             if (e instanceof Penguin) pose.scale(1.215F, 1.215F, 1.215F);
-            if (e.getType() == GuitarfishMod.MOSSY_CHITON.get() || e.getType() == GuitarfishMod.BLACK_CHITON.get() || e.getType() == GuitarfishMod.PURPLE_CHITON.get() || e.getType() == GuitarfishMod.BLUE_CHITON.get() || e.getType() == GuitarfishMod.GREEN_CHITON.get()) pose.scale(0.5F, 0.5F, 0.5F);
-            else if (e instanceof Chiton && !(e instanceof SunflowerStar)) pose.scale(0.3F, 0.3F, 0.3F);
+            if (e.getType() == GuitarfishMod.GREEN_ABALONE.get() || e.getType() == GuitarfishMod.MOSSY_CHITON.get() || e.getType() == GuitarfishMod.BLACK_CHITON.get() || e.getType() == GuitarfishMod.PURPLE_CHITON.get() || e.getType() == GuitarfishMod.BLUE_CHITON.get() || e.getType() == GuitarfishMod.GREEN_CHITON.get()) pose.scale(0.5F, 0.5F, 0.5F);
+            else if (e instanceof Chiton && !(e instanceof SunflowerStar) && !(e instanceof SandDollar)) pose.scale(0.3F, 0.3F, 0.3F);
             if (e.getType() == GuitarfishMod.ORANGUTAN_MALE.get()) pose.scale(0.65F, 0.65F, 0.65F);
             if (e.getType() == GuitarfishMod.ORANGUTAN_FEMALE.get()) pose.scale(0.55F, 0.55F, 0.55F);
             if (e.getType() == GuitarfishMod.ORANGUTAN_BABY.get()) pose.scale(0.42F, 0.42F, 0.42F);
@@ -374,12 +387,12 @@ public class GuitarfishClient {
             if (e.getType() == GuitarfishMod.GIBBON.get()) pose.scale(0.6F, 0.6F, 0.6F);
             if (e.getType() == GuitarfishMod.GILA_MONSTER.get()) pose.scale(0.5F, 0.5F, 0.5F);
             if (e instanceof BlueGlaucus) pose.scale(0.2F, 0.2F, 0.2F);
-            if (e instanceof SandDollar) pose.scale(0.7F, 0.7F, 0.7F);
-            if (e instanceof Frogfish) pose.scale(0.79F, 0.79F, 0.79F);
+            if (e instanceof SandDollar) pose.scale(0.68F, 0.68F, 0.68F);
+            if (e instanceof Frogfish) pose.scale(0.97F, 0.97F, 0.97F);
             if (e instanceof GiantSeaBass) pose.scale(1.295F, 1.295F, 1.295F);
             if (e instanceof Wobbegong) pose.scale(0.719F, 0.719F, 0.719F);
             if (e instanceof ZebraShark) pose.scale(1.05F, 1.05F, 1.05F);
-            if (e instanceof Porcupinefish) pose.scale(0.82F, 0.82F, 0.82F);
+            if (e instanceof Porcupinefish) pose.scale(1.6F, 1.6F, 1.6F);
             if (e instanceof GoliathGrouper) pose.scale(1.511F, 1.511F, 1.511F);
             if (e instanceof AlligatorGar) pose.scale(1.55F, 1.55F, 1.55F);
             if (e instanceof BatRay) pose.scale(0.6F, 0.6F, 0.6F);

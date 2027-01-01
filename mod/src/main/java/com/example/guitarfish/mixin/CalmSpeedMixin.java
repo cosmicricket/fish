@@ -18,6 +18,8 @@ public class CalmSpeedMixin {
         if (type == MoverType.SELF && entity.isInWater()) {
             Vec3 steady = Steady.step(entity);
             if (steady != null) return steady;
+            Vec3 creep = Calm.creep(entity, step);
+            if (creep != null) return creep;
         }
         return type == MoverType.SELF && entity.isInWater() && Calm.slows(entity) ? step.scale(Calm.pace(entity)) : step;
     }

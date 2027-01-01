@@ -33,6 +33,15 @@ public class Calm {
         return false;
     }
 
+    // Hybrid Aquatic's urchins creep at a chiton's pace, whatever their own code asks for
+    public static net.minecraft.world.phys.Vec3 creep(Entity entity, net.minecraft.world.phys.Vec3 step) {
+        var id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
+        if (!id.getNamespace().equals("hybrid_aquatic") || !id.getPath().equals("sea_urchin")) return null;
+        double flat = Math.sqrt(step.x * step.x + step.z * step.z);
+        double keep = flat > 0.005D ? 0.005D / flat : 1.0D;
+        return new net.minecraft.world.phys.Vec3(step.x * keep, Math.min(step.y, 0.02D), step.z * keep);
+    }
+
     public static boolean slows(Entity entity) {
         if (entity instanceof ReefFish) return true;
         String mod = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getNamespace();

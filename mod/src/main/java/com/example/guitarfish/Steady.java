@@ -25,7 +25,7 @@ public class Steady {
             "otter", "seahorse", "crawler", "bug", "pentapus" };
     private static final String[] SCHOOLS = { "tetra", "danio", "neonfish", "shiner", "anchovy", "minnow",
             "herring", "barb", "sardine" };
-    private static final String[] BOTTOM = { "ray", "skate", "flounder", "catfish", "angelshark", "sawshark",
+    private static final String[] BOTTOM = { "ray", "skate", "flounder", "halibut", "catfish", "angelshark", "sawshark",
             "sturgeon", "goby", "corydora", "pleco", "loach" };
 
     // big unhurried fish, well under the pace of the other large ones
@@ -47,6 +47,7 @@ public class Steady {
                 && !name.contains("jelly") && !name.contains("cuttle");
         if (mod.equals("guitarfish") || named(name, LEAVE) && !fishy) return false;
         if (mod.equals("koopascritters") && name.equals("ocellate_river_ray")) return true;
+        if (mod.equals("hybrid_aquatic") && name.equals("corydora")) return true;
         // Hybrid Aquatic's schoolers keep their own schooling, only slowed by Calm
         for (Class<?> c = entity.getClass(); c != null; c = c.getSuperclass()) {
             if (c.getSimpleName().equals("BaseSchoolingFishEntity")) return false;
@@ -68,9 +69,10 @@ public class Steady {
         boolean big = width >= 0.9F || name.contains("shark") || name.contains("tuna") || name.contains("marlin");
         float speed = big ? 0.028F : width < 0.45F ? 0.018F : 0.022F;
         float turn = big ? 1.3F : 2.0F;
-        if (name.equals("ocellate_river_ray") || name.contains("flounder")) {
+        if (name.equals("ocellate_river_ray") || name.contains("flounder") || name.contains("halibut")) {
             return new Glide.Style(0.016F, 1.6F, 0.020F, 0.0F, 0.0F, 0.35F, Glide.Depth.FLOOR);
         }
+        if (name.equals("corydora")) return new Glide.Style(0.012F, 2.4F, 0.030F, 0.0F, 0.0F, 0.50F, Glide.Depth.FLOOR);
         if (name.equals("moray_eel")) return new Glide.Style(0.022F, 1.3F, 0.005F, 0.02F, 0.60F, 0.0F);
         if (name.equals("arapaima")) return new Glide.Style(0.016F, 0.8F, 0.004F, 0.35F, 0.90F, 0.35F);
         if (named(name, HEAVY) && !named(name, BOTTOM)) return new Glide.Style(0.018F, 1.0F, 0.004F, 0.10F, 0.80F, 0.30F);
