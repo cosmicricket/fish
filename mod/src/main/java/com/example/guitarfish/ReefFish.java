@@ -56,7 +56,7 @@ public class ReefFish extends Swimmer {
     // which of Hybrid Aquatic's fish each one is built on
     static String body(String id) {
         return switch (id) {
-            case "striped_bass" -> "seabass";
+            case "striped_bass" -> "needlefish";
             case "kelp_bass" -> "seabass";
             case "barred_sand_bass" -> "seabass";
             case "gopher_rockfish" -> "rockfish";
@@ -74,8 +74,91 @@ public class ReefFish extends Swimmer {
             case "opaleye" -> "surgeonfish";
             case "senorita" -> "needlefish";
             case "cleaner_wrasse" -> "needlefish";
+            case "pacific_bonito" -> "needlefish";
+            case "blackfin_tuna" -> "needlefish";
+            case "red_snapper" -> "surgeonfish";
+            case "bluestriped_grunt" -> "surgeonfish";
+            case "blacksmith" -> "surgeonfish";
+            case "flame_angelfish" -> "surgeonfish";
+            case "white_seabass" -> "needlefish";
+            case "bluehead_wrasse" -> "needlefish";
+            case "moon_wrasse" -> "needlefish";
+            case "sixline_wrasse" -> "needlefish";
+            case "rock_wrasse" -> "needlefish";
+            case "giant_kelpfish" -> "needlefish";
+            case "nassau_grouper" -> "needlefish";
+            case "red_grouper" -> "needlefish";
+            case "coral_grouper" -> "needlefish";
+            case "raccoon_butterflyfish" -> "surgeonfish";
+            case "threadfin_butterflyfish" -> "surgeonfish";
+            case "foureye_butterflyfish" -> "surgeonfish";
+            case "spotfin_butterflyfish" -> "surgeonfish";
+            case "pennant_bannerfish" -> "surgeonfish";
+            case "california_corbina" -> "needlefish";
+            case "northern_whiting" -> "needlefish";
+            case "spotfin_croaker" -> "needlefish";
+            case "golden_tilefish" -> "seabass";
+            case "sablefish" -> "needlefish";
+            case "wreckfish" -> "needlefish";
+            case "pompano" -> "needlefish";
+            case "striped_mullet" -> "needlefish";
+            case "sheepshead" -> "needlefish";
+            case "sargo" -> "needlefish";
+            case "queenfish" -> "needlefish";
+            case "jacksmelt" -> "needlefish";
+            case "white_sucker" -> "needlefish";
+            case "bonytail_chub" -> "needlefish";
+            case "pacific_sand_lance" -> "needlefish";
+            case "sergeant_major" -> "needlefish";
+            case "pinfish" -> "needlefish";
+            case "salema" -> "needlefish";
+            case "blue_and_gold_fusilier" -> "needlefish";
+            case "halfmoon" -> "needlefish";
+            case "rainbow_runner" -> "needlefish";
+            case "bigeye_scad" -> "needlefish";
+            case "golden_sweeper" -> "needlefish";
+            case "boesemani_rainbowfish" -> "needlefish";
+            case "yellowtail_snapper" -> "surgeonfish";
+            case "french_grunt" -> "surgeonfish";
+            case "porkfish" -> "surgeonfish";
+            case "oriental_sweetlips" -> "surgeonfish";
+            case "harlequin_sweetlips" -> "surgeonfish";
+            case "ribboned_sweetlips" -> "surgeonfish";
+            case "hogfish" -> "surgeonfish";
+            case "gag_grouper" -> "needlefish";
+            case "potato_grouper" -> "needlefish";
+            case "panther_grouper" -> "needlefish";
+            case "white_cloud_minnow" -> "needlefish";
+            case "harlequin_rasbora" -> "needlefish";
+            case "cherry_barb" -> "needlefish";
+            case "zebra_danio" -> "needlefish";
+            case "fathead_minnow" -> "needlefish";
+            case "rosy_red_minnow" -> "needlefish";
+            case "common_minnow" -> "needlefish";
+            case "blacknose_dace" -> "needlefish";
+            case "redbelly_dace" -> "needlefish";
+            case "red_shiner" -> "needlefish";
+            case "golden_shiner" -> "needlefish";
+            case "mosquitofish" -> "needlefish";
+            case "mummichog" -> "needlefish";
+            case "threespine_stickleback" -> "needlefish";
+            case "topsmelt" -> "needlefish";
+            case "woolly_sculpin" -> "needlefish";
+            case "reef_finspot" -> "needlefish";
+            case "blackeye_goby" -> "needlefish";
+            case "bluebanded_goby" -> "needlefish";
+            case "frillfin_goby" -> "needlefish";
+            case "longjaw_mudsucker" -> "needlefish";
+            case "spotted_kelpfish" -> "needlefish";
+            case "arrow_goby" -> "needlefish";
+            case "tidewater_goby" -> "needlefish";
+            case "california_killifish" -> "needlefish";
+            case "sheepshead_minnow" -> "needlefish";
+            case "rainwater_killifish" -> "needlefish";
+            case "sailfin_molly" -> "needlefish";
+            case "northern_clingfish" -> "needlefish";
             case "emperor_angelfish", "copperband_butterflyfish", "foxface_rabbitfish", "sailfin_tang", "moorish_idol", "lookdown" -> "surgeonfish";
-            case "garibaldi" -> "squirrelfish";
+            case "garibaldi" -> "surgeonfish";
             case "blue_green_chromis", "blue_chromis", "pink_anthias", "banggai_cardinalfish", "firefish", "pajama_cardinalfish", "striped_eel_catfish" -> "tetra";
             case "tidepool_sculpin", "cabezon", "flying_gurnard" -> "stonefish";
             case "royal_gramma" -> "pupfish";
@@ -104,7 +187,7 @@ public class ReefFish extends Swimmer {
     protected void registerGoals() {
         String kind = body();
         if ("blenny".equals(kind)) return;
-        boolean school = "surgeonfish".equals(kind) || "squirrelfish".equals(kind) || "tetra".equals(kind) || "pupfish".equals(kind) || "corydora".equals(kind) || "needlefish".equals(kind);
+        boolean school = !loner() && ("surgeonfish".equals(kind) || "squirrelfish".equals(kind) || "tetra".equals(kind) || "pupfish".equals(kind) || "corydora".equals(kind) || "needlefish".equals(kind));
         if (school) goalSelector.addGoal(0, new FollowLeader(this));
         goalSelector.addGoal(1, new TemptGoal(this, 1.1D, Ingredient.of(Items.BREAD), false));
         goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Player.class, p -> p.isInWater(), 16.0F, 1.5D, 1.5D,
@@ -112,17 +195,50 @@ public class ReefFish extends Swimmer {
         if ("stonefish".equals(kind)) goalSelector.addGoal(0, new Sit(this));
         else if (!"squirrelfish".equals(kind) && !"tetra".equals(kind) && !"pupfish".equals(kind) && !"seabass".equals(kind)
                 && !"rockfish".equals(kind) && !"needlefish".equals(kind)) goalSelector.addGoal(3, new Graze(this));
-        goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1.0D, "stonefish".equals(kind) ? 240 : 10));
+        if (hugsCover()) goalSelector.addGoal(4, new CoverSwim(this));
+        else goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1.0D, "stonefish".equals(kind) ? 240 : 10));
         if (school) {
             goalSelector.addGoal(3, new StayInWater(this));
             goalSelector.addGoal(5, new Boids(this));
         }
     }
 
+    private boolean hugsCover() {
+        String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
+        return id.endsWith("_wrasse") && !"napoleon_wrasse".equals(id) || "senorita".equals(id) || "giant_kelpfish".equals(id);
+    }
+
+    // short swims from one bit of rock or weed to the next
+    private static class CoverSwim extends RandomSwimmingGoal {
+        private final ReefFish fish;
+
+        CoverSwim(ReefFish fish) {
+            super(fish, 1.0D, 20);
+            this.fish = fish;
+        }
+
+        @Override
+        protected Vec3 getPosition() {
+            var random = fish.getRandom();
+            for (int i = 0; i < 40; i++) {
+                BlockPos at = fish.blockPosition().offset(random.nextInt(13) - 6, random.nextInt(5) - 3, random.nextInt(13) - 6);
+                if (fish.level().getFluidState(at).is(FluidTags.WATER)
+                        && fish.level().getBlockState(at).getCollisionShape(fish.level(), at).isEmpty()
+                        && fish.besideCover(at)) return Vec3.atCenterOf(at);
+            }
+            return super.getPosition();
+        }
+    }
+
+    private boolean loner() {
+        String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
+        return java.util.Set.of("garibaldi", "northern_clingfish", "woolly_sculpin", "reef_finspot", "blackeye_goby", "bluebanded_goby", "frillfin_goby", "longjaw_mudsucker", "spotted_kelpfish", "arrow_goby", "tidewater_goby").contains(id) || "wreckfish".equals(id) || id.endsWith("_grouper") || "flame_angelfish".equals(id) || "sixline_wrasse".equals(id) || "giant_kelpfish".equals(id);
+    }
+
     boolean schools() {
         String kind = body();
-        return "surgeonfish".equals(kind) || "squirrelfish".equals(kind) || "tetra".equals(kind)
-                || "pupfish".equals(kind) || "needlefish".equals(kind);
+        return !loner() && ("surgeonfish".equals(kind) || "squirrelfish".equals(kind) || "tetra".equals(kind)
+                || "pupfish".equals(kind) || "needlefish".equals(kind));
     }
 
     @Override

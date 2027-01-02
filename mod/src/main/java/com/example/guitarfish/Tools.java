@@ -35,6 +35,9 @@ class Tools {
                 .playToClient(Flash.TYPE, Flash.CODEC, (flash, context) -> Flashes.start(flash.id()))
                 .playToServer(KitPick.TYPE, KitPick.CODEC, (pick, context) -> {
                     if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) KitPick.give(player, pick.index());
+                })
+                .playToServer(GlassReach.TYPE, GlassReach.CODEC, (reach, context) -> {
+                    if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) GlassBuilder.scroll(player, reach.step());
                 }));
         NeoForge.EVENT_BUS.addListener(ToolItem::onBlock);
         NeoForge.EVENT_BUS.addListener(ToolItem::onEntity);
@@ -53,6 +56,5 @@ class Tools {
         NeoForge.EVENT_BUS.addListener(KeeperBell::despawn);
         NeoForge.EVENT_BUS.addListener(SteerClear::tick);
         NeoForge.EVENT_BUS.addListener(NetItem::protect);
-        NeoForge.EVENT_BUS.addListener(GlassBuilder::switched);
     }
 }

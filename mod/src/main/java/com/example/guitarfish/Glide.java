@@ -80,6 +80,8 @@ class Glide {
             case "atlantic_cod" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);
             case "lingcod" -> new Style(0.018F, 1.6F, 0.005F, 0.02F, 0.30F, 0.80F);
             case "blue_lingcod" -> new Style(0.018F, 1.6F, 0.005F, 0.02F, 0.30F, 0.80F);
+            case "patagonian_toothfish" -> new Style(0.018F, 1.6F, 0.005F, 0.02F, 0.30F, 0.80F);
+            case "red_drum" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);
             case "haddock" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);
             case "pollock" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);
             case "goliath_tigerfish" -> new Style(0.030F, 1.8F, 0.008F, 0.15F, 0.80F, 0.10F);

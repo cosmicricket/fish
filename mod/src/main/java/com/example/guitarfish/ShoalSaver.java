@@ -30,7 +30,15 @@ public class ShoalSaver {
     public static void join(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof PathfinderMob mob)) return;
         if (mob instanceof ReefFish reef && reef.schools()) SHOALS.add(reef);
-        if (!BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getNamespace().equals("hybrid_aquatic")) return;
+        var id = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+        // Tide's tuna and anchovy swim on their own, so give them a shoal
+        if (id.getNamespace().equals("tide") && (id.getPath().equals("tuna") || id.getPath().equals("anchovy"))) {
+            mob.goalSelector.addGoal(3, new Regroup(mob));
+            mob.goalSelector.addGoal(5, new Boids(mob));
+            SHOALS.add(mob);
+            return;
+        }
+        if (!id.getNamespace().equals("hybrid_aquatic")) return;
         int priority = -1;
         for (var wrapped : mob.goalSelector.getAvailableGoals()) {
             if (wrapped.getGoal().getClass().getSimpleName().equals("BoidGoal")) priority = wrapped.getPriority();
@@ -56,6 +64,42 @@ public class ShoalSaver {
             found.subList(NEIGHBOURS, found.size()).clear();
         }
         return found;
+    }
+
+    // swims back to the oldest of its kind when it has drifted away from the others
+    private static class Regroup extends Goal {
+        private final PathfinderMob fish;
+        private PathfinderMob leader;
+        private int wait;
+
+        Regroup(PathfinderMob fish) {
+            this.fish = fish;
+            setFlags(java.util.EnumSet.of(Goal.Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (!fish.isInWater() || --wait > 0) return false;
+            wait = reducedTickDelay(60 + fish.getRandom().nextInt(60));
+            leader = null;
+            for (PathfinderMob other : fish.level().getEntitiesOfClass(PathfinderMob.class, fish.getBoundingBox().inflate(12.0D),
+                    o -> o.getType() == fish.getType())) {
+                if (other.getId() < (leader == null ? fish.getId() : leader.getId())) leader = other;
+            }
+            return leader != null && fish.distanceToSqr(leader) > 16.0D;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return leader != null && leader.isAlive() && !fish.getNavigation().isDone()
+                    && fish.distanceToSqr(leader) > 9.0D;
+        }
+
+        @Override
+        public void start() { fish.getNavigation().moveTo(leader, 1.0D); }
+
+        @Override
+        public void stop() { leader = null; }
     }
 
     private static class Boids extends Goal {

@@ -64,6 +64,12 @@ class TankBlocks {
             ITEMS.add(GuitarfishMod.ITEMS.register(WaterColors.IDS[i],
                     () -> new WaterDyeItem(water.get(), new Item.Properties())));
         }
+        for (String id : WaterColors.IDS) {
+            DeferredBlock<WaterLightBlock> light = BLOCKS.register(id + "_light", () -> new WaterLightBlock(
+                    BlockBehaviour.Properties.of().noCollission().noOcclusion().instabreak()
+                            .lightLevel(s -> 11).pushReaction(PushReaction.DESTROY)));
+            ITEMS.add(GuitarfishMod.ITEMS.register(id + "_light", () -> new WaterLightItem(light.get(), new Item.Properties())));
+        }
         ITEMS.add(GuitarfishMod.ITEMS.register("clear_water",
                 () -> new WaterDyeItem(Blocks.WATER, new Item.Properties()) {
                     @Override
@@ -111,6 +117,14 @@ class TankBlocks {
         ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(SUNBEAM));
         SUNBEAM_ENTITY = BLOCK_ENTITIES.register("sunbeam",
                 () -> BlockEntityType.Builder.of(SunbeamBlockEntity::new, SUNBEAM.get()).build(null));
+        for (String id : new String[] {"tank_seagrass", "turkish_towel", "oarweed", "sargassum", "oysters",
+                "eelgrass_bed", "surfgrass_bed", "sea_lettuce_bed", "rockweed_bed", "red_weed_bed", "coralline_turf"}) {
+            BlockBehaviour.Properties plant = BlockBehaviour.Properties.of().instabreak().noCollission().noOcclusion()
+                    .sound(id.equals("oysters") ? SoundType.STONE : SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY);
+            DeferredBlock<ClumpBlock> block = BLOCKS.register(id, () -> id.equals("oysters") ? new ClumpBlock.Oysters(plant)
+                    : id.equals("tank_seagrass") || id.endsWith("_bed") || id.endsWith("_turf") ? new ClumpBlock.Seagrass(plant) : new ClumpBlock(plant));
+            ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(block));
+        }
         MUSSELS = BLOCKS.register("mussels", () -> new MusselBlock(BlockBehaviour.Properties.of()
                 .strength(0.4F).sound(SoundType.STONE).noOcclusion().pushReaction(PushReaction.DESTROY)));
         ITEMS.add(GuitarfishMod.ITEMS.registerSimpleBlockItem(MUSSELS));

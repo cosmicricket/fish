@@ -37,8 +37,8 @@ public class GuitarfishClient {
         event.register((state, level, pos, index) -> {
             if (level == null || pos == null) return -1;
             int colour = WaterColors.at(level, pos);
-            return colour >= 0 ? colour : net.minecraft.client.renderer.BiomeColors.getAverageWaterColor(level, pos);
-        }, TankBlocks.THIN_GLASS.get());
+            return colour >= 0 ? WaterTints.sheet(colour) : net.minecraft.client.renderer.BiomeColors.getAverageWaterColor(level, pos);
+        }, TankBlocks.THIN_GLASS.get(), TankBlocks.FRAMED_GLASS.get(), TankBlocks.HALF_FRAMED_GLASS.get());
     }
 
     @SubscribeEvent
@@ -52,8 +52,16 @@ public class GuitarfishClient {
                     .anyMatch(method -> method.getName().contains("guitarfishTint"));
             TankBlocks.WATERS.forEach(water -> ItemBlockRenderTypes.setRenderLayer(water.get(), RenderType.translucent()));
             TankBlocks.WAVES.forEach(wave -> ItemBlockRenderTypes.setRenderLayer(wave.get(), RenderType.translucent()));
-            ItemBlockRenderTypes.setRenderLayer(TankBlocks.THIN_GLASS.get(), RenderType.translucent());
-            ItemBlockRenderTypes.setRenderLayer(TankBlocks.HALF_THIN_GLASS.get(), RenderType.translucent());
+            ShaderPatch.run(net.minecraft.client.Minecraft.getInstance().gameDirectory.toPath().resolve("shaderpacks"));
+            for (String id : WaterColors.IDS) {
+                ItemBlockRenderTypes.setRenderLayer(net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
+                        ResourceLocation.fromNamespaceAndPath("guitarfish", id + "_light")), RenderType.cutout());
+            }
+            // cut out, not see-through blending: the clear middle is not drawn at all, so panes never stack up a tint
+            for (var glass : java.util.List.of(TankBlocks.THIN_GLASS, TankBlocks.HALF_THIN_GLASS, TankBlocks.FRAMED_GLASS,
+                    TankBlocks.HALF_FRAMED_GLASS, TankBlocks.GLASS_FLOOR, TankBlocks.VERTICAL_GLASS)) {
+                ItemBlockRenderTypes.setRenderLayer(glass.get(), RenderType.cutout());
+            }
         });
     }
 
@@ -358,17 +366,17 @@ public class GuitarfishClient {
             if (name.endsWith("siphonophore") || name.equals("pyrosome")) {
                 ResourceLocation glow = ResourceLocation.fromNamespaceAndPath(GuitarfishMod.ID, "textures/entity/" + name + "_glow.png");
                 addLayer(new EyesLayer<T, M>(this) {
-                    // single-sided faces, so the two halves of a flat fin never fight each other
-        @Override
-        protected net.minecraft.client.renderer.RenderType getRenderType(T e, boolean visible, boolean translucent, boolean glowing) {
-            if (visible && !translucent && !(e instanceof Drifter)) return net.minecraft.client.renderer.RenderType.entityCutout(getTextureLocation(e));
-            return super.getRenderType(e, visible, translucent, glowing);
-        }
-
         @Override
                     public RenderType renderType() { return RenderType.eyes(glow); }
                 });
             }
+        }
+
+        // single-sided faces, so the two halves of a flat fin never fight each other
+        @Override
+        protected net.minecraft.client.renderer.RenderType getRenderType(T e, boolean visible, boolean translucent, boolean glowing) {
+            if (visible && !translucent && !(e instanceof Drifter)) return net.minecraft.client.renderer.RenderType.entityCutout(getTextureLocation(e));
+            return super.getRenderType(e, visible, translucent, glowing);
         }
 
         @Override

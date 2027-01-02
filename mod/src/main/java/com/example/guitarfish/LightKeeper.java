@@ -19,6 +19,14 @@ public class LightKeeper {
     public static void placed(BlockEvent.EntityPlaceEvent event) {
         if (event.isCanceled() || !(event.getLevel() instanceof ServerLevel level)) return;
         BlockState old = event.getBlockSnapshot().getState();
+        if (event.getPlacedBlock().is(Blocks.LIGHT) && old.getFluidState().getType() == Fluids.WATER
+                && old.getFluidState().isSource()) {
+            BlockPos at = event.getPos().immutable();
+            level.getServer().execute(() -> {
+                BlockState now = level.getBlockState(at);
+                if (now.is(Blocks.LIGHT)) level.setBlock(at, now.setValue(BlockStateProperties.WATERLOGGED, true), 3);
+            });
+        }
         if (!(old.is(Blocks.LIGHT) || old.getBlock() instanceof SunbeamBlock)) return;
         if (event.getPlacedBlock().is(old.getBlock())) return;
         BlockPos pos = event.getPos().immutable();

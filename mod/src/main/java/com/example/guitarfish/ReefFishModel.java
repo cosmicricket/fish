@@ -2,6 +2,7 @@ package com.example.guitarfish;
 
 import java.util.HashMap;
 import java.util.Map;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -33,7 +34,7 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             case "sailfin_tang" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
             case "moorish_idol" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
             case "napoleon_wrasse" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/right_pectoral_fin", "body/torso/left_pectoral_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
-            case "garibaldi" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "garibaldi" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
             case "blue_green_chromis" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
             case "blue_chromis" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
             case "pink_anthias" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
@@ -49,7 +50,7 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             case "yellowfin_goatfish", "red_mullet", "red_sea_goatfish" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/head", "body/torso/left_anal_fin", "body/torso/left_fin", "body/torso/left_pectoral_fin", "body/torso/right_anal_fin", "body/torso/right_fin", "body/torso/right_pectoral_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
             case "striped_eel_catfish" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
             case "lookdown" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/pelvic_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/left_fin", "body/torso/right_fin" };
-            case "striped_bass" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/dorsal_fin_2", "body/torso/tail/tail_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/left_pectoral_fin", "body/torso/right_pectoral_fin" };
+            case "striped_bass" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/anal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
             case "kelp_bass" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/dorsal_fin_2", "body/torso/tail/tail_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/left_pectoral_fin", "body/torso/right_pectoral_fin" };
             case "barred_sand_bass" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/dorsal_fin_2", "body/torso/tail/tail_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/left_pectoral_fin", "body/torso/right_pectoral_fin" };
             case "gopher_rockfish" -> new String[] { "body", "body/torso", "body/torso/left_pectoral_fin", "body/torso/right_pectoral_fin", "body/torso/dorsal_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/dorsal_fin_2", "body/torso/tail/pelvic_fin", "body/torso/tail/tail_fin" };
@@ -67,6 +68,89 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             case "opaleye" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
             case "senorita" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/torso_2", "body/torso/torso_2/dorsal_fin", "body/torso/torso_2/anal_fin", "body/torso/torso_2/tail", "body/torso/torso_2/tail/tail_fin" };
             case "cleaner_wrasse" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/torso_2", "body/torso/torso_2/dorsal_fin", "body/torso/torso_2/anal_fin", "body/torso/torso_2/tail", "body/torso/torso_2/tail/tail_fin" };
+            case "pacific_bonito" -> new String[] { "body", "body/torso", "body/torso/left_pectoral_fin", "body/torso/right_pectoral_fin", "body/torso/dorsal_fin", "body/torso/anal_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "blackfin_tuna" -> new String[] { "body", "body/torso", "body/torso/mouth", "body/torso/dorsal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/torso_2", "body/torso/torso_2/tail", "body/torso/torso_2/tail/tail_fin" };
+            case "red_snapper" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "bluestriped_grunt" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "blacksmith" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "flame_angelfish" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "white_seabass" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/anal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "bluehead_wrasse" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/torso_2", "body/torso/torso_2/dorsal_fin", "body/torso/torso_2/anal_fin", "body/torso/torso_2/tail", "body/torso/torso_2/tail/tail_fin" };
+            case "moon_wrasse" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/torso_2", "body/torso/torso_2/dorsal_fin", "body/torso/torso_2/anal_fin", "body/torso/torso_2/tail", "body/torso/torso_2/tail/tail_fin" };
+            case "sixline_wrasse" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/torso_2", "body/torso/torso_2/dorsal_fin", "body/torso/torso_2/anal_fin", "body/torso/torso_2/tail", "body/torso/torso_2/tail/tail_fin" };
+            case "rock_wrasse" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/torso_2", "body/torso/torso_2/dorsal_fin", "body/torso/torso_2/anal_fin", "body/torso/torso_2/tail", "body/torso/torso_2/tail/tail_fin" };
+            case "giant_kelpfish" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/torso_2", "body/torso/torso_2/dorsal_fin", "body/torso/torso_2/anal_fin", "body/torso/torso_2/tail", "body/torso/torso_2/tail/tail_fin" };
+            case "nassau_grouper" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "red_grouper" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "coral_grouper" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "raccoon_butterflyfish" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "threadfin_butterflyfish" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "foureye_butterflyfish" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "spotfin_butterflyfish" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "pennant_bannerfish" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "california_corbina" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/anal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "northern_whiting" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/anal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "spotfin_croaker" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "golden_tilefish" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/dorsal_fin_2", "body/torso/tail/tail_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/left_pectoral_fin", "body/torso/right_pectoral_fin" };
+            case "sablefish" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/anal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "wreckfish" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "pompano" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/anal_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "striped_mullet" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/anal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "sheepshead" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "sargo" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "queenfish" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "jacksmelt" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/torso_2", "body/torso/torso_2/dorsal_fin", "body/torso/torso_2/anal_fin", "body/torso/torso_2/tail", "body/torso/torso_2/tail/tail_fin" };
+            case "white_sucker" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/torso_2", "body/torso/torso_2/anal_fin", "body/torso/torso_2/tail", "body/torso/torso_2/tail/tail_fin", "body/torso/dorsal_fin", "body/torso/pelvic_fin" };
+            case "bonytail_chub" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/anal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "pacific_sand_lance" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "sergeant_major" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "pinfish" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "salema" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/torso_2", "body/torso/torso_2/dorsal_fin", "body/torso/torso_2/anal_fin", "body/torso/torso_2/tail", "body/torso/torso_2/tail/tail_fin" };
+            case "blue_and_gold_fusilier" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/torso_2", "body/torso/torso_2/dorsal_fin", "body/torso/torso_2/anal_fin", "body/torso/torso_2/tail", "body/torso/torso_2/tail/tail_fin" };
+            case "halfmoon" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "rainbow_runner" -> new String[] { "body", "body/torso", "body/torso/left_pectoral_fin", "body/torso/right_pectoral_fin", "body/torso/dorsal_fin", "body/torso/anal_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "bigeye_scad" -> new String[] { "body", "body/torso", "body/torso/left_pectoral_fin", "body/torso/right_pectoral_fin", "body/torso/dorsal_fin", "body/torso/anal_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "golden_sweeper" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "boesemani_rainbowfish" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "yellowtail_snapper" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "french_grunt" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "porkfish" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "oriental_sweetlips" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "harlequin_sweetlips" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "ribboned_sweetlips" -> new String[] { "body", "body/torso", "body/torso/pelvic_fin", "body/torso/dorsal_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/right_fin", "body/torso/left_fin" };
+            case "hogfish" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/left_fin", "body/torso/left_pectoral_fin", "body/torso/pelvic_fin", "body/torso/right_fin", "body/torso/right_pectoral_fin", "body/torso/tail", "body/torso/tail/tail_fin", "body/torso/eye", "body/torso/snout", "body/torso/spines" };
+            case "gag_grouper" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "potato_grouper" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "panther_grouper" -> new String[] { "body", "body/torso", "body/torso/dorsal_fin", "body/torso/pelvic_fin", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "white_cloud_minnow" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "harlequin_rasbora" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "cherry_barb" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "zebra_danio" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "fathead_minnow" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "rosy_red_minnow" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "common_minnow" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "blacknose_dace" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "redbelly_dace" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "red_shiner" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "golden_shiner" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "mosquitofish" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "mummichog" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "threespine_stickleback" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "topsmelt" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "woolly_sculpin" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "reef_finspot" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "blackeye_goby" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "bluebanded_goby" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "frillfin_goby" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "longjaw_mudsucker" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "spotted_kelpfish" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "arrow_goby" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "tidewater_goby" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "california_killifish" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "sheepshead_minnow" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "rainwater_killifish" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "sailfin_molly" -> new String[] { "body", "body/torso", "body/torso/left_fin", "body/torso/right_fin", "body/torso/tail", "body/torso/tail/tail_fin" };
+            case "northern_clingfish" -> new String[] { "body", "body/torso", "body/torso/head", "body/torso/head/left_fin", "body/torso/head/right_fin", "body/torso/tail", "body/torso/tail/dorsal_fin", "body/torso/tail/tail_fin" };
             case "lamprey" -> new String[] { "body", "body/torso", "body/torso/tail" };
             default -> throw new IllegalStateException(id);
         };
@@ -253,47 +337,40 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
-            PartPose.offsetAndRotation(0F, 21.75F, -2.75F, 0F, 0F, 0F));
+            PartPose.offsetAndRotation(0F, 22F, 0F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
-            .texOffs(0, 0).addBox(-1.5F, -2.75F, -1.25F, 3F, 5F, 8F)
-            .texOffs(14, 19).addBox(-1.5F, -1.75F, -3.25F, 3F, 4F, 2F),
+            .texOffs(0, 0).addBox(-1F, -3F, -4F, 2F, 5F, 8F)
+            .texOffs(20, 0).addBox(-1F, -2F, -7F, 2F, 3F, 3F)
+            .texOffs(30, 0).addBox(-1F, -2F, -8F, 2F, 2F, 1F)
+            .texOffs(36, 0).addBox(-1F, 0F, -8.5F, 2F, 1F, 1.5F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
-        b1.addOrReplaceChild("turned1", CubeListBuilder.create()
-            .texOffs(24, 8).addBox(0F, -0.5F, -1F, 0F, 3F, 4F),
-            PartPose.offsetAndRotation(0F, 1.25F, 5.75F, -0.3927F, 0F, 0F));
         PartDefinition b2 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
-            .texOffs(0, 13).addBox(0F, -4F, -3.5F, 0F, 4F, 7F),
-            PartPose.offsetAndRotation(0F, -2.75F, 3.25F, 0F, 0F, 0F));
-        PartDefinition b3 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
-            .texOffs(14, 13).addBox(-1F, -1.5F, 0F, 2F, 3F, 3F),
-            PartPose.offsetAndRotation(0F, -0.25F, 6.75F, 0F, 0F, 0F));
-        PartDefinition b4 = b3.addOrReplaceChild("dorsal_fin_2", CubeListBuilder.create()
-            .texOffs(0, 24).addBox(0F, -4F, -1F, 0F, 4F, 4F),
-            PartPose.offsetAndRotation(0F, -1.5F, 1F, 0F, 0F, 0F));
-        PartDefinition b5 = b3.addOrReplaceChild("tail_fin", CubeListBuilder.create()
-            .texOffs(22, 0).addBox(0F, -2F, 0F, 0F, 4F, 4F),
-            PartPose.offsetAndRotation(0F, 0F, 3F, 0F, 0F, 0F));
-        PartDefinition b6 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
-            PartPose.offsetAndRotation(1.5F, 0.75F, -0.25F, 0F, 0F, 0F));
+            .texOffs(44, 0).addBox(0F, -2F, -2F, 0F, 1F, 3F)
+            .texOffs(50, 0).addBox(0F, -2F, 2F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, -2F, 0F, 0F, 0F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("anal_fin", CubeListBuilder.create()
+            .texOffs(54, 0).addBox(0F, 0F, 0F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, 2F, 1F, 0F, 0F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
+            .texOffs(58, 0).addBox(0F, 0F, -0.5F, 0F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 2F, -2.5F, 0F, 0F, 0F));
+        PartDefinition b5 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(1F, 0.5F, -3.5F, 0F, 0F, 0F));
+        b5.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(60, 0).addBox(0F, -0.5F, 0F, 1F, 1F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, -1.0472F, 0F));
+        PartDefinition b6 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-1F, 0.5F, -3.5F, 0F, 0F, 0F));
         b6.addOrReplaceChild("turned2", CubeListBuilder.create()
-            .texOffs(24, 18).addBox(0F, -1.5F, 0F, 4F, 3F, 0F),
-            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, -1.1781F, 0F));
-        PartDefinition b7 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
-            PartPose.offsetAndRotation(-1.5F, 0.75F, -0.25F, 0F, 0F, 0F));
-        b7.addOrReplaceChild("turned3", CubeListBuilder.create()
-            .texOffs(24, 15).addBox(-4F, -1.5F, 0F, 4F, 3F, 0F),
-            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 1.1781F, 0F));
-        PartDefinition b8 = b1.addOrReplaceChild("left_pectoral_fin", CubeListBuilder.create(),
-            PartPose.offsetAndRotation(0.5F, 2.25F, -1.25F, 0F, 0F, 0F));
-        b8.addOrReplaceChild("turned4", CubeListBuilder.create()
-            .texOffs(8, 24).addBox(0F, 0F, 0F, 0F, 3F, 2F),
-            PartPose.offsetAndRotation(0F, 0F, 0F, 0.3927F, 0F, -0.3927F));
-        PartDefinition b9 = b1.addOrReplaceChild("right_pectoral_fin", CubeListBuilder.create(),
-            PartPose.offsetAndRotation(-0.5F, 2.25F, -1.25F, 0F, 0F, 0F));
-        b9.addOrReplaceChild("turned5", CubeListBuilder.create()
-            .texOffs(8, 24).addBox(0F, 0F, 0F, 0F, 3F, 2F),
-            PartPose.offsetAndRotation(0F, 0F, 0F, 0.3927F, 0F, 0.3927F));
-        return LayerDefinition.create(mesh, 32, 32);
+            .texOffs(62, 0).addBox(-1F, -0.5F, 0F, 1F, 1F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 1.0472F, 0F));
+        PartDefinition b7 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(0, 13).addBox(-0.5F, -2F, 0F, 1F, 3F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 4F, 0F, 0F, 0F));
+        PartDefinition b8 = b7.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(8, 13).addBox(0F, -2.5F, 0.5F, 0F, 4F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 2.5F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
     }
 
     public static LayerDefinition kelpBass() {
@@ -650,7 +727,9 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0F, 21.5F, -2F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
-            .texOffs(0, 0).addBox(-1F, -2.5F, -4F, 2F, 5F, 8F)
+            .texOffs(0, 30).addBox(-1F, -0.5F, -4F, 2F, 2F, 1F)
+            .texOffs(8, 30).addBox(-1F, -1.5F, -3F, 2F, 4F, 1F)
+            .texOffs(16, 30).addBox(-1F, -2.5F, -2F, 2F, 5F, 6F)
             .texOffs(20, 0).addBox(-0.5F, 2.5F, -2F, 0F, 1F, 2F)
             .texOffs(24, 0).addBox(0.5F, 2.5F, -2F, 0F, 1F, 2F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
@@ -687,7 +766,9 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0F, 21.5F, -2F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
-            .texOffs(0, 0).addBox(-1F, -2.5F, -4F, 2F, 5F, 8F)
+            .texOffs(0, 30).addBox(-1F, -0.5F, -4F, 2F, 2F, 1F)
+            .texOffs(8, 30).addBox(-1F, -1.5F, -3F, 2F, 4F, 1F)
+            .texOffs(16, 30).addBox(-1F, -2.5F, -2F, 2F, 5F, 6F)
             .texOffs(20, 0).addBox(-0.5F, 2.5F, -2F, 0F, 1F, 2F)
             .texOffs(24, 0).addBox(0.5F, 2.5F, -2F, 0F, 1F, 2F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
@@ -724,7 +805,9 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0F, 21.5F, -2F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
-            .texOffs(0, 0).addBox(-1F, -2.5F, -4F, 2F, 5F, 8F)
+            .texOffs(0, 30).addBox(-1F, -0.5F, -4F, 2F, 2F, 1F)
+            .texOffs(8, 30).addBox(-1F, -1.5F, -3F, 2F, 4F, 1F)
+            .texOffs(16, 30).addBox(-1F, -2.5F, -2F, 2F, 5F, 6F)
             .texOffs(20, 0).addBox(-0.5F, 2.5F, -2F, 0F, 1F, 2F)
             .texOffs(24, 0).addBox(0.5F, 2.5F, -2F, 0F, 1F, 2F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
@@ -761,7 +844,9 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0F, 21.5F, -2F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
-            .texOffs(0, 0).addBox(-1F, -2.5F, -4F, 2F, 5F, 8F)
+            .texOffs(0, 30).addBox(-1F, -0.5F, -4F, 2F, 2F, 1F)
+            .texOffs(8, 30).addBox(-1F, -1.5F, -3F, 2F, 4F, 1F)
+            .texOffs(16, 30).addBox(-1F, -2.5F, -2F, 2F, 5F, 6F)
             .texOffs(20, 0).addBox(-0.5F, 2.5F, -2F, 0F, 1F, 2F)
             .texOffs(24, 0).addBox(0.5F, 2.5F, -2F, 0F, 1F, 2F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
@@ -798,7 +883,9 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0F, 21.5F, -2F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
-            .texOffs(0, 0).addBox(-1F, -2.5F, -4F, 2F, 5F, 8F)
+            .texOffs(0, 30).addBox(-1F, -0.5F, -4F, 2F, 2F, 1F)
+            .texOffs(8, 30).addBox(-1F, -1.5F, -3F, 2F, 4F, 1F)
+            .texOffs(16, 30).addBox(-1F, -2.5F, -2F, 2F, 5F, 6F)
             .texOffs(20, 0).addBox(-0.5F, 2.5F, -2F, 0F, 1F, 2F)
             .texOffs(24, 0).addBox(0.5F, 2.5F, -2F, 0F, 1F, 2F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
@@ -902,6 +989,863 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b8 = b7.addOrReplaceChild("tail_fin", CubeListBuilder.create()
             .texOffs(0, 8).addBox(0F, -1.5F, 0F, 0F, 3F, 2F),
             PartPose.offsetAndRotation(0F, 0F, 1F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition pacificBonito() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 22.6033F, -3.5F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1F, -1.6033F, -1F, 2F, 3F, 6F)
+            .texOffs(0, 22).addBox(-1F, -0.6033F, -3F, 2F, 1F, 2F)
+            .texOffs(10, 22).addBox(-1F, 0.3967F, -2F, 2F, 1F, 1F)
+            .texOffs(0, 17).addBox(1.01F, -0.1033F, -2.5F, 0F, 1F, 1F)
+            .texOffs(0, 17).addBox(-1.01F, -0.1033F, -2.5F, 0F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("left_pectoral_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 1.3205F, -0.5F, 0F, 0F, 0F));
+        b2.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(16, 4).addBox(0.2018F, 0.166F, 0F, 0F, 2F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0.3655F, 0.147F, -0.3655F));
+        PartDefinition b3 = b1.addOrReplaceChild("right_pectoral_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 1.3205F, -0.5F, 0F, 0F, 0F));
+        b3.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(16, 4).addBox(-0.2018F, 0.166F, 0F, 0F, 2F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0.3655F, -0.147F, 0.3655F));
+        PartDefinition b4 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(14, 9).addBox(0F, -2F, -2.625F, 0F, 2F, 3F)
+            .texOffs(14, 14).addBox(0F, -1.5F, 0.875F, 0F, 2F, 2F),
+            PartPose.offsetAndRotation(0F, -1.6033F, 2.125F, 0F, 0F, 0F));
+        PartDefinition b5 = b1.addOrReplaceChild("anal_fin", CubeListBuilder.create()
+            .texOffs(16, 0).addBox(0F, -0.5F, 0F, 0F, 2F, 2F),
+            PartPose.offsetAndRotation(0F, 1.3967F, 3F, 0F, 0F, 0F));
+        PartDefinition b6 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(1F, 0.3967F, 0F, 0F, 0F, 0F));
+        b6.addOrReplaceChild("turned3", CubeListBuilder.create()
+            .texOffs(16, 7).addBox(0F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, -1.1781F, 0F));
+        PartDefinition b7 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-1F, 0.3967F, 0F, 0F, 0F, 0F));
+        b7.addOrReplaceChild("turned4", CubeListBuilder.create()
+            .texOffs(16, 7).addBox(-2F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 1.1781F, 0F));
+        PartDefinition b8 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(6, 9).addBox(-0.5F, -1F, 0F, 1F, 2F, 3F)
+            .texOffs(2, 17).addBox(0F, -1.5F, 0.25F, 0F, 1F, 1F)
+            .texOffs(4, 17).addBox(0F, 0.5F, 0.25F, 0F, 1F, 1F)
+            .texOffs(6, 18).addBox(0F, 0.5F, 1.75F, 0F, 1F, 1F)
+            .texOffs(18, 4).addBox(0F, -1.5F, 1.75F, 0F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, -0.1033F, 5F, 0F, 0F, 0F));
+        PartDefinition b9 = b8.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(0, 9).addBox(0F, -2.5F, 0F, 0F, 5F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 3F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 32, 32);
+    }
+
+    public static LayerDefinition blackfinTuna() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 19.5F, -4F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-3F, -4.5F, -5.5F, 6F, 9F, 11F)
+            .texOffs(34, 0).addBox(-2F, -3F, -10.5F, 4F, 5F, 5F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("mouth", CubeListBuilder.create()
+            .texOffs(0, 36).addBox(-2F, -1F, -4F, 4F, 2F, 4F),
+            PartPose.offsetAndRotation(0F, 3F, -5.5F, 0F, 0F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(0, 8).addBox(-0F, -4.5F, -6F, 0F, 5F, 12F),
+            PartPose.offsetAndRotation(0F, -4.5F, 2F, 0F, 0F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
+            .texOffs(8, 56).addBox(-0F, -0.5F, 0F, 0F, 4F, 4F),
+            PartPose.offsetAndRotation(0F, 4.5F, 4F, 0F, 0F, 0F));
+        PartDefinition b5 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(3F, 2.75F, -4F, 0F, 0F, 0F));
+        b5.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(47, 58).addBox(0F, 0F, -1.5F, 7F, 0F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, -0.7854F, 0.5236F));
+        PartDefinition b6 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-3F, 2.75F, -4F, 0F, 0F, 0F));
+        b6.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(47, 61).addBox(-7F, 0F, -1.5F, 7F, 0F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0.7854F, -0.5236F));
+        PartDefinition b7 = b1.addOrReplaceChild("torso_2", CubeListBuilder.create()
+            .texOffs(22, 20).addBox(-2F, -3.5F, 0F, 4F, 7F, 7F)
+            .texOffs(34, 10).addBox(-0F, 3.5F, -0.5F, 0F, 1F, 8F)
+            .texOffs(32, 35).addBox(-0F, -4.5F, -0.5F, 0F, 1F, 8F),
+            PartPose.offsetAndRotation(0F, 0F, 5.5F, 0F, 0F, 0F));
+        PartDefinition b8 = b7.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(12, 42).addBox(-1F, -2.5F, 0F, 2F, 5F, 3F)
+            .texOffs(16, 37).addBox(-0F, -3.5F, -0.5F, 0F, 1F, 3F)
+            .texOffs(44, 27).addBox(-0F, 2.5F, -0.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 7F, 0F, 0F, 0F));
+        PartDefinition b9 = b8.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(22, 34).addBox(-0F, -5.5F, 0F, 0F, 11F, 5F),
+            PartPose.offsetAndRotation(0F, 0F, 3F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition redSnapper() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21.5F, -2F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 30).addBox(-1F, -0.5F, -4F, 2F, 2F, 1F)
+            .texOffs(8, 30).addBox(-1F, -1.5F, -3F, 2F, 4F, 1F)
+            .texOffs(16, 30).addBox(-1F, -2.5F, -2F, 2F, 5F, 6F)
+            .texOffs(20, 0).addBox(-0.5F, 2.5F, -2F, 0F, 1F, 2F)
+            .texOffs(24, 0).addBox(0.5F, 2.5F, -2F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        b1.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(28, 0).addBox(-0.6305F, 0F, -0.0086F, 1F, 0F, 2F),
+            PartPose.offsetAndRotation(0.65F, 0F, 2.25F, 0F, 0.2618F, 0F));
+        b1.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(34, 0).addBox(-0.3695F, 0F, -0.0086F, 1F, 0F, 2F),
+            PartPose.offsetAndRotation(-0.65F, 0F, 2.25F, 0F, -0.2618F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
+            .texOffs(40, 0).addBox(0F, -1F, 1F, 0F, 2F, 4F),
+            PartPose.offsetAndRotation(0F, 2.5F, 0F, 0F, 0F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(48, 0).addBox(0F, -1F, -1F, 0F, 2F, 6F),
+            PartPose.offsetAndRotation(0F, -2.5F, -0.5F, 0F, 0F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(0, 13).addBox(-0.5F, -1.5F, -0.25F, 1F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 4.25F, 0F, 0F, 0F));
+        PartDefinition b5 = b4.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(6, 13).addBox(0F, -2F, -0.25F, 0F, 4F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 1.75F, 0F, 0F, 0F));
+        PartDefinition b6 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create()
+            .texOffs(12, 13).addBox(-1.8805F, -0.4462F, 0.0957F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(-1F, 1.25F, -1.1F, 1.5708F, 0.7854F, 1.1781F));
+        PartDefinition b7 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create()
+            .texOffs(16, 13).addBox(-0.1195F, -0.4462F, 0.0957F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(1F, 1.25F, -1.1F, 1.5708F, -0.7854F, -1.1781F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition bluestripedGrunt() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21.5F, -2F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 30).addBox(-1F, -0.5F, -4F, 2F, 2F, 1F)
+            .texOffs(8, 30).addBox(-1F, -1.5F, -3F, 2F, 4F, 1F)
+            .texOffs(16, 30).addBox(-1F, -2.5F, -2F, 2F, 5F, 6F)
+            .texOffs(20, 0).addBox(-0.5F, 2.5F, -2F, 0F, 1F, 2F)
+            .texOffs(24, 0).addBox(0.5F, 2.5F, -2F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        b1.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(28, 0).addBox(-0.6305F, 0F, -0.0086F, 1F, 0F, 2F),
+            PartPose.offsetAndRotation(0.65F, 0F, 2.25F, 0F, 0.2618F, 0F));
+        b1.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(34, 0).addBox(-0.3695F, 0F, -0.0086F, 1F, 0F, 2F),
+            PartPose.offsetAndRotation(-0.65F, 0F, 2.25F, 0F, -0.2618F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
+            .texOffs(40, 0).addBox(0F, -1F, 1F, 0F, 2F, 4F),
+            PartPose.offsetAndRotation(0F, 2.5F, 0F, 0F, 0F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(48, 0).addBox(0F, -1F, -1F, 0F, 2F, 6F),
+            PartPose.offsetAndRotation(0F, -2.5F, -0.5F, 0F, 0F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(0, 13).addBox(-0.5F, -1.5F, -0.25F, 1F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 4.25F, 0F, 0F, 0F));
+        PartDefinition b5 = b4.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(6, 13).addBox(0F, -2F, -0.25F, 0F, 4F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 1.75F, 0F, 0F, 0F));
+        PartDefinition b6 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create()
+            .texOffs(12, 13).addBox(-1.8805F, -0.4462F, 0.0957F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(-1F, 1.25F, -1.1F, 1.5708F, 0.7854F, 1.1781F));
+        PartDefinition b7 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create()
+            .texOffs(16, 13).addBox(-0.1195F, -0.4462F, 0.0957F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(1F, 1.25F, -1.1F, 1.5708F, -0.7854F, -1.1781F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition blacksmith() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21.5F, -2F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 30).addBox(-1F, -0.5F, -4F, 2F, 2F, 1F)
+            .texOffs(8, 30).addBox(-1F, -1.5F, -3F, 2F, 4F, 1F)
+            .texOffs(16, 30).addBox(-1F, -2.5F, -2F, 2F, 5F, 6F)
+            .texOffs(20, 0).addBox(-0.5F, 2.5F, -2F, 0F, 1F, 2F)
+            .texOffs(24, 0).addBox(0.5F, 2.5F, -2F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        b1.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(28, 0).addBox(-0.6305F, 0F, -0.0086F, 1F, 0F, 2F),
+            PartPose.offsetAndRotation(0.65F, 0F, 2.25F, 0F, 0.2618F, 0F));
+        b1.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(34, 0).addBox(-0.3695F, 0F, -0.0086F, 1F, 0F, 2F),
+            PartPose.offsetAndRotation(-0.65F, 0F, 2.25F, 0F, -0.2618F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
+            .texOffs(40, 0).addBox(0F, -1F, 1F, 0F, 2F, 4F),
+            PartPose.offsetAndRotation(0F, 2.5F, 0F, 0F, 0F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(48, 0).addBox(0F, -1F, -1F, 0F, 2F, 6F),
+            PartPose.offsetAndRotation(0F, -2.5F, -0.5F, 0F, 0F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(0, 13).addBox(-0.5F, -1.5F, -0.25F, 1F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 4.25F, 0F, 0F, 0F));
+        PartDefinition b5 = b4.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(6, 13).addBox(0F, -2F, -0.25F, 0F, 4F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 1.75F, 0F, 0F, 0F));
+        PartDefinition b6 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create()
+            .texOffs(12, 13).addBox(-1.8805F, -0.4462F, 0.0957F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(-1F, 1.25F, -1.1F, 1.5708F, 0.7854F, 1.1781F));
+        PartDefinition b7 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create()
+            .texOffs(16, 13).addBox(-0.1195F, -0.4462F, 0.0957F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(1F, 1.25F, -1.1F, 1.5708F, -0.7854F, -1.1781F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition flameAngelfish() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21.5F, -2F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 30).addBox(-1F, -0.5F, -4F, 2F, 2F, 1F)
+            .texOffs(8, 30).addBox(-1F, -1.5F, -3F, 2F, 4F, 1F)
+            .texOffs(16, 30).addBox(-1F, -2.5F, -2F, 2F, 5F, 6F)
+            .texOffs(20, 0).addBox(-0.5F, 2.5F, -2F, 0F, 1F, 2F)
+            .texOffs(24, 0).addBox(0.5F, 2.5F, -2F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        b1.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(28, 0).addBox(-0.6305F, 0F, -0.0086F, 1F, 0F, 2F),
+            PartPose.offsetAndRotation(0.65F, 0F, 2.25F, 0F, 0.2618F, 0F));
+        b1.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(34, 0).addBox(-0.3695F, 0F, -0.0086F, 1F, 0F, 2F),
+            PartPose.offsetAndRotation(-0.65F, 0F, 2.25F, 0F, -0.2618F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
+            .texOffs(40, 0).addBox(0F, -1F, 1F, 0F, 2F, 4F),
+            PartPose.offsetAndRotation(0F, 2.5F, 0F, 0F, 0F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(48, 0).addBox(0F, -1F, -1F, 0F, 2F, 6F),
+            PartPose.offsetAndRotation(0F, -2.5F, -0.5F, 0F, 0F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(0, 13).addBox(-0.5F, -1.5F, -0.25F, 1F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 4.25F, 0F, 0F, 0F));
+        PartDefinition b5 = b4.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(6, 13).addBox(0F, -2F, -0.25F, 0F, 4F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 1.75F, 0F, 0F, 0F));
+        PartDefinition b6 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create()
+            .texOffs(12, 13).addBox(-1.8805F, -0.4462F, 0.0957F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(-1F, 1.25F, -1.1F, 1.5708F, 0.7854F, 1.1781F));
+        PartDefinition b7 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create()
+            .texOffs(16, 13).addBox(-0.1195F, -0.4462F, 0.0957F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(1F, 1.25F, -1.1F, 1.5708F, -0.7854F, -1.1781F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition whiteSeabass() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 22F, 0F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1F, -2F, -4F, 2F, 4F, 8F)
+            .texOffs(20, 0).addBox(-1F, -1F, -6F, 2F, 3F, 2F)
+            .texOffs(28, 0).addBox(-1F, -1F, -7F, 2F, 2F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(34, 0).addBox(0F, -2F, -3F, 0F, 2F, 3F)
+            .texOffs(40, 0).addBox(0F, -1F, 0F, 0F, 1F, 4F),
+            PartPose.offsetAndRotation(0F, -2F, 0F, 0F, 0F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("anal_fin", CubeListBuilder.create()
+            .texOffs(48, 0).addBox(0F, 0F, 0F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, 2F, 1F, 0F, 0F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
+            .texOffs(52, 0).addBox(0F, 0F, -0.5F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, 2F, -2.5F, 0F, 0F, 0F));
+        PartDefinition b5 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(1F, 0.5F, -3.5F, 0F, 0F, 0F));
+        b5.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(56, 0).addBox(0F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, -1.0472F, 0F));
+        PartDefinition b6 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-1F, 0.5F, -3.5F, 0F, 0F, 0F));
+        b6.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(60, 0).addBox(-2F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 1.0472F, 0F));
+        PartDefinition b7 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(0, 12).addBox(-0.5F, -1F, 0F, 1F, 2F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 4F, 0F, 0F, 0F));
+        PartDefinition b8 = b7.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(8, 12).addBox(0F, -2F, 0.5F, 0F, 4F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 2.5F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition blueheadWrasse() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21.875F, -2.625F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1F, -0.875F, -3.125F, 2F, 2F, 6F)
+            .texOffs(16, 0).addBox(-0.5F, -0.375F, -4.125F, 1F, 1F, 1F)
+            .texOffs(20, 0).addBox(0F, -1.875F, -1.125F, 0F, 1F, 4F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0.957F, 0.625F, -1.165F, 0F, 0F, 0F));
+        b2.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(28, 0).addBox(-1F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(0.75F, 0F, 0.75F, 0F, -0.7854F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-0.957F, 0.625F, -1.165F, 0F, 0F, 0F));
+        b3.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(32, 0).addBox(-1F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(-0.75F, 0F, 0.75F, 0F, 0.7854F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("torso_2", CubeListBuilder.create()
+            .texOffs(36, 0).addBox(-0.5F, -1F, 0.0833F, 1F, 2F, 4F),
+            PartPose.offsetAndRotation(0F, 0.125F, 2.7917F, 0F, 0F, 0F));
+        PartDefinition b5 = b4.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(46, 0).addBox(0F, -1F, -1.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, -1F, 1.5833F, 0F, 0F, 0F));
+        PartDefinition b6 = b4.addOrReplaceChild("anal_fin", CubeListBuilder.create()
+            .texOffs(52, 0).addBox(0F, 0F, -1.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, 1F, 1.5833F, 0F, 0F, 0F));
+        PartDefinition b7 = b4.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(58, 0).addBox(-0.5F, -0.5F, 0F, 1F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 4.0833F, 0F, 0F, 0F));
+        PartDefinition b8 = b7.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(0, 8).addBox(0F, -1.5F, 0F, 0F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 1F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition moonWrasse() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21.875F, -2.625F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1F, -0.875F, -3.125F, 2F, 2F, 6F)
+            .texOffs(16, 0).addBox(-0.5F, -0.375F, -4.125F, 1F, 1F, 1F)
+            .texOffs(20, 0).addBox(0F, -1.875F, -1.125F, 0F, 1F, 4F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0.957F, 0.625F, -1.165F, 0F, 0F, 0F));
+        b2.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(28, 0).addBox(-1F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(0.75F, 0F, 0.75F, 0F, -0.7854F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-0.957F, 0.625F, -1.165F, 0F, 0F, 0F));
+        b3.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(32, 0).addBox(-1F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(-0.75F, 0F, 0.75F, 0F, 0.7854F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("torso_2", CubeListBuilder.create()
+            .texOffs(36, 0).addBox(-0.5F, -1F, 0.0833F, 1F, 2F, 4F),
+            PartPose.offsetAndRotation(0F, 0.125F, 2.7917F, 0F, 0F, 0F));
+        PartDefinition b5 = b4.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(46, 0).addBox(0F, -1F, -1.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, -1F, 1.5833F, 0F, 0F, 0F));
+        PartDefinition b6 = b4.addOrReplaceChild("anal_fin", CubeListBuilder.create()
+            .texOffs(52, 0).addBox(0F, 0F, -1.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, 1F, 1.5833F, 0F, 0F, 0F));
+        PartDefinition b7 = b4.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(58, 0).addBox(-0.5F, -0.5F, 0F, 1F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 4.0833F, 0F, 0F, 0F));
+        PartDefinition b8 = b7.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(0, 8).addBox(0F, -1.5F, 0F, 0F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 1F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition sixlineWrasse() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21.875F, -2.625F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1F, -0.875F, -3.125F, 2F, 2F, 6F)
+            .texOffs(16, 0).addBox(-0.5F, -0.375F, -4.125F, 1F, 1F, 1F)
+            .texOffs(20, 0).addBox(0F, -1.875F, -1.125F, 0F, 1F, 4F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0.957F, 0.625F, -1.165F, 0F, 0F, 0F));
+        b2.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(28, 0).addBox(-1F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(0.75F, 0F, 0.75F, 0F, -0.7854F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-0.957F, 0.625F, -1.165F, 0F, 0F, 0F));
+        b3.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(32, 0).addBox(-1F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(-0.75F, 0F, 0.75F, 0F, 0.7854F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("torso_2", CubeListBuilder.create()
+            .texOffs(36, 0).addBox(-0.5F, -1F, 0.0833F, 1F, 2F, 4F),
+            PartPose.offsetAndRotation(0F, 0.125F, 2.7917F, 0F, 0F, 0F));
+        PartDefinition b5 = b4.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(46, 0).addBox(0F, -1F, -1.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, -1F, 1.5833F, 0F, 0F, 0F));
+        PartDefinition b6 = b4.addOrReplaceChild("anal_fin", CubeListBuilder.create()
+            .texOffs(52, 0).addBox(0F, 0F, -1.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, 1F, 1.5833F, 0F, 0F, 0F));
+        PartDefinition b7 = b4.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(58, 0).addBox(-0.5F, -0.5F, 0F, 1F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 4.0833F, 0F, 0F, 0F));
+        PartDefinition b8 = b7.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(0, 8).addBox(0F, -1.5F, 0F, 0F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 1F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition rockWrasse() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21.875F, -2.625F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1F, -0.875F, -3.125F, 2F, 2F, 6F)
+            .texOffs(16, 0).addBox(-0.5F, -0.375F, -4.125F, 1F, 1F, 1F)
+            .texOffs(20, 0).addBox(0F, -1.875F, -1.125F, 0F, 1F, 4F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0.957F, 0.625F, -1.165F, 0F, 0F, 0F));
+        b2.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(28, 0).addBox(-1F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(0.75F, 0F, 0.75F, 0F, -0.7854F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-0.957F, 0.625F, -1.165F, 0F, 0F, 0F));
+        b3.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(32, 0).addBox(-1F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(-0.75F, 0F, 0.75F, 0F, 0.7854F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("torso_2", CubeListBuilder.create()
+            .texOffs(36, 0).addBox(-0.5F, -1F, 0.0833F, 1F, 2F, 4F),
+            PartPose.offsetAndRotation(0F, 0.125F, 2.7917F, 0F, 0F, 0F));
+        PartDefinition b5 = b4.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(46, 0).addBox(0F, -1F, -1.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, -1F, 1.5833F, 0F, 0F, 0F));
+        PartDefinition b6 = b4.addOrReplaceChild("anal_fin", CubeListBuilder.create()
+            .texOffs(52, 0).addBox(0F, 0F, -1.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, 1F, 1.5833F, 0F, 0F, 0F));
+        PartDefinition b7 = b4.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(58, 0).addBox(-0.5F, -0.5F, 0F, 1F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 4.0833F, 0F, 0F, 0F));
+        PartDefinition b8 = b7.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(0, 8).addBox(0F, -1.5F, 0F, 0F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 1F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition giantKelpfish() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21.875F, -2.625F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1F, -0.875F, -3.125F, 2F, 2F, 6F)
+            .texOffs(16, 0).addBox(-0.5F, -0.375F, -4.125F, 1F, 1F, 1F)
+            .texOffs(20, 0).addBox(0F, -1.875F, -1.125F, 0F, 1F, 4F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0.957F, 0.625F, -1.165F, 0F, 0F, 0F));
+        b2.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(28, 0).addBox(-1F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(0.75F, 0F, 0.75F, 0F, -0.7854F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-0.957F, 0.625F, -1.165F, 0F, 0F, 0F));
+        b3.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(32, 0).addBox(-1F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(-0.75F, 0F, 0.75F, 0F, 0.7854F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("torso_2", CubeListBuilder.create()
+            .texOffs(36, 0).addBox(-0.5F, -1F, 0.0833F, 1F, 2F, 4F),
+            PartPose.offsetAndRotation(0F, 0.125F, 2.7917F, 0F, 0F, 0F));
+        PartDefinition b5 = b4.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(46, 0).addBox(0F, -1F, -1.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, -1F, 1.5833F, 0F, 0F, 0F));
+        PartDefinition b6 = b4.addOrReplaceChild("anal_fin", CubeListBuilder.create()
+            .texOffs(52, 0).addBox(0F, 0F, -1.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, 1F, 1.5833F, 0F, 0F, 0F));
+        PartDefinition b7 = b4.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(58, 0).addBox(-0.5F, -0.5F, 0F, 1F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 4.0833F, 0F, 0F, 0F));
+        PartDefinition b8 = b7.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(0, 8).addBox(0F, -1.5F, 0F, 0F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 1F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition nassauGrouper() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21F, -1F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1.5F, -2F, -3F, 3F, 5F, 7F)
+            .texOffs(20, 0).addBox(-1F, -1.5F, -6F, 2F, 4F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(30, 0).addBox(0F, -1.5F, -2.5F, 0F, 2F, 6F),
+            PartPose.offsetAndRotation(0F, -2F, 1F, 0F, 0F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
+            .texOffs(42, 0).addBox(0F, -0.5F, -0.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, 3F, 2F, 0F, 0F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(1.5F, 2F, -2F, 0F, 0F, 0F));
+        b4.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(48, 0).addBox(0F, -1F, 0F, 3F, 2F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, -1.1781F, 0F));
+        PartDefinition b5 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-1.5F, 2F, -2F, 0F, 0F, 0F));
+        b5.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(54, 0).addBox(-3F, -1F, 0F, 3F, 2F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 1.1781F, 0F));
+        PartDefinition b6 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(0, 12).addBox(-1F, -1.5F, 0F, 2F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0.5F, 4F, 0F, 0F, 0F));
+        PartDefinition b7 = b6.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(8, 12).addBox(0F, -2.5F, 0F, 0F, 5F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 2F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition redGrouper() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21F, -1F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1.5F, -2F, -3F, 3F, 5F, 7F)
+            .texOffs(20, 0).addBox(-1F, -1.5F, -6F, 2F, 4F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(30, 0).addBox(0F, -1.5F, -2.5F, 0F, 2F, 6F),
+            PartPose.offsetAndRotation(0F, -2F, 1F, 0F, 0F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
+            .texOffs(42, 0).addBox(0F, -0.5F, -0.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, 3F, 2F, 0F, 0F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(1.5F, 2F, -2F, 0F, 0F, 0F));
+        b4.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(48, 0).addBox(0F, -1F, 0F, 3F, 2F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, -1.1781F, 0F));
+        PartDefinition b5 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-1.5F, 2F, -2F, 0F, 0F, 0F));
+        b5.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(54, 0).addBox(-3F, -1F, 0F, 3F, 2F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 1.1781F, 0F));
+        PartDefinition b6 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(0, 12).addBox(-1F, -1.5F, 0F, 2F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0.5F, 4F, 0F, 0F, 0F));
+        PartDefinition b7 = b6.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(8, 12).addBox(0F, -2.5F, 0F, 0F, 5F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 2F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition coralGrouper() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21F, -1F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1.5F, -2F, -3F, 3F, 5F, 7F)
+            .texOffs(20, 0).addBox(-1F, -1.5F, -6F, 2F, 4F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(30, 0).addBox(0F, -1.5F, -2.5F, 0F, 2F, 6F),
+            PartPose.offsetAndRotation(0F, -2F, 1F, 0F, 0F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
+            .texOffs(42, 0).addBox(0F, -0.5F, -0.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, 3F, 2F, 0F, 0F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(1.5F, 2F, -2F, 0F, 0F, 0F));
+        b4.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(48, 0).addBox(0F, -1F, 0F, 3F, 2F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, -1.1781F, 0F));
+        PartDefinition b5 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-1.5F, 2F, -2F, 0F, 0F, 0F));
+        b5.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(54, 0).addBox(-3F, -1F, 0F, 3F, 2F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 1.1781F, 0F));
+        PartDefinition b6 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(0, 12).addBox(-1F, -1.5F, 0F, 2F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0.5F, 4F, 0F, 0F, 0F));
+        PartDefinition b7 = b6.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(8, 12).addBox(0F, -2.5F, 0F, 0F, 5F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 2F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition pompano() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 22F, -1.75F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1F, -2F, -1.5F, 2F, 4F, 5F)
+            .texOffs(14, 0).addBox(-1F, -2F, -2.5F, 2F, 3F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(20, 0).addBox(0F, -2F, -1.75F, 0F, 2F, 2F)
+            .texOffs(24, 0).addBox(0F, -1F, 0.25F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, -2F, 1.75F, 0F, 0F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("anal_fin", CubeListBuilder.create()
+            .texOffs(28, 0).addBox(0F, 0F, -1.75F, 0F, 2F, 2F)
+            .texOffs(32, 0).addBox(0F, 0F, 0.25F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, 2F, 1.75F, 0F, 0F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(1F, 1F, -0.5F, 0F, 0F, 0F));
+        b4.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(36, 0).addBox(0F, -0.5F, 0F, 0F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0.3927F, 0F));
+        PartDefinition b5 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-1F, 1F, -0.5F, 0F, 0F, 0F));
+        b5.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(38, 0).addBox(0F, -0.5F, 0F, 0F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, -0.3927F, 0F));
+        PartDefinition b6 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(40, 0).addBox(-0.5F, -1.5F, 0F, 1F, 3F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 3.5F, 0F, 0F, 0F));
+        PartDefinition b7 = b6.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(44, 0).addBox(0F, -2.5F, 0F, 0F, 5F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 1F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition whiteSucker() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21.875F, -2.625F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1F, -0.875F, -3.125F, 2F, 2F, 6F)
+            .texOffs(16, 0).addBox(-0.5F, -0.375F, -4.125F, 1F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0.957F, 0.625F, -1.165F, 0F, 0F, 0F));
+        b2.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(20, 0).addBox(-1F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(0.75F, 0F, 0.75F, 0F, -0.7854F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-0.957F, 0.625F, -1.165F, 0F, 0F, 0F));
+        b3.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(24, 0).addBox(-1F, -0.5F, 0F, 2F, 1F, 0F),
+            PartPose.offsetAndRotation(-0.75F, 0F, 0.75F, 0F, 0.7854F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("torso_2", CubeListBuilder.create()
+            .texOffs(28, 0).addBox(-0.5F, -1F, 0.0833F, 1F, 2F, 4F),
+            PartPose.offsetAndRotation(0F, 0.125F, 2.7917F, 0F, 0F, 0F));
+        PartDefinition b5 = b4.addOrReplaceChild("anal_fin", CubeListBuilder.create()
+            .texOffs(38, 0).addBox(0F, 0F, -0.5F, 0F, 2F, 2F),
+            PartPose.offsetAndRotation(0F, 1F, 1.5833F, 0F, 0F, 0F));
+        PartDefinition b6 = b4.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(42, 0).addBox(-0.5F, -0.5F, 0F, 1F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 4.0833F, 0F, 0F, 0F));
+        PartDefinition b7 = b6.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(46, 0).addBox(0F, -2F, 0F, 0F, 4F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 1F, 0F, 0F, 0F));
+        PartDefinition b8 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(52, 0).addBox(0F, -1F, -1.5F, 0F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, -0.875F, 1.375F, 0F, 0F, 0F));
+        PartDefinition b9 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
+            .texOffs(58, 0).addBox(0F, 0F, -0.75F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, 1.125F, 1.625F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition pacificSandLance() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 23F, -1F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-0.5F, -1F, -2F, 1F, 2F, 4F)
+            .texOffs(10, 0).addBox(-0.51F, -0.5F, -1.5F, 0F, 1F, 1F)
+            .texOffs(12, 0).addBox(0.51F, -0.5F, -1.5F, 0F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, -1F, -0.5F, 0F, 0F, 0F));
+        b2.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(14, 0).addBox(0F, -1F, 0F, 0F, 2F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0.3927F, 0F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 1F, 1F, 0F, 0F, 0F));
+        b3.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(18, 0).addBox(0F, 0F, 0F, 0F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0.7854F, 0F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create()
+            .texOffs(20, 0).addBox(0F, -0.5F, 0F, 1F, 1F, 0F),
+            PartPose.offsetAndRotation(0.5F, 0.5F, -0.25F, 0F, -1.1781F, 0F));
+        PartDefinition b5 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create()
+            .texOffs(22, 0).addBox(-1F, -0.5F, 0F, 1F, 1F, 0F),
+            PartPose.offsetAndRotation(-0.5F, 0.5F, -0.25F, 0F, 1.1781F, 0F));
+        PartDefinition b6 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(24, 0).addBox(-0.5F, -0.5F, 0F, 1F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, -0.5F, 2F, 0F, 0F, 0F));
+        PartDefinition b7 = b6.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(28, 0).addBox(0F, -1.5F, 0F, 0F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 1F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition tetraMinnow() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 23.0389F, -0.727F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-0.5F, -1.0389F, -2.2729F, 1F, 2F, 4F)
+            .texOffs(8, 8).addBox(-0.51F, -0.5389F, -1.773F, 0F, 1F, 1F)
+            .texOffs(8, 8).addBox(0.51F, -0.5389F, -1.773F, 0F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        b1.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(4, 6).addBox(0F, 0F, 0F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, -1.0389F, -0.773F, 0.3927F, 0F, 0F));
+        b1.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(4, 9).addBox(0F, 0F, 0F, 0F, 1F, 1F),
+            PartPose.offsetAndRotation(-0.25F, 0.9611F, 0.727F, 0.7854F, 0F, 0.3927F));
+        b1.addOrReplaceChild("turned3", CubeListBuilder.create()
+            .texOffs(4, 9).addBox(0F, 0F, 0F, 0F, 1F, 1F),
+            PartPose.offsetAndRotation(0.25F, 0.9611F, 0.727F, 0.7854F, 0F, -0.3927F));
+        PartDefinition b2 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create()
+            .texOffs(10, 0).addBox(0F, -0.5F, 0F, 1F, 1F, 0F),
+            PartPose.offsetAndRotation(0.5F, 0.4611F, -0.523F, 0F, -1.1781F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create()
+            .texOffs(10, 0).addBox(-1F, -0.5F, 0F, 1F, 1F, 0F),
+            PartPose.offsetAndRotation(-0.5F, 0.4611F, -0.523F, 0F, 1.1781F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(8, 6).addBox(-0.49F, -0.51F, -0.01F, 1F, 1F, 1F),
+            PartPose.offsetAndRotation(-0.005F, -0.5389F, 1.727F, 0F, 0F, 0F));
+        b4.addOrReplaceChild("turned4", CubeListBuilder.create()
+            .texOffs(6, 9).addBox(0F, 0F, 0F, 0F, 1F, 1F),
+            PartPose.offsetAndRotation(0.005F, 0.73F, -0.52F, 1.0036F, 0F, 0F));
+        PartDefinition b5 = b4.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(0, 6).addBox(0.01F, -1.51F, -0.01F, 0F, 3F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 1F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 16, 16);
+    }
+
+    public static LayerDefinition tinyBetta() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 23.9415F, -0.123F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1F, -2.9415F, -3.877F, 2F, 3F, 4F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        b1.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(2, -1).addBox(0F, 0F, 0F, 0F, 2F, 1F),
+            PartPose.offsetAndRotation(-0.75F, 0.0585F, -2.877F, 0.3655F, -0.147F, 0.3655F));
+        b1.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(2, -1).addBox(0F, 0F, 0F, 0F, 2F, 1F),
+            PartPose.offsetAndRotation(0.75F, 0.0585F, -2.877F, 0.3655F, 0.147F, -0.3655F));
+        PartDefinition b2 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create()
+            .texOffs(7, 0).addBox(0.0736F, -0.0957F, 0.7813F, 2F, 0F, 1F),
+            PartPose.offsetAndRotation(1F, -0.4415F, -2.877F, 0F, -0.3927F, 1.1781F));
+        PartDefinition b3 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create()
+            .texOffs(7, 1).addBox(-2.0736F, -0.0957F, 0.7813F, 2F, 0F, 1F),
+            PartPose.offsetAndRotation(-1F, -0.4415F, -2.877F, 0F, 0.3927F, -1.1781F));
+        PartDefinition b4 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(12, 0).addBox(-1F, 0F, 0F, 2F, 3F, 3F),
+            PartPose.offsetAndRotation(0F, -2.9415F, 0.123F, 0F, 0F, 0F));
+        PartDefinition b5 = b4.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(0F, -3.5F, -1.5F, 0F, 7F, 7F),
+            PartPose.offsetAndRotation(0F, 1.5F, 0.25F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 32, 32);
+    }
+
+    public static LayerDefinition clingfish() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 23.5F, -1F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-1.5F, -0.5F, 0F, 3F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("head", CubeListBuilder.create()
+            .texOffs(12, 0).addBox(-2.5F, -0.5F, -3F, 5F, 1F, 3F)
+            .texOffs(28, 0).addBox(-1.5F, -0.5F, -4F, 3F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b3 = b2.addOrReplaceChild("left_fin", CubeListBuilder.create()
+            .texOffs(36, 0).addBox(0F, 0F, 0F, 1F, 0F, 2F),
+            PartPose.offsetAndRotation(2.5F, 0.5F, -1F, 0F, 0F, 0F));
+        PartDefinition b4 = b2.addOrReplaceChild("right_fin", CubeListBuilder.create()
+            .texOffs(42, 0).addBox(-1F, 0F, 0F, 1F, 0F, 2F),
+            PartPose.offsetAndRotation(-2.5F, 0.5F, -1F, 0F, 0F, 0F));
+        PartDefinition b5 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(48, 0).addBox(-0.5F, -0.5F, 0F, 1F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 3F, 0F, 0F, 0F));
+        PartDefinition b6 = b5.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(56, 0).addBox(0F, -1F, 0F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, -0.5F, 1F, 0F, 0F, 0F));
+        PartDefinition b7 = b5.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(60, 0).addBox(0F, -0.5F, 0F, 0F, 1F, 2F),
+            PartPose.offsetAndRotation(0F, 0F, 3F, 0F, 0F, 0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public static LayerDefinition hogfish() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, 21F, -2F, 0F, 0F, 0F));
+        PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-2.5F, -3F, -5F, 5F, 6F, 11F)
+            .texOffs(0, 31).addBox(-2.5F, -1F, -7F, 5F, 4F, 2F)
+            .texOffs(32, 13).addBox(-2.5F, -3.5F, -6F, 5F, 3F, 1F)
+            .texOffs(32, 0).addBox(-2.5F, -3.5F, -5F, 5F, 1F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+        PartDefinition b2 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
+            .texOffs(0, 17).addBox(0F, -3F, -4.25F, 0F, 4F, 10F),
+            PartPose.offsetAndRotation(0F, -3F, 3.25F, 0F, 0F, 0F));
+        PartDefinition b3 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(2.5F, 0.5F, -1.5F, 0F, 0F, 0F));
+        b3.addOrReplaceChild("turned1", CubeListBuilder.create()
+            .texOffs(32, 17).addBox(0F, -1.5F, 0F, 3F, 3F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, -1.1781F, 0F));
+        PartDefinition b4 = b1.addOrReplaceChild("left_pectoral_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0.5F, 3F, -2.6674F, 0F, 0F, 0F));
+        b4.addOrReplaceChild("turned2", CubeListBuilder.create()
+            .texOffs(14, 31).addBox(0F, 0F, 0F, 0F, 4F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0.202F, 0.0829F, -0.3843F));
+        PartDefinition b5 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
+            .texOffs(32, 4).addBox(0F, -1F, -2F, 0F, 4F, 5F),
+            PartPose.offsetAndRotation(0F, 3F, 6F, 0F, 0F, 0F));
+        PartDefinition b6 = b1.addOrReplaceChild("right_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-2.5F, 0.5F, -1.5F, 0F, 0F, 0F));
+        b6.addOrReplaceChild("turned3", CubeListBuilder.create()
+            .texOffs(32, 17).addBox(-3F, -1.5F, 0F, 3F, 3F, 0F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 1.1781F, 0F));
+        PartDefinition b7 = b1.addOrReplaceChild("right_pectoral_fin", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(-0.5F, 3F, -2.6674F, 0F, 0F, 0F));
+        b7.addOrReplaceChild("turned4", CubeListBuilder.create()
+            .texOffs(14, 31).addBox(0F, 0F, 0F, 0F, 4F, 3F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, 0.202F, -0.0829F, 0.3843F));
+        PartDefinition b8 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
+            .texOffs(20, 30).addBox(-1.5F, -2F, 0F, 3F, 4F, 4F),
+            PartPose.offsetAndRotation(0F, 0F, 6F, 0F, 0F, 0F));
+        PartDefinition b9 = b8.addOrReplaceChild("tail_fin", CubeListBuilder.create()
+            .texOffs(20, 17).addBox(0F, -3.5F, 0F, 0F, 7F, 6F),
+            PartPose.offsetAndRotation(0F, 0F, 4F, 0F, 0F, 0F));
+        PartDefinition b10 = b1.addOrReplaceChild("eye", CubeListBuilder.create()
+            .texOffs(40, 48).addBox(2.52F, -1F, -1F, 0F, 2F, 2F)
+            .texOffs(40, 48).addBox(-2.52F, -1F, -1F, 0F, 2F, 2F)
+            .texOffs(44, 48).addBox(2.55F, -0.5F, -0.5F, 0F, 1F, 1F)
+            .texOffs(44, 48).addBox(-2.55F, -0.5F, -0.5F, 0F, 1F, 1F),
+            PartPose.offsetAndRotation(0F, -1F, -4.5F, 0F, 0F, 0F));
+        PartDefinition b11 = b1.addOrReplaceChild("snout", CubeListBuilder.create()
+            .texOffs(0, 44).addBox(-1.5F, -1.5F, -2F, 3F, 3F, 2F)
+            .texOffs(12, 44).addBox(-1F, -0.5F, -3.5F, 2F, 2F, 2F),
+            PartPose.offsetAndRotation(0F, 1F, -7F, 0F, 0F, 0F));
+        PartDefinition b12 = b1.addOrReplaceChild("spines", CubeListBuilder.create(),
+            PartPose.offsetAndRotation(0F, -3F, -3F, 0F, 0F, 0F));
+        b12.addOrReplaceChild("turned5", CubeListBuilder.create()
+            .texOffs(40, 40).addBox(0F, -5F, 0F, 0F, 5F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, -1.5F, -0.4887F, 0F, 0F));
+        b12.addOrReplaceChild("turned6", CubeListBuilder.create()
+            .texOffs(44, 40).addBox(0F, -4F, 0F, 0F, 4F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 0F, -0.4887F, 0F, 0F));
+        b12.addOrReplaceChild("turned7", CubeListBuilder.create()
+            .texOffs(48, 40).addBox(0F, -3F, 0F, 0F, 3F, 1F),
+            PartPose.offsetAndRotation(0F, 0F, 1.5F, -0.4887F, 0F, 0F));
         return LayerDefinition.create(mesh, 64, 64);
     }
 
@@ -1409,7 +2353,7 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0F, 20.4191F, -2.16667F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
-            .texOffs(0, 0).addBox(-2F, -1.83333F, -0.33333F, 4F, 4F, 5F)
+            .texOffs(0, 0).addBox(-2F, -1.83333F, 0.66667F, 4F, 4F, 5F, new CubeDeformation(0F, 0F, 1F))
             .texOffs(19, 0).addBox(-2F, -0.33333F, -2.33333F, 4F, 2F, 2F)
             .texOffs(32, 0).addBox(-1F, -1.33333F, -1.33333F, 2F, 1F, 1F)
             .texOffs(39, 0).addBox(1F, -2.33333F, -1.33333F, 0F, 1F, 1F)
@@ -1441,7 +2385,7 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 0F, 0F, 0.3927F, 0.5585F, 0F));
         PartDefinition b7 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
             .texOffs(21, 18).addBox(-1.5F, -1.25F, 0F, 3F, 3F, 2F),
-            PartPose.offsetAndRotation(0F, 0.41667F, 4.16667F, 0F, 0F, 0F));
+            PartPose.offsetAndRotation(0F, 0.41667F, 6.16667F, 0F, 0F, 0F));
         PartDefinition b8 = b7.addOrReplaceChild("dorsal_fin_2", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0F, -1.25F, 0.5F, 0F, 0F, 0F));
         b8.addOrReplaceChild("turned5", CubeListBuilder.create()
