@@ -52,11 +52,8 @@ public class GuitarfishClient {
                     .anyMatch(method -> method.getName().contains("guitarfishTint"));
             TankBlocks.WATERS.forEach(water -> ItemBlockRenderTypes.setRenderLayer(water.get(), RenderType.translucent()));
             TankBlocks.WAVES.forEach(wave -> ItemBlockRenderTypes.setRenderLayer(wave.get(), RenderType.translucent()));
-            ShaderPatch.run(net.minecraft.client.Minecraft.getInstance().gameDirectory.toPath().resolve("shaderpacks"));
-            for (String id : WaterColors.IDS) {
-                ItemBlockRenderTypes.setRenderLayer(net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
-                        ResourceLocation.fromNamespaceAndPath("guitarfish", id + "_light")), RenderType.cutout());
-            }
+            ItemBlockRenderTypes.setRenderLayer(net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
+                    ResourceLocation.fromNamespaceAndPath("guitarfish", "tank_light")), RenderType.cutout());
             // cut out, not see-through blending: the clear middle is not drawn at all, so panes never stack up a tint
             for (var glass : java.util.List.of(TankBlocks.THIN_GLASS, TankBlocks.HALF_THIN_GLASS, TankBlocks.GLASS_FLOOR)) {
                 ItemBlockRenderTypes.setRenderLayer(glass.get(), RenderType.cutout());
@@ -419,8 +416,8 @@ public class GuitarfishClient {
             if (e instanceof Sturgeon) pose.scale(0.827F, 0.827F, 0.827F);
             if (e instanceof Whalefish) pose.scale(0.36F, 0.36F, 0.36F);
             if (e instanceof Tarpon) pose.scale(1.046F, 1.046F, 1.046F);
-            if (e instanceof Amberjack) pose.scale(1.300F, 1.300F, 1.300F);
-            if (e instanceof Cobia) pose.scale(1.217F, 1.217F, 1.217F);
+            if (e instanceof Amberjack) pose.scale(1.160F, 1.160F, 1.160F);
+            if (e instanceof Cobia) pose.scale(1.040F, 1.040F, 1.040F);
             if (e instanceof WelsCatfish) pose.scale(0.823F, 0.785F, 0.598F);
             if (e instanceof Paddlefish) pose.scale(0.827F, 0.827F, 0.827F);
             if (e instanceof NurseShark) pose.scale(1.05F, 1.05F, 1.05F);

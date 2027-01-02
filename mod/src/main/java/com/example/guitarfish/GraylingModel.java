@@ -33,7 +33,7 @@ public class GraylingModel extends HierarchicalModel<Guitarfish> {
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0.00000F));
         tail1.addOrReplaceChild("tailfin", CubeListBuilder.create().texOffs(20, 10).addBox(0F, -2.5F, 0F, 0F, 5F, 6F),
             PartPose.offsetAndRotation(0F, 0F, 8F, 0F, 0F, 0.00000F));
-        tail1.addOrReplaceChild("topback", CubeListBuilder.create().texOffs(0, 2).addBox(0F, 0F, 0F, 0F, 2F, 4F),
+        tail1.addOrReplaceChild("topback", CubeListBuilder.create().texOffs(0, 2).addBox(0F, 0F, 0F, 0F, 2F, 4F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, -4.5F, -1F, 0F, 0F, 0.00000F));
         return LayerDefinition.create(mesh, 64, 32);
     }

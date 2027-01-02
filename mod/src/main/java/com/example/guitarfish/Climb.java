@@ -29,10 +29,26 @@ public class Climb {
         });
     }
 
+    // one climb in progress: the height to reach, the way it faces, and how long it may take
+    private record Going(double top, float yaw, int left) {}
+
+    private static final java.util.Map<Mob, Going> GOING = new java.util.WeakHashMap<>();
+
     @SubscribeEvent
     public static void tick(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof Mob mob) || mob.level().isClientSide || !mob.horizontalCollision
-                || mob.getNavigation().isDone() || !climber(mob)) return;
+        if (!(event.getEntity() instanceof Mob mob) || mob.level().isClientSide) return;
+        // once started it keeps going to the top in one smooth movement, instead of bobbing at the face
+        Going going = GOING.get(mob);
+        if (going != null) {
+            if (going.left() <= 0 || mob.getY() > going.top() + 0.02D || !mob.isAlive()) {
+                GOING.remove(mob);
+            } else {
+                GOING.put(mob, new Going(going.top(), going.yaw(), going.left() - 1));
+                crawl(mob, going.yaw());
+            }
+            return;
+        }
+        if (!mob.horizontalCollision || mob.getNavigation().isDone() || !climber(mob)) return;
         double reach = mob.getBbWidth() / 2.0D + 0.2D;
         double yaw = Math.toRadians(mob.getYRot());
         BlockPos ahead = BlockPos.containing(mob.getX() - Math.sin(yaw) * reach, mob.getY() + 0.1D,
@@ -43,8 +59,15 @@ public class Climb {
         if (shape.isEmpty() || !Chiton.rock(face, shape)) return;
         var over = mob.level().getBlockState(ahead.above());
         if (over.is(Blocks.BARRIER) || !over.getCollisionShape(mob.level(), ahead.above()).isEmpty()) return;
-        Vec3 v = mob.getDeltaMovement();
-        mob.setDeltaMovement(v.x, 0.07D, v.z);
+        GOING.put(mob, new Going(ahead.getY() + shape.max(net.minecraft.core.Direction.Axis.Y), mob.getYRot(), 60));
+        crawl(mob, mob.getYRot());
+    }
+
+    private static void crawl(Mob mob, float yaw) {
+        double r = Math.toRadians(yaw);
+        mob.setYRot(yaw);
+        mob.yBodyRot = yaw;
+        mob.setDeltaMovement(-Math.sin(r) * 0.03D, 0.09D, Math.cos(r) * 0.03D);
         mob.resetFallDistance();
     }
 }

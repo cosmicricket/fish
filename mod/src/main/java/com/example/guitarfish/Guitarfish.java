@@ -274,7 +274,7 @@ public class Guitarfish extends AbstractFish {
 
         @Override
         public void start() {
-            ticks = 200 + fish.getRandom().nextInt(300);
+            ticks = 80 + fish.getRandom().nextInt(140);
             fish.resting = true;
             fish.getNavigation().stop();
         }

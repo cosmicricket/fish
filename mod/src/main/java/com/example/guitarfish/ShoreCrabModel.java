@@ -1,5 +1,6 @@
 package com.example.guitarfish;
 
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -42,7 +43,7 @@ class ShoreCrabModel extends HierarchicalModel<ShoreCrab> {
                 PartPose.offset(-0.5F, 0.25F, -3.0F));
         head.addOrReplaceChild("head_0", CubeListBuilder.create().mirror().texOffs(4, 7).addBox(-0.5F, 0.0F, -0.75F, 2F, 0F, 1F).mirror(false),
                 PartPose.offsetAndRotation(1.0F, 0.0F, 0.0F, 0F * DEG, 22.5F * DEG, 0F * DEG));
-        head.addOrReplaceChild("head_1", CubeListBuilder.create().texOffs(4, 7).addBox(-1.5F, 0.0F, -0.75F, 2F, 0F, 1F),
+        head.addOrReplaceChild("head_1", CubeListBuilder.create().texOffs(4, 7).addBox(-1.5F, 0.0F, -0.75F, 2F, 0F, 1F, new CubeDeformation(0.025F)),
                 PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0F * DEG, -22.5F * DEG, 0F * DEG));
         PartDefinition left_claw = head.addOrReplaceChild("left_claw", CubeListBuilder.create(),
                 PartPose.offsetAndRotation(2.0F, 0.5F, 0.0F, 0F * DEG, 22.5F * DEG, 0F * DEG));

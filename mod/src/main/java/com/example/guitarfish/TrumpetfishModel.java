@@ -99,7 +99,7 @@ public class TrumpetfishModel extends HierarchicalModel<Guitarfish> {
             CubeListBuilder.create().texOffs(15, 14).addBox(-0.500F, -0.500F, -3.000F, 1.000F, 4.000F, 6.000F, new CubeDeformation(-0.097F, 0.002F, 0.000F)),
             PartPose.offsetAndRotation(0.000F, 4.001F, 1.000F, -0.3840F, -0.0000F, 0.0000F));
         seg5.addOrReplaceChild("p23",
-            CubeListBuilder.create().texOffs(30, 14).addBox(-0.500F, -2.000F, -0.500F, 1.000F, 4.000F, 1.000F, new CubeDeformation(-0.094F, 0.003F, -0.250F)),
+            CubeListBuilder.create().texOffs(30, 14).addBox(-0.500F, -2.000F, -0.500F, 1.000F, 4.000F, 1.000F, new CubeDeformation(-0.069F, 0.028F, -0.225F)),
             PartPose.offsetAndRotation(0.000F, 2.501F, 5.750F, 0.0000F, -0.0000F, 0.0000F));
         seg6.addOrReplaceChild("p24",
             CubeListBuilder.create().texOffs(35, 14).addBox(-0.500F, -2.000F, -2.000F, 1.000F, 4.000F, 4.000F, new CubeDeformation(-0.091F, 0.005F, -0.250F)),

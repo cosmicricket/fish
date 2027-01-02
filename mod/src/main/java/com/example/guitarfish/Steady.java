@@ -52,6 +52,8 @@ public class Steady {
         for (Class<?> c = entity.getClass(); c != null; c = c.getSuperclass()) {
             if (c.getSimpleName().equals("BaseSchoolingFishEntity")) return false;
         }
+        // hound sharks, the leopard shark among them, keep their own free swimming in every direction
+        if (mod.equals("hybrid_aquatic") && name.equals("hound_shark")) return false;
         // Tide's tuna already moves the way it should
         if (mod.equals("tide") && name.contains("tuna")) return false;
         // most of Tide's fish are built on its own base class, not on vanilla's fish
@@ -74,6 +76,7 @@ public class Steady {
         }
         if (name.equals("corydora")) return new Glide.Style(0.012F, 2.4F, 0.030F, 0.0F, 0.0F, 0.50F, Glide.Depth.FLOOR);
         if (name.equals("moray_eel")) return new Glide.Style(0.022F, 1.3F, 0.005F, 0.02F, 0.60F, 0.0F);
+        if (name.equals("stonefish")) return new Glide.Style(0.018F, 2.0F, 0.020F, 0.0F, 0.0F, 0.30F, Glide.Depth.FLOOR);
         if (name.equals("arapaima")) return new Glide.Style(0.016F, 0.8F, 0.004F, 0.35F, 0.90F, 0.35F);
         if (named(name, HEAVY) && !named(name, BOTTOM)) return new Glide.Style(0.018F, 1.0F, 0.004F, 0.10F, 0.80F, 0.30F);
         if (named(name, BOTTOM)) return new Glide.Style(speed * 0.85F, turn, 0.005F, 0.02F, 0.35F, 0.25F);

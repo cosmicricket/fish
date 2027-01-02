@@ -64,12 +64,10 @@ class TankBlocks {
             ITEMS.add(GuitarfishMod.ITEMS.register(WaterColors.IDS[i],
                     () -> new WaterDyeItem(water.get(), new Item.Properties())));
         }
-        for (String id : WaterColors.IDS) {
-            DeferredBlock<WaterLightBlock> light = BLOCKS.register(id + "_light", () -> new WaterLightBlock(
-                    BlockBehaviour.Properties.of().noCollission().noOcclusion().instabreak()
-                            .lightLevel(s -> 11).pushReaction(PushReaction.DESTROY)));
-            ITEMS.add(GuitarfishMod.ITEMS.register(id + "_light", () -> new WaterLightItem(light.get(), new Item.Properties())));
-        }
+        DeferredBlock<WaterLightBlock> tankLight = BLOCKS.register("tank_light", () -> new WaterLightBlock(
+                BlockBehaviour.Properties.of().noCollission().noOcclusion().instabreak()
+                        .lightLevel(state -> 11).pushReaction(PushReaction.DESTROY)));
+        ITEMS.add(GuitarfishMod.ITEMS.register("tank_light", () -> new WaterLightItem(tankLight.get(), new Item.Properties())));
         ITEMS.add(GuitarfishMod.ITEMS.register("clear_water",
                 () -> new WaterDyeItem(Blocks.WATER, new Item.Properties()) {
                     @Override

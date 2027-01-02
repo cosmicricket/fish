@@ -51,9 +51,9 @@ class Body {
             case "salp" -> new float[] { 0.45F, 0.45F, 0.25F };
             case "siphonophore" -> new float[] { 0.30F, 0.30F, 0.30F };
             case "giant_siphonophore" -> new float[] { 0.55F, 0.55F, 0.55F };
-            case "tarpon" -> new float[] { 0.85F, 1.44F, 0.12F };
-            case "amberjack" -> new float[] { 1.08F, 1.21F, 0.15F };
-            case "cobia" -> new float[] { 0.98F, 1.21F, 0.13F };
+            case "tarpon" -> new float[] { 1.11F, 1.18F, 0.18F };
+            case "amberjack" -> new float[] { 1.05F, 1.23F, 0.22F };
+            case "cobia" -> new float[] { 1.04F, 1.17F, 0.20F };
             case "sturgeon" -> new float[] { 1.60F, 1.40F, 0.28F };
             case "whalefish" -> new float[] { 0.43F, 0.65F, 0.09F };
             case "bichir" -> new float[] { 0.45F, 0.59F, 0.08F };

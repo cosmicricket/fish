@@ -57,7 +57,7 @@ public class NarwhalModel extends HierarchicalModel<Guitarfish> {
             CubeListBuilder.create().texOffs(159, 0).addBox(-3.500F, -0.500F, -2.500F, 7.000F, 1.000F, 5.000F, new CubeDeformation(0.115F, 0.107F, -0.100F)),
             PartPose.offsetAndRotation(2.638F, 0.600F, 3.726F, -0.0000F, -0.4189F, 0.0000F));
         tail3.addOrReplaceChild("p8",
-            CubeListBuilder.create().texOffs(208, 0).addBox(-3.500F, -0.500F, -2.500F, 7.000F, 1.000F, 5.000F, new CubeDeformation(0.103F, 0.101F, -0.100F)),
+            CubeListBuilder.create().texOffs(208, 0).addBox(-3.500F, -0.500F, -2.500F, 7.000F, 1.000F, 5.000F, new CubeDeformation(0.128F, 0.126F, -0.075F)),
             PartPose.offsetAndRotation(-2.638F, 0.600F, 3.726F, 0.0000F, 0.4189F, 0.0000F));
         return LayerDefinition.create(mesh, 256, 256);
     }

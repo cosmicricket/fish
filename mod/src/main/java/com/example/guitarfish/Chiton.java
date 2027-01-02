@@ -149,7 +149,29 @@ public class Chiton extends Guitarfish {
             else turn();
             return;
         }
-        if (rockToward(next, face)) {
+        // on a floor it goes by what is under its middle, so it does not hang out over an edge
+        boolean floorEdge = face == Direction.DOWN && !rockToward(new AABB(next.getCenter().x - 0.04D, next.minY,
+                next.getCenter().z - 0.04D, next.getCenter().x + 0.04D, next.maxY, next.getCenter().z + 0.04D), face);
+        if (floorEdge && climbs()) {
+            Vec3 down = along(dir, getBbWidth() / 2.0D + 0.01D).add(0.0D, -0.03D, 0.0D);
+            AABB side = getBoundingBox().move(down);
+            if (free(side) && rockToward(side, dir.getOpposite()) && getRandom().nextInt(3) > 0) {
+                shift(down);
+                hold(dir.getOpposite(), face);
+                return;
+            }
+        }
+        // at the top of a wall it draws itself right up onto the ledge
+        if (dir == Direction.UP && face.getAxis().isHorizontal() && climbs() && !rockToward(next, face)) {
+            Vec3 onto = step.add(along(face, getBbWidth() / 2.0D));
+            AABB ledge = getBoundingBox().move(onto);
+            if (free(ledge) && rockToward(ledge, Direction.DOWN)) {
+                shift(onto);
+                hold(Direction.DOWN, face);
+                return;
+            }
+        }
+        if (!floorEdge && rockToward(next, face)) {
             shift(step);
             return;
         }

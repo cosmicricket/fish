@@ -37,10 +37,10 @@ public class LeatherbackSeaTurtleModel extends HierarchicalModel<Guitarfish> {
             CubeListBuilder.create().texOffs(1, 12).addBox(-2.000F, 0.000F, 0.000F, 4.000F, 1.000F, 7.000F, new CubeDeformation(0.000F, 0.000F, 0.000F)),
             PartPose.offsetAndRotation(3.500F, 22.000F, 11.000F, 0.0000F, 0.0000F, 0.0000F));
         body.addOrReplaceChild("frontRight",
-            CubeListBuilder.create().texOffs(27, 30).addBox(-13.000F, 0.000F, -2.000F, 13.000F, 1.000F, 5.000F, new CubeDeformation(0.000F, 0.000F, 0.000F)),
+            CubeListBuilder.create().texOffs(27, 30).addBox(-13.000F, 0.000F, -2.000F, 13.000F, 1.000F, 5.000F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(-5.000F, 21.000F, -4.000F, 0.0000F, 0.0000F, 0.0000F));
         body.addOrReplaceChild("frontLeft",
-            CubeListBuilder.create().texOffs(27, 24).addBox(0.000F, 0.000F, -2.000F, 13.000F, 1.000F, 5.000F, new CubeDeformation(0.000F, 0.000F, 0.000F)),
+            CubeListBuilder.create().texOffs(27, 24).addBox(0.000F, 0.000F, -2.000F, 13.000F, 1.000F, 5.000F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(5.000F, 21.000F, -4.000F, 0.0000F, 0.0000F, 0.0000F));
         return LayerDefinition.create(mesh, 128, 64);
     }

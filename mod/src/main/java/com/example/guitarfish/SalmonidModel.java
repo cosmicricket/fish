@@ -29,7 +29,7 @@ public class SalmonidModel extends HierarchicalModel<Guitarfish> {
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0.00000F));
         body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(22, 0).addBox(-1F, -2.5F, -3F, 2F, 4F, 3F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0.00000F));
-        body.addOrReplaceChild("topfront", CubeListBuilder.create().texOffs(2, 1).addBox(0F, 0F, 0F, 0F, 2F, 3F),
+        body.addOrReplaceChild("topfront", CubeListBuilder.create().texOffs(2, 1).addBox(0F, 0F, 0F, 0F, 2F, 3F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, -4.5F, 5F, 0F, 0F, 0.00000F));
         body.addOrReplaceChild("rfin", CubeListBuilder.create().texOffs(-4, 0).addBox(-2F, 0F, 0F, 2F, 0F, 2F),
             PartPose.offsetAndRotation(-1.5F, 1.5F, 0F, 0F, 0F, -0.78540F));

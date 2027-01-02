@@ -54,13 +54,13 @@ public class BowmouthModel extends HierarchicalModel<Bowmouth> {
             CubeListBuilder.create().texOffs(15, 13).addBox(-7.500F, -0.500F, -3.500F, 15.000F, 1.000F, 7.000F, new CubeDeformation(-0.000F, 0.000F, 0.000F)),
             PartPose.offsetAndRotation(5.260F, 0.300F, -3.885F, -0.0000F, -0.6500F, 0.0000F));
         body.addOrReplaceChild("p13",
-            CubeListBuilder.create().texOffs(60, 13).addBox(-7.500F, -0.500F, -3.500F, 15.000F, 1.000F, 7.000F, new CubeDeformation(0.000F, 0.000F, 0.000F)),
+            CubeListBuilder.create().texOffs(60, 13).addBox(-7.500F, -0.500F, -3.500F, 15.000F, 1.000F, 7.000F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(-5.260F, 0.300F, -3.885F, 0.0000F, 0.6500F, 0.0000F));
         body.addOrReplaceChild("p14",
             CubeListBuilder.create().texOffs(105, 13).addBox(-5.000F, -0.500F, -2.000F, 10.000F, 1.000F, 4.000F, new CubeDeformation(0.000F, 0.000F, 0.000F)),
             PartPose.offsetAndRotation(4.178F, 0.600F, 5.408F, -0.0000F, -0.6500F, 0.0000F));
         body.addOrReplaceChild("p15",
-            CubeListBuilder.create().texOffs(134, 13).addBox(-5.000F, -0.500F, -2.000F, 10.000F, 1.000F, 4.000F, new CubeDeformation(0.000F, 0.000F, 0.000F)),
+            CubeListBuilder.create().texOffs(134, 13).addBox(-5.000F, -0.500F, -2.000F, 10.000F, 1.000F, 4.000F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(-4.178F, 0.600F, 5.408F, 0.0000F, 0.6500F, 0.0000F));
         tail1.addOrReplaceChild("p9",
             CubeListBuilder.create().texOffs(197, 0).addBox(-3.500F, -2.500F, -3.000F, 7.000F, 5.000F, 6.000F, new CubeDeformation(0.000F, 0.000F, 0.000F)),
@@ -81,7 +81,7 @@ public class BowmouthModel extends HierarchicalModel<Bowmouth> {
             CubeListBuilder.create().texOffs(191, 13).addBox(-1.000F, -6.500F, -2.000F, 2.000F, 13.000F, 4.000F, new CubeDeformation(0.000F, 0.000F, -0.000F)),
             PartPose.offsetAndRotation(0.000F, -3.290F, 6.883F, -0.8500F, -0.0000F, 0.0000F));
         tail3.addOrReplaceChild("p23",
-            CubeListBuilder.create().texOffs(224, 13).addBox(-1.000F, -1.000F, -4.000F, 2.000F, 2.000F, 8.000F, new CubeDeformation(0.000F, -0.050F, 0.079F)),
+            CubeListBuilder.create().texOffs(224, 13).addBox(-1.000F, -1.000F, -4.000F, 2.000F, 2.000F, 8.000F, new CubeDeformation(0.025F, -0.025F, 0.104F)),
             PartPose.offsetAndRotation(0.000F, -0.300F, 6.500F, -0.1974F, -0.0000F, 0.0000F));
         return LayerDefinition.create(mesh, 256, 256);
     }

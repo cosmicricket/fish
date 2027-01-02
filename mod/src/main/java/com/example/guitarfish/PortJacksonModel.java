@@ -72,7 +72,7 @@ public class PortJacksonModel extends HierarchicalModel<Guitarfish> {
             CubeListBuilder.create().texOffs(183, 0).addBox(-0.500F, -1.000F, -3.000F, 1.000F, 2.000F, 6.000F, new CubeDeformation(0.003F, 0.002F, 0.000F)),
             PartPose.offsetAndRotation(0.000F, 0.446F, 1.524F, 0.6632F, -0.0000F, 0.0000F));
         tail3.addOrReplaceChild("p16",
-            CubeListBuilder.create().texOffs(198, 0).addBox(-0.500F, -1.000F, -2.000F, 1.000F, 2.000F, 4.000F, new CubeDeformation(0.006F, -0.247F, -0.250F)),
+            CubeListBuilder.create().texOffs(198, 0).addBox(-0.500F, -1.000F, -2.000F, 1.000F, 2.000F, 4.000F, new CubeDeformation(0.031F, -0.222F, -0.225F)),
             PartPose.offsetAndRotation(0.000F, 3.657F, 0.889F, -0.5934F, -0.0000F, 0.0000F));
         return LayerDefinition.create(mesh, 256, 256);
     }

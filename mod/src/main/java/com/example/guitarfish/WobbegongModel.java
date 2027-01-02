@@ -78,10 +78,10 @@ public class WobbegongModel extends HierarchicalModel<Guitarfish> {
             CubeListBuilder.create().texOffs(95, 12).addBox(-0.500F, -0.500F, -1.000F, 1.000F, 1.000F, 2.000F, new CubeDeformation(0.109F, 0.005F, -0.100F)),
             PartPose.offsetAndRotation(-1.884F, -2.891F, -25.733F, 3.1416F, -0.1396F, 3.1416F));
         body.addOrReplaceChild("q18",
-            CubeListBuilder.create().texOffs(102, 12).addBox(-7.500F, -0.500F, -3.500F, 15.000F, 1.000F, 7.000F, new CubeDeformation(0.012F, 0.006F, -0.000F)),
+            CubeListBuilder.create().texOffs(102, 12).addBox(-7.500F, -0.500F, -3.500F, 15.000F, 1.000F, 7.000F, new CubeDeformation(0.037F, 0.031F, 0.025F)),
             PartPose.offsetAndRotation(-5.400F, -2.791F, -11.939F, 0.0000F, 0.6458F, 0.0000F));
         body.addOrReplaceChild("q19",
-            CubeListBuilder.create().texOffs(147, 12).addBox(-5.000F, -0.500F, -2.000F, 10.000F, 1.000F, 4.000F, new CubeDeformation(0.015F, 0.008F, 0.000F)),
+            CubeListBuilder.create().texOffs(147, 12).addBox(-5.000F, -0.500F, -2.000F, 10.000F, 1.000F, 4.000F, new CubeDeformation(0.040F, 0.033F, 0.025F)),
             PartPose.offsetAndRotation(-4.000F, -2.891F, -2.739F, 0.0000F, 0.6458F, 0.0000F));
         tail1.addOrReplaceChild("q20",
             CubeListBuilder.create().texOffs(176, 12).addBox(-0.500F, -3.500F, -2.000F, 1.000F, 7.000F, 4.000F, new CubeDeformation(0.018F, 0.009F, 0.000F)),

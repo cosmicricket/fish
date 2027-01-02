@@ -10,13 +10,14 @@ public class WaterTints {
                 | channel((colour >> 8 & 255) / 255.0D, 1.0D / RICH) << 8 | channel((colour & 255) / 255.0D, 1.0D / RICH);
     }
 
-    // the sheet seen through the side of a tank is thin, so it gets the same hue much deeper;
+    // the sheet seen through the side of a tank is thin, so it gets the hue of the surface at full strength;
     // how see-through it is stays the same
     public static int sheet(int colour) {
         if (colour == 0xECECEC) return colour;
-        double top = Math.max(1, Math.max(colour >> 16 & 255, Math.max(colour >> 8 & 255, colour & 255)));
-        return channel((colour >> 16 & 255) / top, 0.4D) << 16 | channel((colour >> 8 & 255) / top, 0.4D) << 8
-                | channel((colour & 255) / top, 0.4D);
+        int water = surface(colour);
+        double top = Math.max(1, Math.max(water >> 16 & 255, Math.max(water >> 8 & 255, water & 255)));
+        return channel((water >> 16 & 255) / top, 0.8D) << 16 | channel((water >> 8 & 255) / top, 0.8D) << 8
+                | channel((water & 255) / top, 0.8D);
     }
 
     private static final double RICH = 1.4D;

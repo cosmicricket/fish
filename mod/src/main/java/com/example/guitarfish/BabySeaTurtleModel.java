@@ -37,10 +37,10 @@ public class BabySeaTurtleModel extends HierarchicalModel<Guitarfish> {
             CubeListBuilder.create().texOffs(1, 12).addBox(-2.000F, 0.000F, -0.500F, 4.000F, 1.000F, 10.000F, new CubeDeformation(0.300F, 0.000F, -0.500F)),
             PartPose.offsetAndRotation(3.150F, 22.000F, 5.960F, 0.0000F, 0.5585F, 0.0000F));
         body.addOrReplaceChild("frontRight",
-            CubeListBuilder.create().texOffs(27, 30).addBox(-13.975F, 0.000F, -1.950F, 13.000F, 1.000F, 5.000F, new CubeDeformation(0.975F, 0.000F, 0.250F)),
+            CubeListBuilder.create().texOffs(27, 30).addBox(-13.975F, 0.000F, -1.950F, 13.000F, 1.000F, 5.000F, new CubeDeformation(1.000F, 0.025F, 0.275F)),
             PartPose.offsetAndRotation(-4.500F, 21.000F, -5.200F, 0.0000F, -0.2793F, 0.0000F));
         body.addOrReplaceChild("frontLeft",
-            CubeListBuilder.create().texOffs(27, 24).addBox(0.975F, 0.000F, -1.950F, 13.000F, 1.000F, 5.000F, new CubeDeformation(0.975F, 0.000F, 0.250F)),
+            CubeListBuilder.create().texOffs(27, 24).addBox(0.975F, 0.000F, -1.950F, 13.000F, 1.000F, 5.000F, new CubeDeformation(1.000F, 0.025F, 0.275F)),
             PartPose.offsetAndRotation(4.500F, 21.000F, -5.200F, 0.0000F, 0.2793F, 0.0000F));
         return LayerDefinition.create(mesh, 128, 64);
     }

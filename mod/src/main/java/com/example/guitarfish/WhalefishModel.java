@@ -46,7 +46,7 @@ public class WhalefishModel extends HierarchicalModel<Guitarfish> {
             CubeListBuilder.create().texOffs(158, 0).addBox(-1.500F, -2.000F, -3.000F, 3.000F, 4.000F, 6.000F, new CubeDeformation(0.018F, 0.009F, 0.000F)),
             PartPose.offsetAndRotation(0.000F, 0.504F, 9.000F, 0.0000F, -0.0000F, 0.0000F));
         seg1.addOrReplaceChild("p7",
-            CubeListBuilder.create().texOffs(177, 0).addBox(-1.000F, -1.500F, -1.500F, 2.000F, 3.000F, 3.000F, new CubeDeformation(0.000F, 0.000F, 0.000F)),
+            CubeListBuilder.create().texOffs(177, 0).addBox(-1.000F, -1.500F, -1.500F, 2.000F, 3.000F, 3.000F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0.000F, 0.504F, 13.500F, 0.0000F, -0.0000F, 0.0000F));
         body.addOrReplaceChild("p8",
             CubeListBuilder.create().texOffs(188, 0).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.427F, 0.001F, 0.000F)),
@@ -133,7 +133,7 @@ public class WhalefishModel extends HierarchicalModel<Guitarfish> {
             CubeListBuilder.create().texOffs(165, 20).addBox(-0.500F, -6.500F, -2.000F, 1.000F, 7.000F, 4.000F, new CubeDeformation(-0.100F, 0.000F, 0.000F)),
             PartPose.offsetAndRotation(0.000F, -1.996F, 5.500F, -0.5236F, -0.0000F, 0.0000F));
         seg1.addOrReplaceChild("p36",
-            CubeListBuilder.create().texOffs(176, 20).addBox(-0.500F, -4.500F, -2.000F, 1.000F, 5.000F, 4.000F, new CubeDeformation(-0.097F, 0.002F, -0.250F)),
+            CubeListBuilder.create().texOffs(176, 20).addBox(-0.500F, -4.500F, -2.000F, 1.000F, 5.000F, 4.000F, new CubeDeformation(-0.072F, 0.027F, -0.225F)),
             PartPose.offsetAndRotation(0.000F, -1.996F, 8.250F, -0.8378F, -0.0000F, 0.0000F));
         seg1.addOrReplaceChild("p37",
             CubeListBuilder.create().texOffs(187, 20).addBox(-0.500F, -2.750F, -2.000F, 1.000F, 6.000F, 4.000F, new CubeDeformation(-0.054F, -0.247F, 0.000F)),
@@ -142,7 +142,7 @@ public class WhalefishModel extends HierarchicalModel<Guitarfish> {
             CubeListBuilder.create().texOffs(198, 20).addBox(-0.500F, -2.500F, -2.000F, 1.000F, 7.000F, 4.000F, new CubeDeformation(-0.091F, 0.005F, 0.000F)),
             PartPose.offsetAndRotation(0.000F, 6.004F, 5.500F, 0.5236F, -0.0000F, 0.0000F));
         seg1.addOrReplaceChild("p39",
-            CubeListBuilder.create().texOffs(209, 20).addBox(-0.500F, -2.500F, -2.000F, 1.000F, 5.000F, 4.000F, new CubeDeformation(-0.088F, 0.006F, -0.250F)),
+            CubeListBuilder.create().texOffs(209, 20).addBox(-0.500F, -2.500F, -2.000F, 1.000F, 5.000F, 4.000F, new CubeDeformation(-0.063F, 0.031F, -0.225F)),
             PartPose.offsetAndRotation(0.000F, 6.004F, 8.250F, 0.8378F, -0.0000F, 0.0000F));
         seg1.addOrReplaceChild("p40",
             CubeListBuilder.create().texOffs(220, 20).addBox(-0.500F, -1.500F, -3.500F, 1.000F, 3.000F, 7.000F, new CubeDeformation(0.015F, 0.008F, 0.000F)),

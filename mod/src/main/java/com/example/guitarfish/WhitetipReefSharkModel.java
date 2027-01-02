@@ -59,7 +59,7 @@ public class WhitetipReefSharkModel extends HierarchicalModel<Guitarfish> {
             PartPose.offsetAndRotation(0.0000F, -1.0000F, 7.0000F, 0.0000F, 0.0000F, 0.0000F));
         Abdomen.addOrReplaceChild("Abdomen_0", CubeListBuilder.create().texOffs(0, 16).addBox(0.0000F, 0.0000F, 0.0000F, 0.0000F, 4.0000F, 3.0000F),
             PartPose.offsetAndRotation(0.0000F, 1.0000F, 0.0000F, 0.5236F, 0.0000F, 0.0000F));
-        Abdomen.addOrReplaceChild("Abdomen_2", CubeListBuilder.create().texOffs(0, 13).addBox(0.0000F, -4.0000F, 0.0000F, 0.0000F, 4.0000F, 3.0000F),
+        Abdomen.addOrReplaceChild("Abdomen_2", CubeListBuilder.create().texOffs(0, 13).addBox(0.0000F, -4.0000F, 0.0000F, 0.0000F, 4.0000F, 3.0000F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0.0000F, 0.0000F, 0.0000F, -0.5236F, 0.0000F, 0.0000F));
         PartDefinition Tail = Abdomen.addOrReplaceChild("Tail", CubeListBuilder.create().texOffs(0, 21).addBox(0.0000F, -6.5000F, 0.0000F, 0.0000F, 10.0000F, 7.0000F),
             PartPose.offsetAndRotation(0.0000F, 1.0000F, 6.0000F, 0.0000F, 0.0000F, 0.0000F));

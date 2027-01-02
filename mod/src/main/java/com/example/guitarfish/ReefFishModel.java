@@ -199,6 +199,9 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         // pitches with the climb and banks into turns
         ModelPart whole = bones.get("body"), torso = bones.get("torso");
         float tilt = Mth.clamp(Mth.lerp(partial, fish.xRotO, fish.getXRot()), -35.0F, 35.0F);
+        // a small fish resting on the floor stays level, otherwise its back half tips into the sand
+        if (fish.getBbWidth() < 0.4F && fish.level().getBlockState(net.minecraft.core.BlockPos.containing(
+                fish.getX(), fish.getY() - 0.3D, fish.getZ())).blocksMotion()) tilt = 0.0F;
         float turned = Mth.wrapDegrees(fish.getYRot() - fish.yRotO);
         float smoothing = Mth.clamp(0.05F + Math.abs(turned) * 0.02F, 0.05F, 0.25F);
         if (!fish.isNoAi()) fish.roll = Mth.lerp(smoothing, fish.roll, Mth.clamp(turned * 3.0F, -30.0F, 30.0F));
@@ -306,13 +309,13 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             .texOffs(0, 8).addBox(0F, -0.5F, -3F, 0F, 2F, 8F),
             PartPose.offsetAndRotation(0F, 2.5F, 0F, 0F, 0F, 0F));
         b2.addOrReplaceChild("turned5", CubeListBuilder.create()
-            .texOffs(34, 44).addBox(0F, -0.8F, 0F, 0F, 1F, 7F),
+            .texOffs(34, 44).addBox(0F, -0.8F, 0F, 0F, 1F, 7F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 1F, -2F, -0.2443F, 0F, 0F));
         PartDefinition b3 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
             .texOffs(0, 5).addBox(0F, -2F, -2F, 0F, 3F, 8F),
             PartPose.offsetAndRotation(0F, -2.5F, -0.5F, 0F, 0F, 0F));
         b3.addOrReplaceChild("turned6", CubeListBuilder.create()
-            .texOffs(34, 34).addBox(0F, 0F, 0F, 0F, 1F, 7F),
+            .texOffs(34, 34).addBox(0F, 0F, 0F, 0F, 1F, 7F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, -2F, -1F, 0.2443F, 0F, 0F));
         PartDefinition b4 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-0.5F, -1.5F, -0.25F, 1F, 3F, 2F),
@@ -395,7 +398,7 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             .texOffs(0, 24).addBox(0F, -4F, -1F, 0F, 4F, 4F),
             PartPose.offsetAndRotation(0F, -1.5F, 1F, 0F, 0F, 0F));
         PartDefinition b5 = b3.addOrReplaceChild("tail_fin", CubeListBuilder.create()
-            .texOffs(22, 0).addBox(0F, -2F, 0F, 0F, 4F, 4F),
+            .texOffs(22, 0).addBox(0F, -2F, 0F, 0F, 4F, 4F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 3F, 0F, 0F, 0F));
         PartDefinition b6 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
             PartPose.offsetAndRotation(1.5F, 0.75F, -0.25F, 0F, 0F, 0F));
@@ -442,7 +445,7 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             .texOffs(0, 24).addBox(0F, -4F, -1F, 0F, 4F, 4F),
             PartPose.offsetAndRotation(0F, -1.5F, 1F, 0F, 0F, 0F));
         PartDefinition b5 = b3.addOrReplaceChild("tail_fin", CubeListBuilder.create()
-            .texOffs(22, 0).addBox(0F, -2F, 0F, 0F, 4F, 4F),
+            .texOffs(22, 0).addBox(0F, -2F, 0F, 0F, 4F, 4F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 3F, 0F, 0F, 0F));
         PartDefinition b6 = b1.addOrReplaceChild("left_fin", CubeListBuilder.create(),
             PartPose.offsetAndRotation(1.5F, 0.75F, -0.25F, 0F, 0F, 0F));
@@ -616,7 +619,7 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-1F, -1.125F, -2F, 2F, 2F, 4F)
             .texOffs(10, 6).addBox(0F, -1.625F, -2F, 0F, 3F, 4F)
-            .texOffs(40, 10).addBox(0F, -2.125F, -2F, 0F, 1F, 6F)
+            .texOffs(40, 10).addBox(0F, -2.125F, -2F, 0F, 1F, 6F, new CubeDeformation(0.025F))
             .texOffs(40, 26).addBox(1.05F, -0.125F, -1.75F, 0F, 1F, 2F)
             .texOffs(40, 26).addBox(-1.05F, -0.125F, -1.75F, 0F, 1F, 2F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
@@ -639,7 +642,7 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-1F, -1.125F, -2F, 2F, 2F, 4F)
             .texOffs(10, 6).addBox(0F, -1.625F, -2F, 0F, 3F, 4F)
-            .texOffs(40, 10).addBox(0F, -2.125F, -2F, 0F, 1F, 6F)
+            .texOffs(40, 10).addBox(0F, -2.125F, -2F, 0F, 1F, 6F, new CubeDeformation(0.025F))
             .texOffs(40, 26).addBox(1.05F, -0.125F, -1.75F, 0F, 1F, 2F)
             .texOffs(40, 26).addBox(-1.05F, -0.125F, -1.75F, 0F, 1F, 2F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
@@ -683,8 +686,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-1F, -1.125F, -2F, 2F, 2F, 4F)
             .texOffs(10, 6).addBox(0F, -1.625F, -2F, 0F, 3F, 4F)
-            .texOffs(40, 10).addBox(0F, -3.125F, -2F, 0F, 2F, 2F)
-            .texOffs(40, 18).addBox(0F, -2.125F, 1F, 0F, 1F, 3F)
+            .texOffs(40, 10).addBox(0F, -3.125F, -2F, 0F, 2F, 2F, new CubeDeformation(0.025F))
+            .texOffs(40, 18).addBox(0F, -2.125F, 1F, 0F, 1F, 3F, new CubeDeformation(0.025F))
             .texOffs(40, 26).addBox(1.05F, -0.125F, -1.75F, 0F, 1F, 2F)
             .texOffs(40, 26).addBox(-1.05F, -0.125F, -1.75F, 0F, 1F, 2F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
@@ -706,8 +709,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-1F, -1.125F, -2F, 2F, 2F, 4F)
             .texOffs(10, 6).addBox(0F, -1.625F, -2F, 0F, 3F, 4F)
-            .texOffs(40, 10).addBox(0F, -3.125F, -2F, 0F, 2F, 2F)
-            .texOffs(40, 18).addBox(0F, -2.125F, 1F, 0F, 1F, 3F)
+            .texOffs(40, 10).addBox(0F, -3.125F, -2F, 0F, 2F, 2F, new CubeDeformation(0.025F))
+            .texOffs(40, 18).addBox(0F, -2.125F, 1F, 0F, 1F, 3F, new CubeDeformation(0.025F))
             .texOffs(40, 26).addBox(1.05F, -0.125F, -1.75F, 0F, 1F, 2F)
             .texOffs(40, 26).addBox(-1.05F, -0.125F, -1.75F, 0F, 1F, 2F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
@@ -1001,8 +1004,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             .texOffs(0, 0).addBox(-1F, -1.6033F, -1F, 2F, 3F, 6F)
             .texOffs(0, 22).addBox(-1F, -0.6033F, -3F, 2F, 1F, 2F)
             .texOffs(10, 22).addBox(-1F, 0.3967F, -2F, 2F, 1F, 1F)
-            .texOffs(0, 17).addBox(1.01F, -0.1033F, -2.5F, 0F, 1F, 1F)
-            .texOffs(0, 17).addBox(-1.01F, -0.1033F, -2.5F, 0F, 1F, 1F),
+            .texOffs(0, 17).addBox(1.01F, -0.1033F, -2.5F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(0, 17).addBox(-1.01F, -0.1033F, -2.5F, 0F, 1F, 1F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
         PartDefinition b2 = b1.addOrReplaceChild("left_pectoral_fin", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0F, 1.3205F, -0.5F, 0F, 0F, 0F));
@@ -1074,8 +1077,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0.7854F, -0.5236F));
         PartDefinition b7 = b1.addOrReplaceChild("torso_2", CubeListBuilder.create()
             .texOffs(22, 20).addBox(-2F, -3.5F, 0F, 4F, 7F, 7F)
-            .texOffs(34, 10).addBox(-0F, 3.5F, -0.5F, 0F, 1F, 8F)
-            .texOffs(32, 35).addBox(-0F, -4.5F, -0.5F, 0F, 1F, 8F),
+            .texOffs(34, 10).addBox(-0F, 3.5F, -0.5F, 0F, 1F, 8F, new CubeDeformation(0.025F))
+            .texOffs(32, 35).addBox(-0F, -4.5F, -0.5F, 0F, 1F, 8F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 5.5F, 0F, 0F, 0F));
         PartDefinition b8 = b7.addOrReplaceChild("tail", CubeListBuilder.create()
             .texOffs(12, 42).addBox(-1F, -2.5F, 0F, 2F, 5F, 3F)
@@ -1658,8 +1661,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 23F, -1F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-0.5F, -1F, -2F, 1F, 2F, 4F)
-            .texOffs(10, 0).addBox(-0.51F, -0.5F, -1.5F, 0F, 1F, 1F)
-            .texOffs(12, 0).addBox(0.51F, -0.5F, -1.5F, 0F, 1F, 1F),
+            .texOffs(10, 0).addBox(-0.51F, -0.5F, -1.5F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(12, 0).addBox(0.51F, -0.5F, -1.5F, 0F, 1F, 1F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
         PartDefinition b2 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0F, -1F, -0.5F, 0F, 0F, 0F));
@@ -1693,8 +1696,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 23.0389F, -0.727F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-0.5F, -1.0389F, -2.2729F, 1F, 2F, 4F)
-            .texOffs(8, 8).addBox(-0.51F, -0.5389F, -1.773F, 0F, 1F, 1F)
-            .texOffs(8, 8).addBox(0.51F, -0.5389F, -1.773F, 0F, 1F, 1F),
+            .texOffs(8, 8).addBox(-0.51F, -0.5389F, -1.773F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(8, 8).addBox(0.51F, -0.5389F, -1.773F, 0F, 1F, 1F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
         b1.addOrReplaceChild("turned1", CubeListBuilder.create()
             .texOffs(4, 6).addBox(0F, 0F, 0F, 0F, 1F, 2F),
@@ -1790,8 +1793,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-2.5F, -3F, -5F, 5F, 6F, 11F)
             .texOffs(0, 31).addBox(-2.5F, -1F, -7F, 5F, 4F, 2F)
-            .texOffs(32, 13).addBox(-2.5F, -3.5F, -6F, 5F, 3F, 1F)
-            .texOffs(32, 0).addBox(-2.5F, -3.5F, -5F, 5F, 1F, 3F),
+            .texOffs(32, 13).addBox(-2.5F, -3.5F, -6F, 5F, 3F, 1F, new CubeDeformation(0.050F))
+            .texOffs(32, 0).addBox(-2.5F, -3.5F, -5F, 5F, 1F, 3F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
         PartDefinition b2 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
             .texOffs(0, 17).addBox(0F, -3F, -4.25F, 0F, 4F, 10F),
@@ -1833,7 +1836,7 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, -1F, -4.5F, 0F, 0F, 0F));
         PartDefinition b11 = b1.addOrReplaceChild("snout", CubeListBuilder.create()
             .texOffs(0, 44).addBox(-1.5F, -1.5F, -2F, 3F, 3F, 2F)
-            .texOffs(12, 44).addBox(-1F, -0.5F, -3.5F, 2F, 2F, 2F),
+            .texOffs(12, 44).addBox(-1F, -0.5F, -3.5F, 2F, 2F, 2F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 1F, -7F, 0F, 0F, 0F));
         PartDefinition b12 = b1.addOrReplaceChild("spines", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0F, -3F, -3F, 0F, 0F, 0F));
@@ -1841,10 +1844,10 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             .texOffs(40, 40).addBox(0F, -5F, 0F, 0F, 5F, 1F),
             PartPose.offsetAndRotation(0F, 0F, -1.5F, -0.4887F, 0F, 0F));
         b12.addOrReplaceChild("turned6", CubeListBuilder.create()
-            .texOffs(44, 40).addBox(0F, -4F, 0F, 0F, 4F, 1F),
+            .texOffs(44, 40).addBox(0F, -4F, 0F, 0F, 4F, 1F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 0F, -0.4887F, 0F, 0F));
         b12.addOrReplaceChild("turned7", CubeListBuilder.create()
-            .texOffs(48, 40).addBox(0F, -3F, 0F, 0F, 3F, 1F),
+            .texOffs(48, 40).addBox(0F, -3F, 0F, 0F, 3F, 1F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 1.5F, -0.4887F, 0F, 0F));
         return LayerDefinition.create(mesh, 64, 64);
     }
@@ -1890,8 +1893,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 19.75F, 0F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-1F, -2.5F, -3F, 2F, 5F, 6F)
-            .texOffs(0, 4).addBox(1.01F, -1F, -2.5F, 0F, 1F, 1F)
-            .texOffs(0, 4).addBox(-1.01F, -1F, -2.5F, 0F, 1F, 1F)
+            .texOffs(0, 4).addBox(1.01F, -1F, -2.5F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(0, 4).addBox(-1.01F, -1F, -2.5F, 0F, 1F, 1F, new CubeDeformation(0.025F))
             .texOffs(0, 5).addBox(0F, -4.5F, -2.25F, 0F, 4F, 6F)
             .texOffs(0, 8).addBox(0F, 1.25F, -1.25F, 0F, 3F, 5F)
             .texOffs(0, 0).addBox(-0.5F, 0.25F, -4F, 1F, 1F, 1F)
@@ -1975,8 +1978,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 18.75F, 0F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-1F, -2.5F, -3F, 2F, 5F, 6F)
-            .texOffs(0, 4).addBox(1.01F, -1F, -2.5F, 0F, 1F, 1F)
-            .texOffs(0, 4).addBox(-1.01F, -1F, -2.5F, 0F, 1F, 1F)
+            .texOffs(0, 4).addBox(1.01F, -1F, -2.5F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(0, 4).addBox(-1.01F, -1F, -2.5F, 0F, 1F, 1F, new CubeDeformation(0.025F))
             .texOffs(0, 5).addBox(0F, -4.5F, -2.25F, 0F, 4F, 6F)
             .texOffs(0, 8).addBox(0F, 1.25F, -1.25F, 0F, 3F, 5F)
             .texOffs(0, 0).addBox(-0.5F, 0.25F, -4F, 1F, 1F, 1F)
@@ -2015,8 +2018,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 19.75F, 0F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-1F, -2.5F, -3F, 2F, 5F, 6F)
-            .texOffs(0, 4).addBox(1.01F, -1F, -2.5F, 0F, 1F, 1F)
-            .texOffs(0, 4).addBox(-1.01F, -1F, -2.5F, 0F, 1F, 1F)
+            .texOffs(0, 4).addBox(1.01F, -1F, -2.5F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(0, 4).addBox(-1.01F, -1F, -2.5F, 0F, 1F, 1F, new CubeDeformation(0.025F))
             .texOffs(0, 5).addBox(0F, -4.5F, -2.25F, 0F, 4F, 6F)
             .texOffs(0, 8).addBox(0F, 1.25F, -1.25F, 0F, 3F, 5F)
             .texOffs(0, 0).addBox(-0.5F, 0.25F, -4F, 1F, 1F, 1F)
@@ -2055,10 +2058,10 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 18.4415F, -3.2F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-2F, -2.9F, -3.8F, 4F, 6F, 9F)
-            .texOffs(11, 15).addBox(-2F, -3.4F, -4.8F, 4F, 3F, 3F)
+            .texOffs(11, 15).addBox(-2F, -3.4F, -4.8F, 4F, 3F, 3F, new CubeDeformation(0.025F))
             .texOffs(8, 21).addBox(-2F, 0.1F, -4.8F, 4F, 3F, 1F)
-            .texOffs(0, 2).addBox(2.02F, -0.9F, -3.3F, 0F, 1F, 1F)
-            .texOffs(0, 2).addBox(-2.02F, -0.9F, -3.3F, 0F, 1F, 1F)
+            .texOffs(0, 2).addBox(2.02F, -0.9F, -3.3F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(0, 2).addBox(-2.02F, -0.9F, -3.3F, 0F, 1F, 1F, new CubeDeformation(0.025F))
             .texOffs(0, 32).addBox(-1.5F, -3.9F, -4.8F, 3F, 1F, 3F)
             .texOffs(12, 32).addBox(-1.5F, 0.6F, -6.3F, 3F, 2F, 2F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
@@ -2106,8 +2109,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             .texOffs(0, 0).addBox(-1.5F, -1.5F, -2.5F, 3F, 3F, 7F)
             .texOffs(21, 0).addBox(0F, -2.5F, -0.5F, 0F, 1F, 3F)
             .texOffs(28, 0).addBox(-1.5F, -1.5F, -4.5F, 3F, 2F, 2F)
-            .texOffs(39, 0).addBox(1.51F, -1.5F, -4F, 0F, 1F, 1F)
-            .texOffs(39, 0).addBox(-1.51F, -1.5F, -4F, 0F, 1F, 1F)
+            .texOffs(39, 0).addBox(1.51F, -1.5F, -4F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(39, 0).addBox(-1.51F, -1.5F, -4F, 0F, 1F, 1F, new CubeDeformation(0.025F))
             .texOffs(42, 0).addBox(0.5F, 0.5F, -3.5F, 0F, 2F, 1F)
             .texOffs(45, 0).addBox(-0.5F, 0.5F, -3.5F, 0F, 2F, 1F),
             PartPose.offset(0F, 0F, 0F));
@@ -2158,7 +2161,7 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             .texOffs(31, 0).addBox(-1F, -3F, 2F, 2F, 4F, 1F),
             PartPose.offset(0F, 0F, 0F));
         PartDefinition b2 = b1.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
-            .texOffs(38, 0).addBox(0F, -2F, -2F, 0F, 3F, 7F),
+            .texOffs(38, 0).addBox(0F, -2F, -2F, 0F, 3F, 7F, new CubeDeformation(0.025F)),
             PartPose.offset(0F, -4F, 0F));
         PartDefinition b3 = b1.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
             .texOffs(53, 0).addBox(0F, 0F, -1F, 0F, 1F, 3F),
@@ -2189,8 +2192,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 22.3856F, -0.72705F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-0.5F, -1.03888F, -2.27295F, 1F, 2F, 4F)
-            .texOffs(8, 8).addBox(-0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F)
-            .texOffs(8, 8).addBox(0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F),
+            .texOffs(8, 8).addBox(-0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(8, 8).addBox(0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
         b1.addOrReplaceChild("turned1", CubeListBuilder.create()
             .texOffs(4, 6).addBox(0F, 0F, 0F, 0F, 1F, 2F),
@@ -2226,8 +2229,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 22.3856F, -0.72705F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-0.5F, -1.03888F, -2.27295F, 1F, 2F, 4F)
-            .texOffs(8, 8).addBox(-0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F)
-            .texOffs(8, 8).addBox(0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F),
+            .texOffs(8, 8).addBox(-0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(8, 8).addBox(0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
         b1.addOrReplaceChild("turned1", CubeListBuilder.create()
             .texOffs(4, 6).addBox(0F, 0F, 0F, 0F, 1F, 2F),
@@ -2263,8 +2266,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 22.3856F, -0.72705F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-0.5F, -1.03888F, -2.27295F, 1F, 2F, 4F)
-            .texOffs(8, 8).addBox(-0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F)
-            .texOffs(8, 8).addBox(0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F),
+            .texOffs(8, 8).addBox(-0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(8, 8).addBox(0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
         b1.addOrReplaceChild("turned1", CubeListBuilder.create()
             .texOffs(4, 6).addBox(0F, 0F, 0F, 0F, 1F, 2F),
@@ -2302,8 +2305,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             .texOffs(0, 0).addBox(-2F, -2.5F, -2.5F, 4F, 4F, 5F)
             .texOffs(19, 0).addBox(-2F, -1F, -4.5F, 4F, 2F, 2F)
             .texOffs(32, 0).addBox(-1F, -2F, -3.5F, 2F, 1F, 1F)
-            .texOffs(39, 0).addBox(-2.5F, -1.5F, -3F, 5F, 3F, 2F)
-            .texOffs(54, 0).addBox(-1.5F, -1.5F, 2F, 3F, 3F, 2F)
+            .texOffs(39, 0).addBox(-2.5F, -1.5F, -3F, 5F, 3F, 2F, new CubeDeformation(0.025F))
+            .texOffs(54, 0).addBox(-1.5F, -1.5F, 2F, 3F, 3F, 2F, new CubeDeformation(0.025F))
             .texOffs(77, 0).addBox(-1.5F, 0F, -5.5F, 3F, 1F, 1F),
             PartPose.offset(0F, 0F, 0F));
         b1.addOrReplaceChild("turned1", CubeListBuilder.create()
@@ -2358,7 +2361,7 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             .texOffs(32, 0).addBox(-1F, -1.33333F, -1.33333F, 2F, 1F, 1F)
             .texOffs(39, 0).addBox(1F, -2.33333F, -1.33333F, 0F, 1F, 1F)
             .texOffs(42, 0).addBox(-1F, -2.33333F, -1.33333F, 0F, 1F, 1F)
-            .texOffs(45, 0).addBox(-2.5F, -0.83333F, -0.83333F, 5F, 3F, 2F),
+            .texOffs(45, 0).addBox(-2.5F, -0.83333F, -0.83333F, 5F, 3F, 2F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
         PartDefinition b2 = b1.addOrReplaceChild("left_pectoral_fin", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0.5F, 2.16667F, 1.16667F, 0F, 0F, 0F));
@@ -2384,15 +2387,15 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             .texOffs(0, 18).addBox(-5F, 0F, -2.5F, 5F, 0F, 5F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0.3927F, 0.5585F, 0F));
         PartDefinition b7 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
-            .texOffs(21, 18).addBox(-1.5F, -1.25F, 0F, 3F, 3F, 2F),
+            .texOffs(21, 18).addBox(-1.5F, -1.25F, 0F, 3F, 3F, 2F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0.41667F, 6.16667F, 0F, 0F, 0F));
         PartDefinition b8 = b7.addOrReplaceChild("dorsal_fin_2", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0F, -1.25F, 0.5F, 0F, 0F, 0F));
         b8.addOrReplaceChild("turned5", CubeListBuilder.create()
-            .texOffs(32, 18).addBox(0F, -1F, -1F, 0F, 2F, 3F),
+            .texOffs(32, 18).addBox(0F, -1F, -1F, 0F, 2F, 3F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, -0.57769F, 0.86627F, -0.3927F, 0F, 0F));
         PartDefinition b9 = b7.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
-            .texOffs(39, 18).addBox(0F, 0F, -1.5F, 0F, 1F, 3F),
+            .texOffs(39, 18).addBox(0F, 0F, -1.5F, 0F, 1F, 3F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 1.75F, 0.5F, 0F, 0F, 0F));
         PartDefinition b10 = b7.addOrReplaceChild("tail_fin", CubeListBuilder.create()
             .texOffs(46, 18).addBox(0F, -2F, -0.5F, 0F, 4F, 3F),
@@ -2436,15 +2439,15 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             .texOffs(0, 9).addBox(-4F, 0F, -2F, 4F, 0F, 4F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0.3927F, 0.5585F, 0F));
         PartDefinition b7 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
-            .texOffs(10, 17).addBox(-1.5F, -1.25F, 0F, 3F, 3F, 2F),
+            .texOffs(10, 17).addBox(-1.5F, -1.25F, 0F, 3F, 3F, 2F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0.41667F, 4.16667F, 0F, 0F, 0F));
         PartDefinition b8 = b7.addOrReplaceChild("dorsal_fin_2", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0F, -1.25F, 0.5F, 0F, 0F, 0F));
         b8.addOrReplaceChild("turned5", CubeListBuilder.create()
-            .texOffs(6, 20).addBox(0F, -1F, -1F, 0F, 2F, 2F),
+            .texOffs(6, 20).addBox(0F, -1F, -1F, 0F, 2F, 2F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, -0.57769F, 0.86627F, -0.3927F, 0F, 0F));
         PartDefinition b9 = b7.addOrReplaceChild("pelvic_fin", CubeListBuilder.create()
-            .texOffs(0, 20).addBox(0F, 0F, -1.5F, 0F, 1F, 3F),
+            .texOffs(0, 20).addBox(0F, 0F, -1.5F, 0F, 1F, 3F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 1.75F, 0.5F, 0F, 0F, 0F));
         PartDefinition b10 = b7.addOrReplaceChild("tail_fin", CubeListBuilder.create()
             .texOffs(18, 0).addBox(0F, -2F, -0.5F, 0F, 4F, 3F),
@@ -2459,8 +2462,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 21.0389F, -0.72705F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-0.5F, -1.03888F, -2.27295F, 1F, 2F, 4F)
-            .texOffs(8, 8).addBox(-0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F)
-            .texOffs(8, 8).addBox(0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F)
+            .texOffs(8, 8).addBox(-0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(8, 8).addBox(0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F, new CubeDeformation(0.025F))
             .texOffs(0, 16).addBox(0F, -3.03888F, -1.27295F, 0F, 2F, 1F)
             .texOffs(2, 16).addBox(0F, -3.03888F, 0.72705F, 0F, 2F, 1F)
             .texOffs(4, 16).addBox(0F, -4.03888F, 1.72705F, 0F, 1F, 1F)
@@ -2494,8 +2497,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 22.0389F, -0.72705F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-0.5F, -1.03888F, -2.27295F, 1F, 2F, 4F)
-            .texOffs(8, 8).addBox(-0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F)
-            .texOffs(8, 8).addBox(0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F)
+            .texOffs(8, 8).addBox(-0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(8, 8).addBox(0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F, new CubeDeformation(0.025F))
             .texOffs(0, 16).addBox(0F, -2.03888F, -1.27295F, 0F, 1F, 2F)
             .texOffs(4, 16).addBox(0F, -3.03888F, -0.27295F, 0F, 1F, 1F)
             .texOffs(6, 16).addBox(0F, -4.03888F, 0.72705F, 0F, 1F, 1F)
@@ -2524,8 +2527,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create(),
             PartPose.offsetAndRotation(0F, 21.5F, 0F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
-            .texOffs(0, 13).addBox(-1.01F, -0.25F, -3.27145F, 0F, 1F, 1F)
-            .texOffs(0, 13).addBox(1.01F, -0.25F, -3.27145F, 0F, 1F, 1F)
+            .texOffs(0, 13).addBox(-1.01F, -0.25F, -3.27145F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(0, 13).addBox(1.01F, -0.25F, -3.27145F, 0F, 1F, 1F, new CubeDeformation(0.025F))
             .texOffs(0, 0).addBox(-1F, -1F, -3.77145F, 2F, 2F, 5F),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
         PartDefinition b2 = b1.addOrReplaceChild("anal_fin", CubeListBuilder.create()
@@ -2654,8 +2657,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
             PartPose.offsetAndRotation(0F, 21.0389F, -0.72705F, 0F, 0F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-0.5F, -1.03888F, -2.27295F, 1F, 2F, 4F)
-            .texOffs(8, 8).addBox(-0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F)
-            .texOffs(8, 8).addBox(0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F)
+            .texOffs(8, 8).addBox(-0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(8, 8).addBox(0.51F, -0.53888F, -1.77295F, 0F, 1F, 1F, new CubeDeformation(0.025F))
             .texOffs(0, 16).addBox(0F, -2.03888F, -1.27295F, 0F, 1F, 1F)
             .texOffs(2, 16).addBox(0F, -2.03888F, 0.72705F, 0F, 1F, 1F)
             .texOffs(4, 16).addBox(0F, -3.03888F, 1.72705F, 0F, 1F, 1F)
@@ -2688,12 +2691,12 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         PartDefinition b1 = b0.addOrReplaceChild("torso", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-1.5F, -1.5F, -4F, 3F, 3F, 9F)
             .texOffs(0, 64).addBox(-2F, -2F, -5F, 4F, 4F, 1F)
-            .texOffs(10, 64).addBox(0F, -2.5F, 3F, 0F, 1F, 4F),
+            .texOffs(10, 64).addBox(0F, -2.5F, 3F, 0F, 1F, 4F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
         PartDefinition b2 = b1.addOrReplaceChild("tail", CubeListBuilder.create()
             .texOffs(18, 12).addBox(-1F, -1F, 0F, 2F, 2F, 7F)
             .texOffs(0, 12).addBox(0F, -2F, 0F, 0F, 4F, 9F)
-            .texOffs(18, 64).addBox(0F, -3F, 3F, 0F, 2F, 4F),
+            .texOffs(18, 64).addBox(0F, -3F, 3F, 0F, 2F, 4F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, -0.5F, 5F, 0F, 0F, 0F));
         return LayerDefinition.create(mesh, 64, 96);
     }

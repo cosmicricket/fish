@@ -25,13 +25,13 @@ public class ThornbackRayModel extends HierarchicalModel<Guitarfish> {
         root.addOrReplaceChild("body", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-3F, -0.5F, -5F, 6F, 1F, 8F)
             .texOffs(29, 0).addBox(-2F, -1.5F, -4F, 4F, 1F, 3F)
-            .texOffs(44, 0).addBox(1.5F, -1.5F, -4F, 1F, 1F, 1F)
-            .texOffs(49, 0).addBox(-2.5F, -1.5F, -4F, 1F, 1F, 1F)
+            .texOffs(44, 0).addBox(1.5F, -1.5F, -4F, 1F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(49, 0).addBox(-2.5F, -1.5F, -4F, 1F, 1F, 1F, new CubeDeformation(0.025F))
             .texOffs(54, 0).addBox(-1F, -0.5F, -7F, 2F, 1F, 2F)
             .texOffs(63, 0).addBox(0F, -1.5F, -1F, 0F, 1F, 1F)
             .texOffs(66, 0).addBox(0F, -1.5F, 1F, 0F, 1F, 1F)
-            .texOffs(69, 0).addBox(2F, -1.5F, -2F, 0F, 1F, 1F)
-            .texOffs(72, 0).addBox(-2F, -1.5F, -2F, 0F, 1F, 1F),
+            .texOffs(69, 0).addBox(2F, -1.5F, -2F, 0F, 1F, 1F, new CubeDeformation(0.025F))
+            .texOffs(72, 0).addBox(-2F, -1.5F, -2F, 0F, 1F, 1F, new CubeDeformation(0.025F)),
             PartPose.offset(0F, 23F, 0F));
         root.addOrReplaceChild("left_front", CubeListBuilder.create()
             .texOffs(75, 0).addBox(-1F, 0F, -2.5F, 7F, 0F, 5F),
@@ -49,7 +49,7 @@ public class ThornbackRayModel extends HierarchicalModel<Guitarfish> {
             .texOffs(50, 10).addBox(-0.5F, -0.5F, 0F, 1F, 1F, 8F)
             .texOffs(69, 10).addBox(-0.5F, 0F, 8F, 1F, 0F, 3F)
             .texOffs(78, 10).addBox(0F, -2.5F, 5F, 0F, 2F, 2F)
-            .texOffs(83, 10).addBox(0F, -1.5F, 8F, 0F, 1F, 2F)
+            .texOffs(83, 10).addBox(0F, -1.5F, 8F, 0F, 1F, 2F, new CubeDeformation(0.025F))
             .texOffs(88, 10).addBox(0F, -1F, 9F, 0F, 2F, 2F)
             .texOffs(93, 10).addBox(0F, -1.5F, 0F, 0F, 1F, 1F)
             .texOffs(96, 10).addBox(0F, -1.5F, 2F, 0F, 1F, 1F)

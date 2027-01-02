@@ -1,5 +1,6 @@
 package com.example.guitarfish;
 
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -71,12 +72,12 @@ class OctopusModel extends HierarchicalModel<GiantOctopus> {
                 .texOffs(92, 29).addBox(-3F, -2F, 11F, 1F, 1F, 1F),
                 PartPose.offset(0F, -1F, 1F));
         PartDefinition left_eye = head.addOrReplaceChild("left_eye", CubeListBuilder.create()
-                .texOffs(36, 23).addBox(0F, -2F, -2F, 2F, 2F, 3F)
+                .texOffs(36, 23).addBox(0F, -2F, -2F, 2F, 2F, 3F, new CubeDeformation(0.050F))
                 .texOffs(96, 29).addBox(0F, -3F, -1F, 1F, 1F, 1F)
                 .texOffs(100, 29).addBox(1F, -3F, 0F, 1F, 1F, 1F),
                 PartPose.offset(2F, -2F, -1F));
         PartDefinition left_tentacle_1 = body.addOrReplaceChild("left_tentacle_1", CubeListBuilder.create()
-                .texOffs(54, 0).addBox(-1F, -1F, -6F, 3F, 3F, 6F),
+                .texOffs(54, 0).addBox(-1F, -1F, -6F, 3F, 3F, 6F, new CubeDeformation(0.050F)),
                 PartPose.offsetAndRotation(1F, 0F, -1F, 0F * DEG, -22.5F * DEG, 0F * DEG));
         PartDefinition left_tentacle_tip_1 = left_tentacle_1.addOrReplaceChild("left_tentacle_tip_1", CubeListBuilder.create()
                 .texOffs(0, 15).addBox(-0.5F, -1.2F, -6F, 2F, 2F, 6F)
@@ -84,7 +85,7 @@ class OctopusModel extends HierarchicalModel<GiantOctopus> {
                 .texOffs(104, 29).addBox(0F, -1.5F, -9F, 1F, 1F, 1F),
                 PartPose.offset(0F, 1F, -6F));
         PartDefinition left_tentacle_4 = body.addOrReplaceChild("left_tentacle_4", CubeListBuilder.create()
-                .texOffs(72, 0).addBox(-1F, -1F, 0F, 3F, 3F, 6F),
+                .texOffs(72, 0).addBox(-1F, -1F, 0F, 3F, 3F, 6F, new CubeDeformation(0.050F)),
                 PartPose.offsetAndRotation(1F, 0F, 1F, 0F * DEG, 22.5F * DEG, 0F * DEG));
         PartDefinition left_tentacle_tip_4 = left_tentacle_4.addOrReplaceChild("left_tentacle_tip_4", CubeListBuilder.create()
                 .texOffs(16, 15).addBox(-0.5F, -1.2F, 0F, 2F, 2F, 6F)
@@ -108,12 +109,12 @@ class OctopusModel extends HierarchicalModel<GiantOctopus> {
                 .texOffs(8, 33).addBox(8F, -1.5F, 0F, 1F, 1F, 1F),
                 PartPose.offset(6F, 1F, 0F));
         PartDefinition right_eye = head.addOrReplaceChild("right_eye", CubeListBuilder.create()
-                .texOffs(46, 23).addBox(-2F, -2F, -2F, 2F, 2F, 3F)
+                .texOffs(46, 23).addBox(-2F, -2F, -2F, 2F, 2F, 3F, new CubeDeformation(0.050F))
                 .texOffs(12, 33).addBox(-1F, -3F, -1F, 1F, 1F, 1F)
                 .texOffs(16, 33).addBox(-2F, -3F, 0F, 1F, 1F, 1F),
                 PartPose.offset(-2F, -2F, -1F));
         PartDefinition right_tentacle_1 = body.addOrReplaceChild("right_tentacle_1", CubeListBuilder.create()
-                .texOffs(90, 0).addBox(-2F, -1F, -6F, 3F, 3F, 6F),
+                .texOffs(90, 0).addBox(-2F, -1F, -6F, 3F, 3F, 6F, new CubeDeformation(0.050F)),
                 PartPose.offsetAndRotation(-1F, 0F, -1F, 0F * DEG, 22.5F * DEG, 0F * DEG));
         PartDefinition right_tentacle_tip_1 = right_tentacle_1.addOrReplaceChild("right_tentacle_tip_1", CubeListBuilder.create()
                 .texOffs(32, 15).addBox(-1.5F, -1.2F, -6F, 2F, 2F, 6F)
@@ -121,7 +122,7 @@ class OctopusModel extends HierarchicalModel<GiantOctopus> {
                 .texOffs(20, 33).addBox(-1F, -1.5F, -9F, 1F, 1F, 1F),
                 PartPose.offset(0F, 1F, -6F));
         PartDefinition right_tentacle_4 = body.addOrReplaceChild("right_tentacle_4", CubeListBuilder.create()
-                .texOffs(108, 0).addBox(-2F, -1F, 0F, 3F, 3F, 6F),
+                .texOffs(108, 0).addBox(-2F, -1F, 0F, 3F, 3F, 6F, new CubeDeformation(0.050F)),
                 PartPose.offsetAndRotation(-1F, 0F, 1F, 0F * DEG, -22.5F * DEG, 0F * DEG));
         PartDefinition right_tentacle_tip_4 = right_tentacle_4.addOrReplaceChild("right_tentacle_tip_4", CubeListBuilder.create()
                 .texOffs(48, 15).addBox(-1.5F, -1.2F, 0F, 2F, 2F, 6F)

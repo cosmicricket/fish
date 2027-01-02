@@ -38,7 +38,7 @@ public class PipefishModel extends HierarchicalModel<Guitarfish> {
             CubeListBuilder.create().texOffs(26, 0).addBox(-1.500F, -1.500F, -3.000F, 3.000F, 3.000F, 6.000F, new CubeDeformation(-0.194F, 0.103F, 0.000F)),
             PartPose.offsetAndRotation(0.000F, -2.700F, -9.000F, 0.0000F, -0.0000F, 0.0000F));
         body.addOrReplaceChild("p3",
-            CubeListBuilder.create().texOffs(45, 0).addBox(-1.000F, -1.000F, -0.500F, 2.000F, 2.000F, 1.000F, new CubeDeformation(0.009F, 0.154F, 0.000F)),
+            CubeListBuilder.create().texOffs(45, 0).addBox(-1.000F, -1.000F, -0.500F, 2.000F, 2.000F, 1.000F, new CubeDeformation(0.034F, 0.179F, 0.025F)),
             PartPose.offsetAndRotation(0.000F, -2.750F, -12.500F, 0.0000F, -0.0000F, 0.0000F));
         seg1.addOrReplaceChild("p4",
             CubeListBuilder.create().texOffs(52, 0).addBox(-1.000F, -1.500F, -3.000F, 2.000F, 3.000F, 6.000F, new CubeDeformation(0.212F, 0.006F, 0.000F)),

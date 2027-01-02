@@ -57,7 +57,7 @@ public class LongnoseGarModel extends HierarchicalModel<Guitarfish> {
             CubeListBuilder.create().texOffs(128, 0).addBox(-0.500F, -1.500F, -0.500F, 1.000F, 3.000F, 1.000F, new CubeDeformation(-0.481F, -0.246F, 0.000F)),
             PartPose.offsetAndRotation(1.560F, -1.279F, -5.825F, 0.6981F, -0.0000F, 0.0000F));
         body.addOrReplaceChild("q11",
-            CubeListBuilder.create().texOffs(133, 0).addBox(-0.500F, -1.500F, -0.500F, 1.000F, 3.000F, 1.000F, new CubeDeformation(-0.478F, -0.244F, 0.000F)),
+            CubeListBuilder.create().texOffs(133, 0).addBox(-0.500F, -1.500F, -0.500F, 1.000F, 3.000F, 1.000F, new CubeDeformation(-0.453F, -0.219F, 0.025F)),
             PartPose.offsetAndRotation(1.560F, -1.279F, -4.625F, 0.6981F, -0.0000F, 0.0000F));
         body.addOrReplaceChild("q12",
             CubeListBuilder.create().texOffs(138, 0).addBox(-0.500F, -0.500F, -0.500F, 1.000F, 1.000F, 1.000F, new CubeDeformation(-0.455F, 0.008F, 0.000F)),

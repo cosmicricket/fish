@@ -52,7 +52,7 @@ public class ElectricEelModel extends MorayModel {
             .texOffs(38, 12).addBox(0F, -2F, 0F, 0F, 5F, 4F),
             PartPose.offsetAndRotation(0F, 1F, 5F, 0F, 0F, 0F));
         PartDefinition b13 = b8.addOrReplaceChild("anal_fin_segment_4", CubeListBuilder.create()
-            .texOffs(0, 80).addBox(0F, 0F, 0F, 0F, 1F, 7F),
+            .texOffs(0, 80).addBox(0F, 0F, 0F, 0F, 1F, 7F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, 2F, 0F, 0F, 0F, 0F));
         PartDefinition b14 = b7.addOrReplaceChild("anal_fin_segment_3", CubeListBuilder.create()
             .texOffs(0, 80).addBox(0F, 0F, 0F, 0F, 1F, 7F),

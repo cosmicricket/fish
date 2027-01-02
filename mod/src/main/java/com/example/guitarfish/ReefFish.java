@@ -196,10 +196,27 @@ public class ReefFish extends Swimmer {
         else if (!"squirrelfish".equals(kind) && !"tetra".equals(kind) && !"pupfish".equals(kind) && !"seabass".equals(kind)
                 && !"rockfish".equals(kind) && !"needlefish".equals(kind)) goalSelector.addGoal(3, new Graze(this));
         if (hugsCover()) goalSelector.addGoal(4, new CoverSwim(this));
-        else goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1.0D, "stonefish".equals(kind) ? 240 : 10));
+        else if ("stonefish".equals(kind)) goalSelector.addGoal(4, new BottomSwim(this));
+        else goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1.0D, "stonefish".equals(kind) ? 40 : 10));
         if (school) {
             goalSelector.addGoal(3, new StayInWater(this));
             goalSelector.addGoal(5, new Boids(this));
+        }
+    }
+
+    private static class BottomSwim extends RandomSwimmingGoal {
+        BottomSwim(ReefFish fish) { super(fish, 1.0D, 40); }
+
+        @Override
+        protected Vec3 getPosition() {
+            Vec3 target = super.getPosition();
+            if (target == null) return null;
+            BlockPos.MutableBlockPos at = BlockPos.containing(target).mutable();
+            while (at.getY() > mob.level().getMinBuildHeight() && mob.level().getFluidState(at.below()).is(FluidTags.WATER)
+                    && mob.level().getBlockState(at.below()).getCollisionShape(mob.level(), at.below()).isEmpty()) {
+                at.move(net.minecraft.core.Direction.DOWN);
+            }
+            return Vec3.atBottomCenterOf(at).add(0.0D, 0.15D, 0.0D);
         }
     }
 
@@ -321,7 +338,7 @@ public class ReefFish extends Swimmer {
         setNoGravity(false);
         setDeltaMovement(Vec3.ZERO);
         // ten to thirty seconds on the perch
-        pausing = 200 + getRandom().nextInt(400);
+        pausing = 60 + getRandom().nextInt(140);
     }
 
     // a solid top close by, clear above, never more than a block up, and never far from the water
@@ -542,8 +559,8 @@ public class ReefFish extends Swimmer {
 
         @Override
         public void start() {
-            left = 500 + fish.getRandom().nextInt(10) * 80;
-            next = fish.tickCount + left + 100 + fish.getRandom().nextInt(15) * 20;
+            left = 120 + fish.getRandom().nextInt(10) * 24;
+            next = fish.tickCount + left + 300 + fish.getRandom().nextInt(15) * 30;
             fish.entityData.set(GRAZING, true);
         }
 

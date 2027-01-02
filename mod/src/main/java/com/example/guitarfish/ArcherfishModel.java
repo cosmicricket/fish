@@ -29,10 +29,10 @@ public class ArcherfishModel extends HierarchicalModel<Archerfish> {
             CubeListBuilder.create().texOffs(36, 0).addBox(-2.02F, -8.00F, -5.00F, 4.00F, 4.00F, 2.00F),
             PartPose.offsetAndRotation(0F, 2.00F, 0.00F, 0.000F, 0F, 0F));
         body.addOrReplaceChild("p3",
-            CubeListBuilder.create().texOffs(50, 0).addBox(-1.50F, -7.40F, -7.00F, 3.00F, 2.00F, 3.00F),
+            CubeListBuilder.create().texOffs(50, 0).addBox(-1.50F, -7.40F, -7.00F, 3.00F, 2.00F, 3.00F, new CubeDeformation(0.050F)),
             PartPose.offsetAndRotation(0F, 2.00F, 0.00F, 0.000F, 0F, 0F));
         body.addOrReplaceChild("p4",
-            CubeListBuilder.create().texOffs(64, 0).addBox(-1.50F, 0.00F, 0.00F, 3.00F, 2.00F, 5.00F),
+            CubeListBuilder.create().texOffs(64, 0).addBox(-1.50F, 0.00F, 0.00F, 3.00F, 2.00F, 5.00F, new CubeDeformation(0.025F)),
             PartPose.offsetAndRotation(0F, -5.60F, -8.00F, 0.273F, 0F, 0F));
         body.addOrReplaceChild("p5",
             CubeListBuilder.create().texOffs(82, 0).addBox(-1.50F, -2.00F, 0.00F, 3.00F, 2.00F, 7.00F),

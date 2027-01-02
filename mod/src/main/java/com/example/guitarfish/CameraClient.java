@@ -18,6 +18,37 @@ public class CameraClient {
     private static int shot;            // 1: asked for, 2: this frame is drawn clean and saved
     private static long last;
 
+    // camera mode: full screen with nothing on it, until the minus key is pressed again
+    static final net.minecraft.client.KeyMapping MODE = new net.minecraft.client.KeyMapping(
+            "key.guitarfish.camera_mode", org.lwjgl.glfw.GLFW.GLFW_KEY_MINUS, "key.categories.guitarfish");
+    private static boolean mode, wasHidden, wasFull;
+
+    @SubscribeEvent
+    public static void keys(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        while (MODE.consumeClick()) {
+            if (mc.player == null) continue;
+            if (!mode) {
+                wasHidden = mc.options.hideGui;
+                wasFull = mc.getWindow().isFullscreen();
+                if (!wasFull) mc.getWindow().toggleFullScreen();
+                mode = true;
+            } else {
+                leave(mc);
+            }
+        }
+        if (mode && mc.player == null) leave(mc);
+        // hiding the interface also takes away the crosshair, the hand and the block outline
+        if (mode) mc.options.hideGui = true;
+    }
+
+    private static void leave(Minecraft mc) {
+        mode = false;
+        zoom = 1.0D;
+        mc.options.hideGui = wasHidden;
+        if (!wasFull && mc.getWindow().isFullscreen()) mc.getWindow().toggleFullScreen();
+    }
+
     private static boolean holding() {
         Minecraft mc = Minecraft.getInstance();
         return mc.player != null && mc.player.getMainHandItem().getItem() instanceof CameraItem;
@@ -25,7 +56,7 @@ public class CameraClient {
 
     @SubscribeEvent
     public static void click(InputEvent.InteractionKeyMappingTriggered event) {
-        if (!holding() || !(event.isAttack() || event.isUseItem())) return;
+        if (!(holding() || mode) || !(event.isAttack() || event.isUseItem())) return;
         event.setSwingHand(false);
         event.setCanceled(true);
         Minecraft mc = Minecraft.getInstance();
@@ -42,6 +73,7 @@ public class CameraClient {
     }
 
     private static void say() {
+        if (mode) return;
         Minecraft.getInstance().player.displayClientMessage(
                 net.minecraft.network.chat.Component.literal(String.format("Zoom %.1fx", zoom)), true);
     }
@@ -49,7 +81,7 @@ public class CameraClient {
     // a pinch on a touchpad reaches the game as scrolling, so this covers both
     @SubscribeEvent
     public static void scroll(InputEvent.MouseScrollingEvent event) {
-        if (!holding() || KitScreen.open || Minecraft.getInstance().screen != null) return;
+        if (!(holding() || mode) || KitScreen.open || Minecraft.getInstance().screen != null) return;
         double by = Math.max(-3.0D, Math.min(3.0D, event.getScrollDeltaY()));
         zoom = Math.max(1.0D, Math.min(10.0D, zoom * Math.pow(1.12D, by)));
         say();
@@ -58,17 +90,17 @@ public class CameraClient {
 
     @SubscribeEvent
     public static void fov(ViewportEvent.ComputeFov event) {
-        if (zoom > 1 && holding()) event.setFOV(event.getFOV() / zoom);
+        if (zoom > 1 && (holding() || mode)) event.setFOV(event.getFOV() / zoom);
     }
 
     @SubscribeEvent
     public static void hud(RenderGuiEvent.Pre event) {
-        if (shot == 2) event.setCanceled(true);
+        if (shot == 2 || mode) event.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void hand(RenderHandEvent event) {
-        if (shot == 2) event.setCanceled(true);
+        if (shot == 2 || mode) event.setCanceled(true);
     }
 
     @SubscribeEvent

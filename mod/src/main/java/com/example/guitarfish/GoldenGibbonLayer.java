@@ -27,7 +27,7 @@ class GoldenGibbonLayer {
             CubeListBuilder.create().texOffs(67, 0).addBox(-2.200F, -0.600F, -2.100F, 4.000F, 9.000F, 4.000F, new CubeDeformation(-0.191F, 0.005F, -0.100F)),
             PartPose.offsetAndRotation(1.000F, 9.000F, -1.000F, -0.1047F, -0.0000F, 0.0000F));
         arm_l.addOrReplaceChild("p4",
-            CubeListBuilder.create().texOffs(84, 0).addBox(-2.000F, -1.000F, -2.500F, 4.000F, 2.000F, 5.000F, new CubeDeformation(-0.188F, 0.006F, 0.000F)),
+            CubeListBuilder.create().texOffs(84, 0).addBox(-2.000F, -1.000F, -2.500F, 4.000F, 2.000F, 5.000F, new CubeDeformation(-0.163F, 0.031F, 0.025F)),
             PartPose.offsetAndRotation(0.800F, 18.000F, -1.900F, 0.0000F, -0.0000F, 0.0000F));
         leg_l.addOrReplaceChild("p5",
             CubeListBuilder.create().texOffs(103, 0).addBox(-1.800F, -1.000F, -2.000F, 4.000F, 6.000F, 5.000F, new CubeDeformation(-0.185F, 0.007F, 0.000F)),
@@ -45,7 +45,7 @@ class GoldenGibbonLayer {
             CubeListBuilder.create().texOffs(47, 19).addBox(-1.800F, -0.600F, -2.100F, 4.000F, 9.000F, 4.000F, new CubeDeformation(-0.194F, 0.003F, -0.100F)),
             PartPose.offsetAndRotation(-1.000F, 9.000F, -1.000F, -0.1047F, -0.0000F, 0.0000F));
         arm_r.addOrReplaceChild("p10",
-            CubeListBuilder.create().texOffs(64, 19).addBox(-2.000F, -1.000F, -2.500F, 4.000F, 2.000F, 5.000F, new CubeDeformation(-0.191F, 0.004F, 0.000F)),
+            CubeListBuilder.create().texOffs(64, 19).addBox(-2.000F, -1.000F, -2.500F, 4.000F, 2.000F, 5.000F, new CubeDeformation(-0.166F, 0.029F, 0.025F)),
             PartPose.offsetAndRotation(-0.800F, 18.000F, -1.900F, 0.0000F, -0.0000F, 0.0000F));
         leg_r.addOrReplaceChild("p11",
             CubeListBuilder.create().texOffs(83, 19).addBox(-2.200F, -1.000F, -2.000F, 4.000F, 6.000F, 5.000F, new CubeDeformation(-0.188F, 0.006F, 0.000F)),

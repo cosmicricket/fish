@@ -25,7 +25,7 @@ class Glide {
     // null for the floor cruisers, crawlers and drifters, which move their own way
     static Style of(EntityType<?> type) {
         return switch (BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath()) {
-            case "starry_flounder", "sand_flounder", "peacock_flounder", "summer_flounder", "pacific_halibut" -> new Style(0.012F, 1.6F, 0.020F, 0.0F, 0.0F, 0.82F, Depth.FLOOR);
+            case "starry_flounder", "sand_flounder", "peacock_flounder", "summer_flounder", "pacific_halibut" -> new Style(0.019F, 2.0F, 0.020F, 0.0F, 0.0F, 0.35F, Depth.FLOOR);
             // corydoras and goatfish potter along with their bellies on the bed
             case "cory_panda", "cory_black_venezuela", "cory_gold_stripe", "cory_albino_pearl", "cory_blue_steel", "cory_champagne", "cory_blue", "cory_orange_laser", "cory_sterbai", "yellowfin_goatfish", "red_mullet", "red_sea_goatfish" -> new Style(0.018F, 2.4F, 0.030F, 0.0F, 0.0F, 0.50F, Depth.FLOOR);
             case "classic_angelfish", "leopoldi_angelfish" -> new Style(0.012F, 1.8F, 0.005F, 0.15F, 0.75F, 0.25F, Depth.SCHOOL);
@@ -53,8 +53,8 @@ class Glide {
             case "sturgeon" -> new Style(0.025F, 1.0F, 0.006F, 0.08F, 0.40F, 0.10F);
             case "wels_catfish" -> new Style(0.016F, 0.9F, 0.004F, 0.05F, 0.35F, 0.40F);
             case "paddlefish" -> new Style(0.030F, 1.1F, 0.004F, 0.0F, 1.0F, 0.0F, Depth.UNDER);
-            case "bat_ray", "cownose_ray" -> new Style(0.032F, 1.5F, 0.008F, 0.10F, 0.70F, 0.05F);
-            case "electric_eel", "blue_ribbon_eel", "zebra_moray", "wolf_eel" -> new Style(0.016F, 1.4F, 0.005F, 0.03F, 0.65F, 0.0F);
+            case "wolf_eel" -> new Style(0.015F, 1.4F, 0.005F, 0.08F, 0.22F, 0.0F);
+            case "electric_eel", "blue_ribbon_eel", "zebra_moray" -> new Style(0.016F, 1.4F, 0.005F, 0.03F, 0.65F, 0.0F);
             case "conger_eel" -> new Style(0.017F, 1.3F, 0.005F, 0.02F, 0.50F, 0.0F);
             case "bichir" -> new Style(0.014F, 2.0F, 0.006F, 0.02F, 0.90F, 0.30F);
             case "lumpsucker" -> new Style(0.008F, 2.0F, 0.003F, 0.05F, 0.45F, 0.50F);
@@ -78,9 +78,9 @@ class Glide {
             case "brycon_hilarii" -> new Style(0.032F, 2.0F, 0.008F, 0.20F, 0.80F, 0.05F);
             case "golden_dorado" -> new Style(0.032F, 2.0F, 0.008F, 0.20F, 0.80F, 0.05F);
             case "atlantic_cod" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);
-            case "lingcod" -> new Style(0.018F, 1.6F, 0.005F, 0.02F, 0.30F, 0.80F);
-            case "blue_lingcod" -> new Style(0.018F, 1.6F, 0.005F, 0.02F, 0.30F, 0.80F);
-            case "patagonian_toothfish" -> new Style(0.018F, 1.6F, 0.005F, 0.02F, 0.30F, 0.80F);
+            case "lingcod" -> new Style(0.023F, 1.8F, 0.006F, 0.02F, 0.30F, 0.25F);
+            case "blue_lingcod" -> new Style(0.023F, 1.8F, 0.006F, 0.02F, 0.30F, 0.25F);
+            case "patagonian_toothfish" -> new Style(0.023F, 1.8F, 0.006F, 0.02F, 0.30F, 0.25F);
             case "red_drum" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);
             case "haddock" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);
             case "pollock" -> new Style(0.018F, 1.8F, 0.005F, 0.05F, 0.50F, 0.20F);
@@ -109,6 +109,11 @@ class Glide {
     private int areaTime;
     private double climbing;
     private int stuck, escaping;
+    private boolean avoiding;
+    // bed dwellers lie still, then shoot off for a moment, then lie still again
+    private final boolean bursty;
+    private boolean darting;
+    private int beat;
     private float way;
     private double leaderY = Double.NaN;
     private int rising;
@@ -120,6 +125,7 @@ class Glide {
         this.style = style;
         String name = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getPath();
         this.lurker = name.endsWith("_eel") || name.equals("zebra_moray");
+        this.bursty = style.depth == Depth.FLOOR || name.endsWith("lingcod") || name.endsWith("toothfish");
     }
 
     void tick() {
@@ -150,7 +156,19 @@ class Glide {
             if (hoverTime > 0 && !cover) hoverTime = 0;
             else if (hoverTime <= 0 && cover && random.nextInt(6) == 0) hoverTime = 200 + random.nextInt(300);
         }
-        boolean lurking = lurker && hoverTime > 0;
+        if (bursty) {
+            hoverTime = 0;
+            if (--beat <= 0) {
+                darting = !darting;
+                beat = darting ? 30 + random.nextInt(60) : 50 + random.nextInt(110);
+                if (darting) {
+                    heading = mob.getYRot() + (random.nextFloat() - 0.5F) * 140.0F;
+                    headingTime = Math.max(headingTime, beat);
+                }
+            }
+        }
+        boolean resting = bursty && !darting;
+        boolean lurking = resting || lurker && hoverTime > 0;
         if (lurking) {
             heading = mob.getYRot();
             headingTime = Math.max(headingTime, 20);
@@ -174,7 +192,14 @@ class Glide {
             look = 0.32D;
         }
         boolean blocked = !open(heading, look, body);
+        if (avoiding && !blocked && !mob.horizontalCollision) {
+            // clear water again: hold this line instead of carrying the turn on round
+            heading = mob.getYRot() + turning * 3.0F;
+            avoiding = false;
+        }
         if (!lurking && (blocked || mob.horizontalCollision)) {
+            if (!avoiding) side = random.nextBoolean() ? 1 : -1;
+            avoiding = true;
             boolean found = false;
             for (int step = 30; step <= 180 && !found; step += 30) {
                 for (int sign : new int[] { side, -side }) {
@@ -209,10 +234,11 @@ class Glide {
 
         boolean tight = !open(yaw, body[0] + (cramped ? 0.08D : 0.25D * size), body);
         float speed = hoverTime-- > 0 ? (lurker ? 0.0F : cruise * 0.12F) : cruise;
+        if (bursty) speed = darting ? cruise * 1.9F : 0.0F;
         if (tight) speed = 0.0F;
         else if (blocked) speed *= 0.6F;
         if (pinned) speed = -cruise * 0.35F;
-        pace = Mth.approach(pace, speed, tight ? cruise * 0.1F : cruise * 0.02F);
+        pace = Mth.approach(pace, speed, cruise * (tight ? 0.1F : bursty ? (darting ? 0.16F : 0.05F) : 0.02F));
 
         double rise = 0.0D;
         if (mob.tickCount % 5 == 0 || Double.isNaN(floor)) column();
@@ -224,7 +250,7 @@ class Glide {
             // how high it wants to be is a share of all the water around it; what is right
             // under and over it only limits how far it can go
             double top = surface - mob.getBbHeight() - 0.08D;
-            double bottom = Math.min(floor + (lurker ? 0.05D : Math.min(0.6D, (surface - floor) * 0.15D)), top);
+            double bottom = Math.min(floor + (mob.getType().toShortString().equals("wolf_eel") ? 0.4D : lurker ? 0.05D : Math.min(0.6D, (surface - floor) * 0.15D)), top);
             double roof = crest - mob.getBbHeight() - 0.08D;
             double base = Math.min(deep + (crest - deep) * 0.04D, roof);
             double share = base + level * Math.max(0.0D, roof - base);
@@ -246,9 +272,10 @@ class Glide {
                 goal = top;
                 lift *= 2.0F;
             }
+            if (resting && style.depth != Depth.FLOOR) goal = floor + 0.02D;
             rise = Mth.clamp((goal - mob.getY()) * (style.depth == Depth.FLOOR || shallow ? 0.12D : 0.015D), -lift, lift);
         }
-        if (lurking) rise = 0.0D;
+        if (lurking && !resting) rise = 0.0D;
         double ease = style.depth == Depth.FLOOR || shallow ? 0.003D : 0.0004D;
         climbing += Mth.clamp(rise - climbing, -ease, ease);
 
@@ -257,7 +284,7 @@ class Glide {
 
         // wedged, which mostly happens after a resize: ease out toward the most open water
         boolean still = tight || mob.position().distanceToSqr(mob.xo, mob.yo, mob.zo) < cruise * cruise * 0.04D;
-        stuck = still && hoverTime <= 0 ? stuck + 1 : 0;
+        stuck = still && !resting && hoverTime <= 0 ? stuck + 1 : 0;
         if (stuck > 60) {
             way = openest();
             escaping = 60;

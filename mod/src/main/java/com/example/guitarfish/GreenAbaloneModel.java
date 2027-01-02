@@ -48,9 +48,9 @@ class GreenAbaloneModel extends HierarchicalModel<Guitarfish> {
             .texOffs(56, 22).addBox(6F, -0.5F, 2F, 2F, 0F, 1F)
             .texOffs(70, 22).addBox(-3F, -0.5F, 7F, 1F, 0F, 2F)
             .texOffs(77, 22).addBox(2F, -0.5F, 7F, 1F, 0F, 2F)
-            .texOffs(70, 22).addBox(-2F, -0.5F, -9F, 1F, 0F, 2F)
+            .texOffs(70, 22).addBox(-2F, -0.5F, -9F, 1F, 0F, 2F, new CubeDeformation(0.025F))
             .texOffs(84, 22).addBox(-2F, -1.5F, -7.5F, 1F, 1F, 1F)
-            .texOffs(70, 22).addBox(0F, -0.5F, -9F, 1F, 0F, 2F)
+            .texOffs(70, 22).addBox(0F, -0.5F, -9F, 1F, 0F, 2F, new CubeDeformation(0.025F))
             .texOffs(84, 22).addBox(0F, -1.5F, -7.5F, 1F, 1F, 1F),
             PartPose.offset(0F, 23F, 0F));
         return LayerDefinition.create(mesh, 128, 128);

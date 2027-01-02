@@ -38,7 +38,7 @@ public class BichirModel extends HierarchicalModel<Guitarfish> {
             CubeListBuilder.create().texOffs(42, 0).addBox(-2.500F, -2.500F, -4.500F, 5.000F, 5.000F, 9.000F, new CubeDeformation(0.106F, -0.097F, 0.122F)),
             PartPose.offsetAndRotation(0.000F, -0.090F, 4.000F, 0.0000F, -0.0000F, 0.0000F));
         seg2.addOrReplaceChild("p3",
-            CubeListBuilder.create().texOffs(71, 0).addBox(-2.500F, -2.500F, -3.500F, 5.000F, 5.000F, 7.000F, new CubeDeformation(0.109F, -0.095F, 0.122F)),
+            CubeListBuilder.create().texOffs(71, 0).addBox(-2.500F, -2.500F, -3.500F, 5.000F, 5.000F, 7.000F, new CubeDeformation(0.134F, -0.070F, 0.147F)),
             PartPose.offsetAndRotation(0.000F, -0.090F, 3.000F, 0.0000F, -0.0000F, 0.0000F));
         seg3.addOrReplaceChild("p4",
             CubeListBuilder.create().texOffs(96, 0).addBox(-2.000F, -2.000F, -3.000F, 4.000F, 4.000F, 6.000F, new CubeDeformation(0.212F, 0.106F, 0.026F)),

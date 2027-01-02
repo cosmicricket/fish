@@ -37,7 +37,7 @@ public class WaterLightItem extends BlockItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.literal("Soft coloured light. Colour needs the Water Lights shader pack.")
+        lines.add(Component.literal("Soft invisible light for the inside of a tank.")
                 .withStyle(net.minecraft.ChatFormatting.GRAY));
     }
 }

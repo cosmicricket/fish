@@ -19,7 +19,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-// A coloured light with nothing to see, in water or in air. To soften it, one placed light puts four
+// A light with nothing to see, in water or in air. To soften it, one placed light puts four
 // weaker copies of itself a few blocks around, so there is no single bright spot.
 public class WaterLightBlock extends Block implements SimpleWaterloggedBlock {
     // the one you placed, or one of its copies
@@ -88,7 +88,7 @@ public class WaterLightBlock extends Block implements SimpleWaterloggedBlock {
         return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
-    // outlined only while a water light is in hand, like the game's own light block
+    // outlined only while a tank light is in hand, like the game's own light block
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return state.getValue(PART) == Part.CORE && context.isHoldingItem(asItem())

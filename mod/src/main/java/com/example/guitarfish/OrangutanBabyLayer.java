@@ -63,7 +63,7 @@ class OrangutanBabyLayer {
             CubeListBuilder.create().texOffs(82, 32).addBox(-4.500F, -4.500F, -0.500F, 9.000F, 9.000F, 1.000F, new CubeDeformation(-0.097F, 0.101F, 0.200F)),
             PartPose.offsetAndRotation(-0.000F, -4.400F, -5.500F, 0.0000F, -0.0000F, 0.0000F));
         head.addOrReplaceChild("p16",
-            CubeListBuilder.create().texOffs(103, 32).addBox(-4.500F, -0.500F, -0.500F, 9.000F, 1.000F, 1.000F, new CubeDeformation(-0.094F, 0.153F, 0.000F)),
+            CubeListBuilder.create().texOffs(103, 32).addBox(-4.500F, -0.500F, -0.500F, 9.000F, 1.000F, 1.000F, new CubeDeformation(-0.069F, 0.178F, 0.025F)),
             PartPose.offsetAndRotation(-0.000F, -8.650F, -6.100F, 0.0000F, -0.0000F, 0.0000F));
         head.addOrReplaceChild("p17",
             CubeListBuilder.create().texOffs(0, 52).addBox(-1.500F, -1.500F, -0.500F, 3.000F, 3.000F, 1.000F, new CubeDeformation(0.059F, -0.196F, -0.350F)),

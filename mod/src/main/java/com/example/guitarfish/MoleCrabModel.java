@@ -24,7 +24,7 @@ public class MoleCrabModel extends HierarchicalModel<MoleCrab> {
         PartDefinition root = mesh.getRoot();
         PartDefinition b0 = root.addOrReplaceChild("body", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-1.5F, -1F, -1.5F, 3F, 2F, 4F)
-            .texOffs(15, 0).addBox(-1.5F, -1F, -3.25F, 3F, 2F, 2F)
+            .texOffs(15, 0).addBox(-1.5F, -1F, -3.25F, 3F, 2F, 2F, new CubeDeformation(0.025F))
             .texOffs(26, 0).addBox(-0.5F, -0.75F, 2.5F, 1F, 1F, 1F),
             PartPose.offset(0F, 22.75F, 0F));
         PartDefinition b1 = b0.addOrReplaceChild("leg_r0", CubeListBuilder.create()

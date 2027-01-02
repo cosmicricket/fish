@@ -41,7 +41,7 @@ public class BigCodModel extends HierarchicalModel<Guitarfish> {
         tail1.addOrReplaceChild("d2", CubeListBuilder.create()
             .texOffs(100, 0).addBox(0F, -7.5F, 0F, 0F, 3F, 3F), PartPose.offset(0F, 0F, 0F));
         tail1.addOrReplaceChild("d3", CubeListBuilder.create()
-            .texOffs(106, 0).addBox(0F, -6F, 2.5F, 0F, 2F, 3F), PartPose.offset(0F, 0F, 0F));
+            .texOffs(106, 0).addBox(0F, -6F, 2.5F, 0F, 2F, 3F, new CubeDeformation(0.025F)), PartPose.offset(0F, 0F, 0F));
         tail1.addOrReplaceChild("a1", CubeListBuilder.create()
             .texOffs(112, 0).addBox(0F, -0.5F, 0F, 0F, 2F, 3F), PartPose.offset(0F, 0F, 0F));
         tail1.addOrReplaceChild("a2", CubeListBuilder.create()

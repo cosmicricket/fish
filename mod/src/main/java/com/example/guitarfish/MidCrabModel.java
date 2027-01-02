@@ -37,9 +37,9 @@ class MidCrabModel extends HierarchicalModel<MidCrab> {
                 PartPose.offset(0F, 23F, 0F));
         PartDefinition body = crustacean.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-3F, -2F, -2.08775F, 6F, 2F, 4F).texOffs(0, 6).addBox(1.75F, -1.25F, -2.58775F, 2F, 0F, 4F).mirror().texOffs(0, 6).addBox(-3.75F, -1.25F, -2.58775F, 2F, 0F, 4F).mirror(false).texOffs(0, 10).addBox(-2F, -2F, 1.91225F, 4F, 2F, 1F).texOffs(6, 13).addBox(0.25F, -2.25F, -2.1F, 1F, 1F, 0F).texOffs(8, 13).addBox(-1.25F, -2.25F, -2.1F, 1F, 1F, 0F),
                 PartPose.offset(0F, 0F, 0F));
-        PartDefinition left_claw = body.addOrReplaceChild("left_claw", CubeListBuilder.create().texOffs(12, 6).addBox(-2.92678F, -0.5F, -0.46967F, 3F, 1F, 1F).texOffs(0, 13).addBox(-3.42678F, -0.5F, -0.46967F, 2F, 1F, 1F),
+        PartDefinition left_claw = body.addOrReplaceChild("left_claw", CubeListBuilder.create().texOffs(12, 6).addBox(-2.92678F, -0.5F, -0.46967F, 3F, 1F, 1F, new CubeDeformation(0.025F)).texOffs(0, 13).addBox(-3.42678F, -0.5F, -0.46967F, 2F, 1F, 1F),
                 PartPose.offsetAndRotation(3.5F, -0.5F, -1.83775F, 0F * DEG, -45F * DEG, 0F * DEG));
-        PartDefinition right_claw = body.addOrReplaceChild("right_claw", CubeListBuilder.create().mirror().texOffs(12, 6).addBox(-0.07322F, -0.5F, -0.46967F, 3F, 1F, 1F).mirror(false).mirror().texOffs(0, 13).addBox(1.42678F, -0.5F, -0.46967F, 2F, 1F, 1F).mirror(false),
+        PartDefinition right_claw = body.addOrReplaceChild("right_claw", CubeListBuilder.create().mirror().texOffs(12, 6).addBox(-0.07322F, -0.5F, -0.46967F, 3F, 1F, 1F, new CubeDeformation(0.025F)).mirror(false).mirror().texOffs(0, 13).addBox(1.42678F, -0.5F, -0.46967F, 2F, 1F, 1F).mirror(false),
                 PartPose.offsetAndRotation(-3.5F, -0.5F, -1.83775F, 0F * DEG, 45F * DEG, 0F * DEG));
         PartDefinition left_leg_1 = body.addOrReplaceChild("left_leg_1", CubeListBuilder.create(),
                 PartPose.offsetAndRotation(2.75F, 0F, -1.08775F, 0F * DEG, 0F * DEG, -45F * DEG));
