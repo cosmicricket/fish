@@ -38,7 +38,7 @@ public class GuitarfishClient {
             if (level == null || pos == null) return -1;
             int colour = WaterColors.at(level, pos);
             return colour >= 0 ? WaterTints.sheet(colour) : net.minecraft.client.renderer.BiomeColors.getAverageWaterColor(level, pos);
-        }, TankBlocks.THIN_GLASS.get(), TankBlocks.FRAMED_GLASS.get(), TankBlocks.HALF_FRAMED_GLASS.get());
+        }, TankBlocks.THIN_GLASS.get());
     }
 
     @SubscribeEvent
@@ -58,8 +58,7 @@ public class GuitarfishClient {
                         ResourceLocation.fromNamespaceAndPath("guitarfish", id + "_light")), RenderType.cutout());
             }
             // cut out, not see-through blending: the clear middle is not drawn at all, so panes never stack up a tint
-            for (var glass : java.util.List.of(TankBlocks.THIN_GLASS, TankBlocks.HALF_THIN_GLASS, TankBlocks.FRAMED_GLASS,
-                    TankBlocks.HALF_FRAMED_GLASS, TankBlocks.GLASS_FLOOR, TankBlocks.VERTICAL_GLASS)) {
+            for (var glass : java.util.List.of(TankBlocks.THIN_GLASS, TankBlocks.HALF_THIN_GLASS, TankBlocks.GLASS_FLOOR)) {
                 ItemBlockRenderTypes.setRenderLayer(glass.get(), RenderType.cutout());
             }
         });
