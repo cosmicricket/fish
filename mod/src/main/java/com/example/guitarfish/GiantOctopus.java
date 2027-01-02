@@ -53,7 +53,7 @@ public class GiantOctopus extends WaterAnimal {
     protected void registerGoals() {
         goalSelector.addGoal(1, new PanicGoal(this, 1.5D));
         goalSelector.addGoal(2, new OctopusClingGoal(this));
-        goalSelector.addGoal(3, new RandomSwimmingGoal(this, 1.0D, 40));
+        goalSelector.addGoal(3, new RandomSwimmingGoal(this, 1.0D, 200));
     }
 
     @Override

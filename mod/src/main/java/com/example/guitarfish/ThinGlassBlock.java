@@ -57,7 +57,10 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
         BlockState state = old.is(this) ? old : defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,
                 context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
         BlockState above = context.getLevel().getBlockState(context.getClickedPos().above());
+        // the space next door already has glass on this boundary
+        if (Sides.doubled(context, side(context))) return null;
         state = state.setValue(SIDES.get(side(context)), true);
+        if (turns()) state = Sides.corner(state, context.getLevel(), context.getClickedPos());
         state = state.setValue(RIM, rim(state, above));
         return edges(state, context.getLevel(), context.getClickedPos());
     }
@@ -105,7 +108,7 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
     static void soak(BlockState state, ServerLevel level, BlockPos pos) {
         if (state.getValue(BlockStateProperties.WATERLOGGED)) return;
         for (Direction d : Direction.values()) {
-            if (d != Direction.UP && !state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)) && level.getBlockState(pos.relative(d)).isAir()) {
+            if (d != Direction.UP && !state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)) && open(level, pos.relative(d))) {
                 return;
             }
         }
@@ -122,6 +125,11 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
             level.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, true), 3);
             return;
         }
+    }
+
+    // air, grass, a torch: nothing there that would hold water in
+    private static boolean open(ServerLevel level, BlockPos pos) {
+        return level.getFluidState(pos).isEmpty() && level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
     }
 
     // the top edge shows unless every wall here carries straight on upward
@@ -199,6 +207,8 @@ public class ThinGlassBlock extends HalfTransparentBlock implements SimpleWaterl
     protected BlockState updateShape(BlockState state, Direction side, BlockState next, LevelAccessor level,
             BlockPos pos, BlockPos nextPos) {
         if (holdsWater()) level.scheduleTick(pos, this, 2);
+        // where two runs of glass meet, the corner closes itself
+        if (turns()) state = Sides.corner(state, level, pos);
         if (side == Direction.UP) state = state.setValue(RIM, rim(state, next));
         return edges(state, level, pos);
     }

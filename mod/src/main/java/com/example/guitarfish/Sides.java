@@ -54,7 +54,11 @@ class Sides {
 
     // is there already glass on the far face of this same boundary, in the space next door
     static boolean doubled(BlockPlaceContext context, Direction side) {
-        BlockState next = context.getLevel().getBlockState(context.getClickedPos().relative(side));
+        return doubled(context.getLevel(), context.getClickedPos(), side);
+    }
+
+    static boolean doubled(BlockGetter level, BlockPos pos, Direction side) {
+        BlockState next = level.getBlockState(pos.relative(side));
         Direction back = side.getOpposite();
         if (next.getBlock() instanceof ThinGlassBlock) return next.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(back));
         if (next.getBlock() instanceof FramedGlassBlock) {
@@ -85,7 +89,7 @@ class Sides {
             BlockState behind = level.getBlockState(pos.relative(wall.getOpposite()));
             for (Direction turn : new Direction[] { wall.getClockWise(), wall.getCounterClockWise() }) {
                 // the other run arrives from behind, and this one does not carry on past the turn
-                if (walled(behind, turn) && !walled(level.getBlockState(pos.relative(turn)), wall)) {
+                if (walled(behind, turn) && !walled(level.getBlockState(pos.relative(turn)), wall) && !doubled(level, pos, turn)) {
                     state = state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(turn), true);
                 }
             }

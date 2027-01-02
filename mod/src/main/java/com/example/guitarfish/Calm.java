@@ -16,7 +16,13 @@ public class Calm {
             "blowfish", "hatchetfish" };
 
     // how much of each step this kind actually covers
+    private static final java.util.Map<net.minecraft.world.entity.EntityType<?>, Double> PACES = new java.util.concurrent.ConcurrentHashMap<>();
+
     public static double pace(Entity entity) {
+        return PACES.computeIfAbsent(entity.getType(), type -> work(entity));
+    }
+
+    private static double work(Entity entity) {
         String name = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath();
         // the reef fish go at the pace of the Hybrid Aquatic fish they are built on
         if (entity instanceof ReefFish) return "parrotfish".equals(ReefFish.body(name)) ? 0.75D : 0.60D;
@@ -42,7 +48,13 @@ public class Calm {
         return new net.minecraft.world.phys.Vec3(step.x * keep, Math.min(step.y, 0.02D), step.z * keep);
     }
 
+    private static final java.util.Map<net.minecraft.world.entity.EntityType<?>, Boolean> SLOWS = new java.util.concurrent.ConcurrentHashMap<>();
+
     public static boolean slows(Entity entity) {
+        return SLOWS.computeIfAbsent(entity.getType(), type -> check(entity));
+    }
+
+    private static boolean check(Entity entity) {
         if (entity instanceof ReefFish) return true;
         String mod = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getNamespace();
         if (!mod.equals("tide") && !mod.equals("hybrid_aquatic")) return false;

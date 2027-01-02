@@ -110,13 +110,19 @@ public class ReefFish extends Swimmer {
         goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Player.class, p -> p.isInWater(), 16.0F, 1.5D, 1.5D,
                 EntitySelector.NO_CREATIVE_OR_SPECTATOR::test));
         if ("stonefish".equals(kind)) goalSelector.addGoal(0, new Sit(this));
-        else if (!"squirrelfish".equals(kind) && !"tetra".equals(kind) && !"pupfish".equals(kind)) if ("stonefish".equals(kind)) goalSelector.addGoal(0, new Sit(this));
-        else if (!"squirrelfish".equals(kind) && !"tetra".equals(kind) && !"seabass".equals(kind) && !"rockfish".equals(kind) && !"needlefish".equals(kind)) goalSelector.addGoal(3, new Graze(this));
-        goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1.0D, 10));
+        else if (!"squirrelfish".equals(kind) && !"tetra".equals(kind) && !"pupfish".equals(kind) && !"seabass".equals(kind)
+                && !"rockfish".equals(kind) && !"needlefish".equals(kind)) goalSelector.addGoal(3, new Graze(this));
+        goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1.0D, "stonefish".equals(kind) ? 240 : 10));
         if (school) {
             goalSelector.addGoal(3, new StayInWater(this));
             goalSelector.addGoal(5, new Boids(this));
         }
+    }
+
+    boolean schools() {
+        String kind = body();
+        return "surgeonfish".equals(kind) || "squirrelfish".equals(kind) || "tetra".equals(kind)
+                || "pupfish".equals(kind) || "needlefish".equals(kind);
     }
 
     @Override
@@ -132,8 +138,11 @@ public class ReefFish extends Swimmer {
 
     @Override
     public void aiStep() {
+        boolean perches = "blenny".equals(body());
+        // only a fish that has touched down flops, so these forget they touched
+        if (perches && !isInWater()) verticalCollision = false;
         super.aiStep();
-        if (isEffectiveAi() && isInWater() && "blenny".equals(body())) hop();
+        if (perches && isEffectiveAi()) hop();
         rollBefore = roll;
         if (!isNoAi()) {
             float target = -Mth.clamp((getYRot() - yRotO) * 0.1F, -0.45F, 0.45F);
@@ -141,70 +150,118 @@ public class ReefFish extends Swimmer {
         }
     }
 
-    // Gobies, blennies and gunnels sit on the bed and move in short forward hops from one bit of cover
-    // to the next, never striking out into open water
-    private int hopping, hopLength, pausing = 20, hopsLeft;
+    // Gobies, blennies and gunnels sit on a perch for a long while, then make one neat hop to another
+    // with open space over it, in the water or up onto the rocks above it
+    private Vec3 from, to;
+    private int arc, arcTicks, pausing = 40, startledAt = -200;
 
     private void hop() {
-        var random = getRandom();
-        if (hopping > 0) {
-            hopping--;
-            if (horizontalCollision) hopping = 0;
-            float r = getYRot() * Mth.DEG_TO_RAD;
-            double rise = hopping > hopLength / 2 ? 0.035D : -0.03D;
-            setDeltaMovement(-Mth.sin(r) * 0.08D, rise, Mth.cos(r) * 0.08D);
+        if (to != null) {
+            arc++;
+            double t = arc / (double) arcTicks;
+            double lift = Math.max(0.0D, to.y - from.y) + 0.25D;
+            Vec3 at = from.lerp(to, t).add(0.0D, lift * 4.0D * t * (1.0D - t), 0.0D);
+            if (!level().noCollision(this, getBoundingBox().move(at.subtract(position())).deflate(1.0E-4D))) {
+                endHop();
+                return;
+            }
+            setPos(at.x, at.y, at.z);
+            setDeltaMovement(Vec3.ZERO);
+            if (arc >= arcTicks) endHop();
             return;
         }
+        if (isNoGravity()) setNoGravity(false);
         Vec3 v = getDeltaMovement();
-        setDeltaMovement(v.x * 0.5D, -0.03D, v.z * 0.5D);
-        Player near = level().getNearestPlayer(this, 2.5D);
-        boolean startled = near != null && near.isInWater() && !near.isCreative() && !near.isSpectator();
-        if (pausing > 0 && !(startled && pausing > 5)) {
+        if (isInWater()) setDeltaMovement(v.x * 0.5D, -0.03D, v.z * 0.5D);
+        else setDeltaMovement(v.x * 0.5D, v.y, v.z * 0.5D);
+        Player near = level().getNearestPlayer(this, 2.0D);
+        if (near != null && near.isInWater() && !near.isCreative() && !near.isSpectator()
+                && tickCount - startledAt > 200 && pausing > 10) {
+            startledAt = tickCount;
+            pausing = 10;
+        }
+        if (pausing > 0) {
             pausing--;
             return;
         }
-        float way = hopWay();
-        if (Float.isNaN(way)) {
-            pausing = 20;
+        Vec3 spot = perch();
+        if (spot == null) {
+            pausing = 60;
             return;
         }
+        from = position();
+        to = spot;
+        arc = 0;
+        arcTicks = 7 + (int) (from.distanceTo(to) * 4.0D);
+        float way = (float) (Mth.atan2(to.z - from.z, to.x - from.x) * Mth.RAD_TO_DEG) - 90.0F;
         setYRot(way);
         yBodyRot = way;
         yHeadRot = way;
-        hopLength = 5 + random.nextInt(5);
-        hopping = hopLength;
-        if (hopsLeft > 0) {
-            hopsLeft--;
-            pausing = 3 + random.nextInt(6);
-        } else {
-            hopsLeft = random.nextInt(3);
-            pausing = 30 + random.nextInt(100);
-        }
+        setNoGravity(true);
     }
 
-    // a hop that lands beside cover if there is one, otherwise one toward the nearest cover
-    private float hopWay() {
+    private void endHop() {
+        to = null;
+        setNoGravity(false);
+        setDeltaMovement(Vec3.ZERO);
+        // ten to thirty seconds on the perch
+        pausing = 200 + getRandom().nextInt(400);
+    }
+
+    // a solid top close by, clear above, never more than a block up, and never far from the water
+    private Vec3 perch() {
         var random = getRandom();
-        float start = random.nextFloat() * 360.0F, any = Float.NaN;
-        for (int i = 0; i < 12; i++) {
-            float way = start + i * 30.0F;
-            double dx = -Mth.sin(way * Mth.DEG_TO_RAD), dz = Mth.cos(way * Mth.DEG_TO_RAD);
-            BlockPos land = BlockPos.containing(getX() + dx * 0.7D, getY() + 0.1D, getZ() + dz * 0.7D);
-            if (!level().getFluidState(land).is(FluidTags.WATER)) continue;
-            if (besideCover(land)) return way;
-            any = way;
+        Vec3 best = null;
+        double score = -1.0D;
+        for (int i = 0; i < 24; i++) {
+            double x = getX() + random.nextDouble() * 4.0D - 2.0D, z = getZ() + random.nextDouble() * 4.0D - 2.0D;
+            if ((x - getX()) * (x - getX()) + (z - getZ()) * (z - getZ()) < 0.16D) continue;
+            BlockPos cell = BlockPos.containing(x, getY() + 0.1D + random.nextInt(3) - 1, z);
+            for (BlockPos at : new BlockPos[] { cell, cell.below() }) {
+                var state = level().getBlockState(at);
+                var shape = state.getCollisionShape(level(), at);
+                if (shape.isEmpty() || state.is(net.minecraft.world.level.block.Blocks.BARRIER)) continue;
+                double top = at.getY() + shape.max(net.minecraft.core.Direction.Axis.Y);
+                if (top > getY() + 1.05D || top < getY() - 2.0D) continue;
+                Vec3 spot = new Vec3(x, top, z);
+                var box = getDimensions(getPose()).makeBoundingBox(spot);
+                // open water or air above, not a crack or an overhang
+                if (!level().noCollision(this, box.expandTowards(0.0D, 0.8D, 0.0D))) continue;
+                if (!arcClear(spot) || !nearWater(BlockPos.containing(spot))) continue;
+                double s = random.nextDouble() + (besideCover(BlockPos.containing(spot)) ? 0.6D : 0.0D)
+                        + (level().getFluidState(BlockPos.containing(spot)).is(FluidTags.WATER) ? 0.5D : 0.0D);
+                if (s > score) {
+                    score = s;
+                    best = spot;
+                }
+                break;
+            }
         }
-        double best = Double.MAX_VALUE;
-        float toward = Float.NaN;
-        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
-        for (int i = 0; i < 64; i++) {
-            at.setWithOffset(blockPosition(), random.nextInt(17) - 8, random.nextInt(4) - 2, random.nextInt(17) - 8);
-            double dx = at.getX() + 0.5D - getX(), dz = at.getZ() + 0.5D - getZ(), far = dx * dx + dz * dz;
-            if (far >= best || !level().getFluidState(at).is(FluidTags.WATER) || !besideCover(at)) continue;
-            best = far;
-            toward = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+        return best;
+    }
+
+    private boolean arcClear(Vec3 spot) {
+        Vec3 start = position();
+        double lift = Math.max(0.0D, spot.y - start.y) + 0.25D;
+        for (int i = 1; i <= 10; i++) {
+            double t = i / 10.0D;
+            Vec3 at = start.lerp(spot, t).add(0.0D, lift * 4.0D * t * (1.0D - t), 0.0D);
+            if (!level().noCollision(this, getBoundingBox().move(at.subtract(start)).deflate(0.02D))) return false;
         }
-        return Float.isNaN(toward) ? any : toward;
+        return true;
+    }
+
+    private boolean nearWater(BlockPos spot) {
+        for (BlockPos at : BlockPos.betweenClosed(spot.offset(-3, -2, -3), spot.offset(3, 0, 3))) {
+            if (level().getFluidState(at).is(FluidTags.WATER)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    protected void handleAirSupply(int airSupply) {
+        if ("blenny".equals(body())) setAirSupply(getMaxAirSupply());
+        else super.handleAirSupply(airSupply);
     }
 
     // a rock, plant or block standing off the bed right next to this spot; tank glass does not count
@@ -225,6 +282,7 @@ public class ReefFish extends Swimmer {
 
     @Override
     public void travel(Vec3 input) {
+        if (to != null) return;
         if (isEffectiveAi() && isInWater() && !"corydora".equals(body())) {
             moveRelative(getSpeed(), input);
             move(MoverType.SELF, getDeltaMovement());
@@ -263,8 +321,7 @@ public class ReefFish extends Swimmer {
             if (fish.isGrazing() || !fish.isUnderWater()) return false;
             if (--wait <= 0) {
                 wait = adjustedTickDelay(40);
-                near = fish.level().getEntitiesOfClass(ReefFish.class, fish.getBoundingBox().inflate(4.0D),
-                        o -> o != fish && o.getType() == fish.getType());
+                near = ShoalSaver.nearest(fish, ReefFish.class);
             } else {
                 near.removeIf(o -> !o.isAlive());
             }
@@ -355,7 +412,7 @@ public class ReefFish extends Swimmer {
         Sit(ReefFish fish) {
             this.fish = fish;
             setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
-            this.next = 600 + fish.getRandom().nextInt(15) * 20;
+            this.next = 100 + fish.getRandom().nextInt(15) * 20;
         }
 
         @Override
@@ -369,8 +426,8 @@ public class ReefFish extends Swimmer {
 
         @Override
         public void start() {
-            left = 100 + fish.getRandom().nextInt(10) * 30;
-            next = fish.tickCount + 600 + fish.getRandom().nextInt(15) * 20;
+            left = 500 + fish.getRandom().nextInt(10) * 80;
+            next = fish.tickCount + left + 100 + fish.getRandom().nextInt(15) * 20;
             fish.entityData.set(GRAZING, true);
         }
 

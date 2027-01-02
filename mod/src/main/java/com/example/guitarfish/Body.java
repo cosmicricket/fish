@@ -98,9 +98,9 @@ class Body {
             case "sea_trout" -> new float[] { 0.66F, 0.84F, 0.17F };
             case "brycon_hilarii" -> new float[] { 0.50F, 0.63F, 0.13F };
             case "golden_dorado" -> new float[] { 0.62F, 0.79F, 0.16F };
-            case "atlantic_cod" -> new float[] { 1.24F, 1.24F, 0.34F };
-            case "haddock" -> new float[] { 0.80F, 0.80F, 0.22F };
-            case "pollock" -> new float[] { 0.88F, 0.88F, 0.22F };
+            case "atlantic_cod" -> new float[] { 1.03F, 1.03F, 0.28F };
+            case "haddock" -> new float[] { 0.58F, 0.58F, 0.16F };
+            case "pollock" -> new float[] { 0.66F, 0.66F, 0.17F };
             case "emperor_angelfish" -> new float[] { 0.38F, 0.50F, 0.15F };
             case "copperband_butterflyfish" -> new float[] { 0.27F, 0.32F, 0.09F };
             case "foxface_rabbitfish" -> new float[] { 0.45F, 0.48F, 0.09F };
@@ -109,9 +109,9 @@ class Body {
             case "blue_green_chromis" -> new float[] { 0.21F, 0.27F, 0.06F };
             case "blue_chromis" -> new float[] { 0.21F, 0.27F, 0.06F };
             case "pink_anthias" -> new float[] { 0.22F, 0.29F, 0.06F };
-            case "cabezon" -> new float[] { 0.43F, 0.61F, 0.66F };
+            case "cabezon" -> new float[] { 0.33F, 0.47F, 0.51F };
             case "flying_gurnard" -> new float[] { 0.45F, 0.70F, 0.90F };
-            case "tidepool_sculpin" -> new float[] { 0.20F, 0.28F, 0.26F };
+            case "tidepool_sculpin" -> new float[] { 0.27F, 0.37F, 0.35F };
             case "banggai_cardinalfish" -> new float[] { 0.19F, 0.31F, 0.06F };
             case "firefish" -> new float[] { 0.19F, 0.31F, 0.06F };
             case "royal_gramma" -> new float[] { 0.24F, 0.36F, 0.11F };
@@ -144,8 +144,8 @@ class Body {
             case "black_perch" -> new float[] { 0.36F, 0.40F, 0.10F };
             case "opaleye" -> new float[] { 0.43F, 0.49F, 0.11F };
             case "senorita" -> new float[] { 0.36F, 0.39F, 0.09F };
-            case "lingcod" -> new float[] { 1.01F, 1.07F, 0.24F };
-            case "blue_lingcod" -> new float[] { 1.01F, 1.07F, 0.24F };
+            case "lingcod" -> new float[] { 0.74F, 0.79F, 0.18F };
+            case "blue_lingcod" -> new float[] { 0.74F, 0.79F, 0.18F };
             case "cleaner_wrasse" -> new float[] { 0.27F, 0.29F, 0.07F };
             case "lamprey" -> new float[] { 0.56F, 0.62F, 0.12F };
             case "garibaldi" -> new float[] { 0.23F, 0.21F, 0.10F };

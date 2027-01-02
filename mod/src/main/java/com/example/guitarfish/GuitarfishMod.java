@@ -184,7 +184,7 @@ public class GuitarfishMod {
         () -> new DeferredSpawnEggItem(BICHIR, 0x7A8052, 0xE2DAAA, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> CHITON = ENTITIES.register("chiton",
-        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.35F, 0.2F).build("chiton"));
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.55F, 0.2F).build("chiton"));
     static final DeferredItem<DeferredSpawnEggItem> CHITON_EGG = ITEMS.register("chiton_spawn_egg",
         () -> new DeferredSpawnEggItem(CHITON, 0x66745A, 0xB0A078, new Item.Properties()));
 
@@ -311,42 +311,42 @@ public class GuitarfishMod {
         () -> new DeferredSpawnEggItem(GILA_MONSTER, 0x26201F, 0xE08064, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> GREEN_ABALONE = ENTITIES.register("green_abalone",
-        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.45F, 0.2F).build("green_abalone"));
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.7F, 0.22F).build("green_abalone"));
     static final DeferredItem<DeferredSpawnEggItem> GREEN_ABALONE_EGG = ITEMS.register("green_abalone_spawn_egg",
         () -> new DeferredSpawnEggItem(GREEN_ABALONE, 0x6B7762, 0xAAB4B0, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> CHECKERED_PERIWINKLE = ENTITIES.register("checkered_periwinkle",
-        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.3F, 0.2F).build("checkered_periwinkle"));
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.3F).build("checkered_periwinkle"));
     static final DeferredItem<DeferredSpawnEggItem> CHECKERED_PERIWINKLE_EGG = ITEMS.register("checkered_periwinkle_spawn_egg",
         () -> new DeferredSpawnEggItem(CHECKERED_PERIWINKLE, 0x4C443C, 0xD8D0C0, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> PURPLE_OLIVE_SNAIL = ENTITIES.register("purple_olive_snail",
-        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.3F, 0.2F).build("purple_olive_snail"));
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.25F).build("purple_olive_snail"));
     static final DeferredItem<DeferredSpawnEggItem> PURPLE_OLIVE_SNAIL_EGG = ITEMS.register("purple_olive_snail_spawn_egg",
         () -> new DeferredSpawnEggItem(PURPLE_OLIVE_SNAIL, 0x6C5878, 0xC8B4A4, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> MOSSY_CHITON = ENTITIES.register("mossy_chiton",
-        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.2F).build("mossy_chiton"));
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.45F, 0.2F).build("mossy_chiton"));
     static final DeferredItem<DeferredSpawnEggItem> MOSSY_CHITON_EGG = ITEMS.register("mossy_chiton_spawn_egg",
         () -> new DeferredSpawnEggItem(MOSSY_CHITON, 0x786848, 0x485034, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> BLACK_CHITON = ENTITIES.register("black_chiton",
-        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.2F).build("black_chiton"));
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.45F, 0.2F).build("black_chiton"));
     static final DeferredItem<DeferredSpawnEggItem> BLACK_CHITON_EGG = ITEMS.register("black_chiton_spawn_egg",
         () -> new DeferredSpawnEggItem(BLACK_CHITON, 0x3A3636, 0x80807C, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> PURPLE_CHITON = ENTITIES.register("purple_chiton",
-        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.2F).build("purple_chiton"));
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.45F, 0.2F).build("purple_chiton"));
     static final DeferredItem<DeferredSpawnEggItem> PURPLE_CHITON_EGG = ITEMS.register("purple_chiton_spawn_egg",
         () -> new DeferredSpawnEggItem(PURPLE_CHITON, 0x80766E, 0x5C4456, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> BLUE_CHITON = ENTITIES.register("blue_chiton",
-        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.2F).build("blue_chiton"));
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.45F, 0.2F).build("blue_chiton"));
     static final DeferredItem<DeferredSpawnEggItem> BLUE_CHITON_EGG = ITEMS.register("blue_chiton_spawn_egg",
         () -> new DeferredSpawnEggItem(BLUE_CHITON, 0x706E6C, 0x3A4C62, new Item.Properties()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Chiton>> GREEN_CHITON = ENTITIES.register("green_chiton",
-        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.4F, 0.2F).build("green_chiton"));
+        () -> EntityType.Builder.of(Chiton::new, MobCategory.WATER_AMBIENT).sized(0.45F, 0.2F).build("green_chiton"));
     static final DeferredItem<DeferredSpawnEggItem> GREEN_CHITON_EGG = ITEMS.register("green_chiton_spawn_egg",
         () -> new DeferredSpawnEggItem(GREEN_CHITON, 0x7A6040, 0x405638, new Item.Properties()));
 

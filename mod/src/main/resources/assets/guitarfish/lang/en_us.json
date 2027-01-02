@@ -481,5 +481,11 @@
  "entity.guitarfish.blue_lingcod": "Blue Lingcod",
  "item.guitarfish.blue_lingcod_spawn_egg": "Blue Lingcod Spawn Egg",
  "entity.guitarfish.cleaner_wrasse": "Cleaner Wrasse",
- "item.guitarfish.cleaner_wrasse_spawn_egg": "Cleaner Wrasse Spawn Egg"
+ "item.guitarfish.cleaner_wrasse_spawn_egg": "Cleaner Wrasse Spawn Egg",
+ "entity.guitarfish.common_octopus": "Common Octopus",
+ "item.guitarfish.common_octopus_spawn_egg": "Common Octopus Spawn Egg",
+ "entity.guitarfish.blue_ringed_octopus": "Blue-ringed Octopus",
+ "item.guitarfish.blue_ringed_octopus_spawn_egg": "Blue-ringed Octopus Spawn Egg",
+ "entity.guitarfish.caribbean_reef_octopus": "Caribbean Reef Octopus",
+ "item.guitarfish.caribbean_reef_octopus_spawn_egg": "Caribbean Reef Octopus Spawn Egg"
 }

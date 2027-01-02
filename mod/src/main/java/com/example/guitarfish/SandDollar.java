@@ -8,5 +8,8 @@ public class SandDollar extends Chiton {
     public SandDollar(EntityType<? extends SandDollar> type, Level level) { super(type, level); }
 
     @Override
-    protected int creepChance() { return 80; }
+    protected int creepChance() { return 1500; }
+
+    @Override
+    protected boolean climbs() { return false; }
 }

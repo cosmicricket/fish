@@ -35,6 +35,13 @@ public class NudibranchClient {
             skin = ResourceLocation.fromNamespaceAndPath("guitarfish", "textures/entity/" + id + ".png");
         }
 
+        // single-sided faces, so the two halves of a flat fin never fight each other
+        @Override
+        protected net.minecraft.client.renderer.RenderType getRenderType(Nudibranch e, boolean visible, boolean translucent, boolean glowing) {
+            if (visible && !translucent) return net.minecraft.client.renderer.RenderType.entityCutout(getTextureLocation(e));
+            return super.getRenderType(e, visible, translucent, glowing);
+        }
+
         @Override
         public ResourceLocation getTextureLocation(Nudibranch animal) { return skin; }
 

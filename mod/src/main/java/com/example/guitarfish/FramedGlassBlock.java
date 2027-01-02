@@ -55,8 +55,9 @@ public class FramedGlassBlock extends HalfTransparentBlock implements SimpleWate
         BlockState old = context.getLevel().getBlockState(pos);
         BlockState state = old.is(this) ? old : defaultBlockState().setValue(BlockStateProperties.WATERLOGGED,
                 context.getLevel().getFluidState(pos).getType() == Fluids.WATER);
+        if (Sides.doubled(context, side(context))) return null;
         state = state.setValue(SIDES.get(side(context)), true);
-        return joined(state, context.getLevel(), pos);
+        return joined(Sides.corner(state, context.getLevel(), pos), context.getLevel(), pos);
     }
 
     // joined to the glass above or below only where a wall really runs into it
@@ -132,7 +133,7 @@ public class FramedGlassBlock extends HalfTransparentBlock implements SimpleWate
             BlockPos pos, BlockPos nextPos) {
         if (!half) level.scheduleTick(pos, this, 2);
         if (side.getAxis() == Direction.Axis.Y) return state.setValue(SIDES.get(side), next.is(this) && Sides.shares(state, next));
-        return state;
+        return Sides.corner(state, level, pos);
     }
 
     @Override

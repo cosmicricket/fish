@@ -109,6 +109,7 @@ class GlassBuilder extends ToolItem {
         BlockState was = level.getBlockState(pos);
         if (!was.is(block) && !was.canBeReplaced()) return null;
         BlockState state = was.is(block) ? was : block.defaultBlockState();
+        if (side != null && Sides.doubled(level, pos, side)) return null;
         if (side != null) state = state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side), true);
         if (!(block instanceof HalfThinGlassBlock) && was.getFluidState().getType() == Fluids.WATER) {
             state = state.setValue(BlockStateProperties.WATERLOGGED, true);

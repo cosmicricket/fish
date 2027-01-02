@@ -159,6 +159,7 @@ public class GuitarfishClient {
         e.registerLayerDefinition(layer("gila_monster"), GilaMonsterLayer::create);
         e.registerLayerDefinition(layer("tide_snail"), TideSnailModel::createLayer);
         e.registerLayerDefinition(layer("green_abalone"), GreenAbaloneModel::createLayer);
+        e.registerLayerDefinition(layer("periwinkle"), PeriwinkleModel::createLayer);
         e.registerLayerDefinition(layer("mossy_chiton"), MossyChitonLayer::create);
         e.registerLayerDefinition(layer("black_chiton"), BlackChitonLayer::create);
         e.registerLayerDefinition(layer("purple_chiton"), PurpleChitonLayer::create);
@@ -272,7 +273,7 @@ public class GuitarfishClient {
         e.registerEntityRenderer(GuitarfishMod.GREEN_ABALONE.get(),
             c -> new FishRenderer<>(c, new GreenAbaloneModel(c.bakeLayer(layer("green_abalone"))), 0.18F, "green_abalone"));
         e.registerEntityRenderer(GuitarfishMod.CHECKERED_PERIWINKLE.get(),
-            c -> new FishRenderer<>(c, new TideSnailModel(c.bakeLayer(layer("tide_snail"))), 0.08F, "checkered_periwinkle"));
+            c -> new FishRenderer<>(c, new PeriwinkleModel(c.bakeLayer(layer("periwinkle"))), 0.08F, "checkered_periwinkle"));
         e.registerEntityRenderer(GuitarfishMod.PURPLE_OLIVE_SNAIL.get(),
             c -> new FishRenderer<>(c, new TideSnailModel(c.bakeLayer(layer("tide_snail"))), 0.08F, "purple_olive_snail"));
         e.registerEntityRenderer(GuitarfishMod.MOSSY_CHITON.get(),
@@ -357,7 +358,14 @@ public class GuitarfishClient {
             if (name.endsWith("siphonophore") || name.equals("pyrosome")) {
                 ResourceLocation glow = ResourceLocation.fromNamespaceAndPath(GuitarfishMod.ID, "textures/entity/" + name + "_glow.png");
                 addLayer(new EyesLayer<T, M>(this) {
-                    @Override
+                    // single-sided faces, so the two halves of a flat fin never fight each other
+        @Override
+        protected net.minecraft.client.renderer.RenderType getRenderType(T e, boolean visible, boolean translucent, boolean glowing) {
+            if (visible && !translucent && !(e instanceof Drifter)) return net.minecraft.client.renderer.RenderType.entityCutout(getTextureLocation(e));
+            return super.getRenderType(e, visible, translucent, glowing);
+        }
+
+        @Override
                     public RenderType renderType() { return RenderType.eyes(glow); }
                 });
             }
@@ -373,7 +381,9 @@ public class GuitarfishClient {
             if (e instanceof SevengillShark) pose.scale(1.081F, 1.081F, 1.081F);
             if (e instanceof Bichir) pose.scale(0.42F, 0.42F, 0.42F);
             if (e instanceof Penguin) pose.scale(1.215F, 1.215F, 1.215F);
-            if (e.getType() == GuitarfishMod.GREEN_ABALONE.get() || e.getType() == GuitarfishMod.MOSSY_CHITON.get() || e.getType() == GuitarfishMod.BLACK_CHITON.get() || e.getType() == GuitarfishMod.PURPLE_CHITON.get() || e.getType() == GuitarfishMod.BLUE_CHITON.get() || e.getType() == GuitarfishMod.GREEN_CHITON.get()) pose.scale(0.5F, 0.5F, 0.5F);
+            if (e.getType() == GuitarfishMod.GREEN_ABALONE.get()) pose.scale(0.65F, 0.65F, 0.65F);
+            else if (e.getType() == GuitarfishMod.MOSSY_CHITON.get() || e.getType() == GuitarfishMod.BLACK_CHITON.get() || e.getType() == GuitarfishMod.PURPLE_CHITON.get() || e.getType() == GuitarfishMod.BLUE_CHITON.get() || e.getType() == GuitarfishMod.GREEN_CHITON.get()) pose.scale(0.5F, 0.5F, 0.5F);
+            else if (e.getType() == GuitarfishMod.CHECKERED_PERIWINKLE.get() || e.getType() == GuitarfishMod.PURPLE_OLIVE_SNAIL.get()) pose.scale(0.4F, 0.4F, 0.4F);
             else if (e instanceof Chiton && !(e instanceof SunflowerStar) && !(e instanceof SandDollar)) pose.scale(0.3F, 0.3F, 0.3F);
             if (e.getType() == GuitarfishMod.ORANGUTAN_MALE.get()) pose.scale(0.65F, 0.65F, 0.65F);
             if (e.getType() == GuitarfishMod.ORANGUTAN_FEMALE.get()) pose.scale(0.55F, 0.55F, 0.55F);
@@ -419,13 +429,31 @@ public class GuitarfishClient {
             if (e instanceof Pipefish) pose.scale(0.42F, 0.42F, 0.42F);
         }
 
+        // belly against whatever face it holds, nose the way it is heading
+        private static void lieOn(Chiton e, PoseStack pose, float bob, float scale) {
+            net.minecraft.core.Direction face = e.face(), head = e.heading();
+            if (head.getAxis() == face.getAxis()) head = face.getAxis().isVertical() ? net.minecraft.core.Direction.SOUTH : net.minecraft.core.Direction.UP;
+            org.joml.Vector3f up = face.getOpposite().step(), ahead = head.step();
+            org.joml.Vector3f side = new org.joml.Vector3f(ahead).cross(up);
+            org.joml.Quaternionf turn = new org.joml.Matrix3f(side, up, new org.joml.Vector3f(ahead).negate())
+                    .getNormalizedRotation(new org.joml.Quaternionf());
+            float half = face.getAxis().isVertical() ? e.getBbHeight() / 2.0F : e.getBbWidth() / 2.0F;
+            org.joml.Vector3f shift = face.step().mul(half).add(0.0F, e.getBbHeight() / 2.0F, 0.0F).div(scale);
+            float t = e.shownAt < 0.0F ? 1.0F : net.minecraft.util.Mth.clamp((bob - e.shownAt) * 0.15F, 0.0F, 1.0F);
+            e.shownAt = bob;
+            e.shownTurn.slerp(turn, t);
+            e.shownShift.lerp(shift, t);
+            pose.translate(e.shownShift.x, e.shownShift.y, e.shownShift.z);
+            pose.mulPose(e.shownTurn);
+        }
+
         @Override
         protected void setupRotations(T e, PoseStack pose, float bob, float yaw, float partial, float scale) {
-            super.setupRotations(e, pose, bob, yaw, partial, scale);
-            if (e instanceof Chiton chiton && chiton.isClinging()) {
-                pose.translate(0.0F, 0.25F, -0.17F);
-                pose.mulPose(Axis.XP.rotationDegrees(90F));
+            if (e instanceof Chiton chiton && e.deathTime == 0) {
+                lieOn(chiton, pose, bob, scale);
+                return;
             }
+            super.setupRotations(e, pose, bob, yaw, partial, scale);
             if (!e.isInWater() && e.getClass() != Chiton.class && !(e instanceof ZooAnimal) && !(e instanceof EpauletteShark)) pose.mulPose(Axis.ZP.rotationDegrees(4F * (float) Math.sin(bob * 0.2F)));
         }
     }

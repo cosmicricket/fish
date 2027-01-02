@@ -24,6 +24,25 @@ public class TankFill {
     private static final WeakHashMap<Level, Long2LongOpenHashMap> SEEN = new WeakHashMap<>();
     private static boolean busy;
 
+    private record Pouring(BlockPos pos, long time) {}
+
+    private static final WeakHashMap<Level, List<Pouring>> POURS = new WeakHashMap<>();
+
+    static void pour(Level level, BlockPos pos) {
+        if (!level.isClientSide) POURS.computeIfAbsent(level, l -> new ArrayList<>()).add(new Pouring(pos.immutable(), level.getGameTime()));
+    }
+
+    // was water just poured near here; breaking or placing blocks next to water never counts
+    public static boolean poured(Level level, BlockPos pos) {
+        List<Pouring> list = POURS.get(level);
+        if (list == null) return false;
+        list.removeIf(p -> level.getGameTime() - p.time() > 100);
+        for (Pouring p : list) {
+            if (p.pos().distManhattan(pos) <= 10) return true;
+        }
+        return false;
+    }
+
     public static void fill(Level level, BlockPos start) {
         if (level.isClientSide || busy) return;
         long now = level.getGameTime();

@@ -30,12 +30,16 @@ public class Nudibranch extends WaterAnimal {
                 .add(Attributes.FOLLOW_RANGE, 2.0D);
     }
 
+    // it walks; it never jumps up a block
+    @Override
+    public void setJumping(boolean jumping) { super.setJumping(false); }
+
     @Override
     protected PathNavigation createNavigation(Level level) { return new GroundPathNavigation(this, level); }
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(3, new RandomStrollGoal(this, 0.3D));
+        goalSelector.addGoal(3, new RandomStrollGoal(this, 0.3D, 600));
         goalSelector.addGoal(5, new TryFindWaterGoal(this));
     }
 

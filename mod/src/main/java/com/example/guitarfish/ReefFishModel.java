@@ -96,7 +96,8 @@ public class ReefFishModel extends HierarchicalModel<Guitarfish> implements Reef
         ReefFish fish = (ReefFish) e;
         double t = age / 20.0D;
         if (!fish.isInWater()) {
-            play(3, 1.0F, t);
+            // blennies, gunnels and gobies are at home on a wet rock
+            play("blenny".equals(body) ? 0 : 3, 1.0F, t);
             return;
         }
         // Hybrid Aquatic blends from idle to swimming over four ticks

@@ -75,7 +75,7 @@ class OctopusClingGoal extends Goal {
             octopus.setDeltaMovement(Vec3.ZERO);
             octopus.setCling(side);
             // fifteen to forty seconds on the spot
-            time = 300 + octopus.getRandom().nextInt(500);
+            time = 900 + octopus.getRandom().nextInt(1200);
         } else {
             octopus.getMoveControl().setWantedPosition(spot.x, spot.y - octopus.getBbHeight() / 2.0D, spot.z, 1.0D);
         }
@@ -87,6 +87,6 @@ class OctopusClingGoal extends Goal {
             octopus.setDeltaMovement(-side.getStepX() * 0.1D, -side.getStepY() * 0.1D, -side.getStepZ() * 0.1D);
             octopus.setCling(null);
         }
-        next = octopus.tickCount + 160 + octopus.getRandom().nextInt(240);
+        next = octopus.tickCount + 100 + octopus.getRandom().nextInt(200);
     }
 }

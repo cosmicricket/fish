@@ -63,6 +63,13 @@ public class Guitarfish extends AbstractFish {
         goalSelector.addGoal(1, new FloorCruiseGoal(this));
     }
 
+    // in the water nothing hops up a block; it swims over or goes round
+    @Override
+    public float maxUpStep() {
+        float step = super.maxUpStep();
+        return isInWater() ? Math.min(step, 0.1F) : step;
+    }
+
     // true for kinds that run on goals and controls of their own
     protected boolean plain() { return false; }
 
@@ -141,14 +148,23 @@ public class Guitarfish extends AbstractFish {
         return new double[] { low, Math.max(low + 0.2D, high) };
     }
 
+    // floor and water line, looked up twice a second rather than every tick
+    private int depthAt = -100;
+    private double depthFloor, depthTop;
+
     private void holdDepth() {
         BlockPos here = blockPosition();
         if (!level().getFluidState(here).is(FluidTags.WATER)) return;
-        BlockPos.MutableBlockPos low = here.mutable();
-        for (int i = 0; i < 48 && open(low.below()); i++) low.move(Direction.DOWN);
-        BlockPos.MutableBlockPos high = here.mutable();
-        for (int i = 0; i < 48 && level().getFluidState(high.above()).is(FluidTags.WATER); i++) high.move(Direction.UP);
-        double[] band = depthBand(low.getY(), high.getY() + 0.89D);
+        if (tickCount - depthAt >= 10) {
+            depthAt = tickCount;
+            BlockPos.MutableBlockPos low = here.mutable();
+            for (int i = 0; i < 48 && open(low.below()); i++) low.move(Direction.DOWN);
+            BlockPos.MutableBlockPos high = here.mutable();
+            for (int i = 0; i < 48 && level().getFluidState(high.above()).is(FluidTags.WATER); i++) high.move(Direction.UP);
+            depthFloor = low.getY();
+            depthTop = high.getY() + 0.89D;
+        }
+        double[] band = depthBand(depthFloor, depthTop);
         if (band == null) return;
         Vec3 v = getDeltaMovement();
         double y = v.y;
@@ -258,7 +274,7 @@ public class Guitarfish extends AbstractFish {
 
         @Override
         public void start() {
-            ticks = 100 + fish.getRandom().nextInt(160);
+            ticks = 200 + fish.getRandom().nextInt(300);
             fish.resting = true;
             fish.getNavigation().stop();
         }

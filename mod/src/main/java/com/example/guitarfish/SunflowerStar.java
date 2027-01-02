@@ -8,5 +8,8 @@ public class SunflowerStar extends Chiton {
     public SunflowerStar(EntityType<? extends SunflowerStar> type, Level level) { super(type, level); }
 
     @Override
-    protected int creepChance() { return 40; }
+    protected int creepChance() { return 600; }
+
+    @Override
+    protected boolean anyWay() { return true; }
 }

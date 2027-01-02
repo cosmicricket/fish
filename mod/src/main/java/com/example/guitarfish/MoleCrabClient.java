@@ -32,6 +32,13 @@ public class MoleCrabClient {
             super(context, new MoleCrabModel(context.bakeLayer(LAYER)), 0.2F);
         }
 
+        // single-sided faces, so the two halves of a flat fin never fight each other
+        @Override
+        protected net.minecraft.client.renderer.RenderType getRenderType(MoleCrab e, boolean visible, boolean translucent, boolean glowing) {
+            if (visible && !translucent) return net.minecraft.client.renderer.RenderType.entityCutout(getTextureLocation(e));
+            return super.getRenderType(e, visible, translucent, glowing);
+        }
+
         @Override
         public ResourceLocation getTextureLocation(MoleCrab animal) { return skin; }
 

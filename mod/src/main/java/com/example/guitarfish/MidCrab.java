@@ -47,6 +47,10 @@ public class MidCrab extends WaterAnimal {
                 .add(Attributes.FOLLOW_RANGE, 4.0D);
     }
 
+    // it walks; it never jumps up a block
+    @Override
+    public void setJumping(boolean jumping) { super.setJumping(false); }
+
     @Override
     protected PathNavigation createNavigation(Level level) { return new GroundPathNavigation(this, level); }
 
@@ -54,7 +58,7 @@ public class MidCrab extends WaterAnimal {
     protected void registerGoals() {
         goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 16.0F, 0.3D, 0.75D));
         goalSelector.addGoal(1, new PanicGoal(this, 1.0D));
-        goalSelector.addGoal(3, new RandomStrollGoal(this, 0.4D));
+        goalSelector.addGoal(3, new RandomStrollGoal(this, 0.4D, 500));
         goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.0D, true));
         goalSelector.addGoal(5, new CrabDigGoal(this));
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Turtle.class, 10, false, false,

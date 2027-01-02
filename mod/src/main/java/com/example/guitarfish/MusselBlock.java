@@ -71,11 +71,17 @@ public class MusselBlock extends Block implements EntityBlock, SimpleWaterlogged
         return state;
     }
 
-    // a facade plate sits at the far side of its own space, so the bed reaches across to it
+    // the bed reaches across any gap to its support: the top of a bottom slab, or a facade plate
     static double reach(BlockState state, BlockGetter level, BlockPos pos) {
         Direction side = state.getValue(SIDE);
-        BlockState support = level.getBlockState(pos.relative(side));
-        return support.getBlock() instanceof FacadeBlock && FacadeBlock.has(support, side) ? 0.9375D : 0.0D;
+        BlockPos on = pos.relative(side);
+        BlockState support = level.getBlockState(on);
+        if (support.getBlock() instanceof FacadeBlock) return FacadeBlock.has(support, side) ? 0.9375D : 0.0D;
+        VoxelShape shape = support.getCollisionShape(level, on);
+        if (shape.isEmpty()) return 0.0D;
+        double gap = side.getAxisDirection() == Direction.AxisDirection.POSITIVE
+                ? shape.min(side.getAxis()) : 1.0D - shape.max(side.getAxis());
+        return net.minecraft.util.Mth.clamp(gap, 0.0D, 0.9375D);
     }
 
     @Override
@@ -88,7 +94,9 @@ public class MusselBlock extends Block implements EntityBlock, SimpleWaterlogged
             case WEST -> Block.box(0, 2, 2, 6, 14, 14);
             case EAST -> Block.box(10, 2, 2, 16, 14, 14);
         };
-        return shape;
+        double reach = reach(state, level, pos);
+        Direction side = state.getValue(SIDE);
+        return shape.move(side.getStepX() * reach, side.getStepY() * reach, side.getStepZ() * reach);
     }
 
     @Override

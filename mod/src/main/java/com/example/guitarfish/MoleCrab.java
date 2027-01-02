@@ -42,12 +42,16 @@ public class MoleCrab extends WaterAnimal {
                 .add(Attributes.MOVEMENT_SPEED, 0.2D);
     }
 
+    // it walks; it never jumps up a block
+    @Override
+    public void setJumping(boolean jumping) { super.setJumping(false); }
+
     @Override
     protected PathNavigation createNavigation(Level level) { return new GroundPathNavigation(this, level); }
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(3, new RandomStrollGoal(this, 0.6D, 20) {
+        goalSelector.addGoal(3, new RandomStrollGoal(this, 0.6D, 200) {
             @Override
             public boolean canUse() { return !isBuried() && super.canUse(); }
 

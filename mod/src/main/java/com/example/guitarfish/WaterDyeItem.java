@@ -62,6 +62,7 @@ public class WaterDyeItem extends BlockItem {
             if (!level.isClientSide) {
                 if (Pour.glass(there)) level.setBlock(pos, there.setValue(BlockStateProperties.WATERLOGGED, true), 3);
                 else paint(level, pos, getBlock());
+                TankFill.pour(level, pos);
                 level.scheduleTick(pos, Fluids.WATER, 5);      // lets it run out to the glass
             }
         } else {

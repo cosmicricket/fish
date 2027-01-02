@@ -50,6 +50,7 @@ class Pour {
         Vec3 from = player.getEyePosition();
         Vec3 to = from.add(player.getViewVector(1.0F).scale(player.blockInteractionRange()));
         BlockHitResult hit = level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+        if (hit.getType() == HitResult.Type.BLOCK) TankFill.pour(level, front(hit));
         if (hit.getType() != HitResult.Type.BLOCK || !glass(level.getBlockState(hit.getBlockPos()))) return;
         BlockPos pos = front(hit);
         BlockState state = level.getBlockState(pos);

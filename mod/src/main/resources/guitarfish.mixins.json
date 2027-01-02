@@ -17,6 +17,8 @@
   "mixins": [
     "FluidSpreadMixin",
     "CalmSpeedMixin",
-    "WorldEditStatesMixin"
+    "WorldEditStatesMixin",
+    "ShoalPushMixin",
+    "ClimbNoJumpMixin"
   ]
 }

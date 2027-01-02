@@ -18,26 +18,49 @@ public class OctopusClient {
     private static final ModelLayerLocation LAYER =
             new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("guitarfish", "giant_octopus"), "main");
 
+    private static ModelLayerLocation small(String id) {
+        return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("guitarfish", id), "main");
+    }
+
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(LAYER, OctopusModel::createLayer);
+        event.registerLayerDefinition(small("common_octopus"), SmallOctopusLayers::commonOctopus);
+        event.registerLayerDefinition(small("blue_ringed_octopus"), SmallOctopusLayers::blueRingedOctopus);
+        event.registerLayerDefinition(small("caribbean_reef_octopus"), SmallOctopusLayers::caribbeanReefOctopus);
     }
 
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(Octopuses.GIANT_PACIFIC.get(), Renderer::new);
+        event.registerEntityRenderer(Octopuses.GIANT_PACIFIC.get(),
+                context -> new Renderer(context, LAYER, "giant_pacific_octopus", 1.0F));
+        for (Octopuses.Small k : Octopuses.SMALL) {
+            event.registerEntityRenderer(k.type().get(), context -> new Renderer(context, small(k.id()), k.id(), k.scale()));
+        }
     }
 
     private static class Renderer extends MobRenderer<GiantOctopus, OctopusModel> {
-        private static final ResourceLocation SKIN =
-                ResourceLocation.fromNamespaceAndPath("guitarfish", "textures/entity/giant_pacific_octopus.png");
+        private final ResourceLocation skin;
+        private final float size;
 
-        Renderer(EntityRendererProvider.Context context) {
-            super(context, new OctopusModel(context.bakeLayer(LAYER)), 0.5F);
+        Renderer(EntityRendererProvider.Context context, ModelLayerLocation layer, String id, float size) {
+            super(context, new OctopusModel(context.bakeLayer(layer)), 0.5F * size);
+            this.skin = ResourceLocation.fromNamespaceAndPath("guitarfish", "textures/entity/" + id + ".png");
+            this.size = size;
+        }
+
+        // single-sided faces, so the two halves of a flat fin never fight each other
+        @Override
+        protected net.minecraft.client.renderer.RenderType getRenderType(GiantOctopus e, boolean visible, boolean translucent, boolean glowing) {
+            if (visible && !translucent) return net.minecraft.client.renderer.RenderType.entityCutout(getTextureLocation(e));
+            return super.getRenderType(e, visible, translucent, glowing);
         }
 
         @Override
-        public ResourceLocation getTextureLocation(GiantOctopus animal) { return SKIN; }
+        public ResourceLocation getTextureLocation(GiantOctopus animal) { return skin; }
+
+        @Override
+        protected void scale(GiantOctopus animal, PoseStack pose, float partial) { pose.scale(size, size, size); }
 
         // lays the belly against whatever it is holding; on a wall the head points up
         @Override
